@@ -183,7 +183,7 @@ dict:
    casefold()        ||  extend(list)      ||=================|| discard()       			  ||  difference()          ||  items() pop()      ||
    replace()         ||  insert(pos,ele)   ||                 || remove() pop()  			  ||  symmetric_difference()||  popitem()fromkeys()||
    swapcase()        ||  index(ele)        ||                 || union()         			  ||  issubset()            ||  setdefault()       ||
-   encode()          ||  remove(ele) pop() ||                 || disjoint()      			  ||  issuperset()          ||  clear() update()   ||
+   encode()          ||  remove(ele) pop() ||                 || isdisjoint()      			  ||  issuperset()          ||  clear() update()   ||
    expandtabs()      ||  reverse()         ||                 || clear() copy()        		  ||  isdisjoint() copy()   ||  get() copy()       ||
    lower() upper()   ||  sort()            ||                 || issubset()      			  ||=================================================
    title()maketrans()||  sort(reversed)    ||                 || issuperset()    			  ||

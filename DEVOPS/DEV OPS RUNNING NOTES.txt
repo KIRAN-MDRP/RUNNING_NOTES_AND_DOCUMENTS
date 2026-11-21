@@ -2823,19 +2823,621 @@ Why we needs to use Argo CD?
 	
 SESSION 26:
 ==================
-
-
-
+Q)How Argo CD works?
+A)Suppose imagine that we have one java-app with 4 replicaCount in cluster for dev branch.
+  But in git repository for dev branch some resource updated desired replicasCount to 2.
+  Then the health status of java app becomes OutOfSync and unhealthy. Then Argo CD self heals this issue make it sync by balancing replicaCount in cluster.
+  Means periodically Argo CD reads the git branch and balances it in cluster. Features can be anything like, replicasCount, image etc.
+  
+**** Interview question
+     Q)What is the role of argocd application controller?
+	 A)It compares git with cluster and performs sync.
+	 
+Steps to create argocd for custom applications:
+==================================================
+	1)In git repository create folder with name argocd
+	2)Create a file with name application-dev.yaml with below content, commit and push into the git repository.
+	  Filename: application-dev.yaml
+	  =================================
+	  Content:
+	  ===========
+        # Argo CD Application: deploys helm/myjavaapp with values-dev.yaml into namespace "dev".
+		# Auto-sync: every push to main is deployed; manual changes in the cluster are undone.
+		# kubectl apply -f argocd/application-dev.yaml
+		apiVersion: argoproj.io/v1alpha1
+		kind: Application
+		metadata:
+		  name: app-dev
+		  namespace: argocd                 # Applications always live in the argocd namespace
+		  finalizers:
+			- resources-finalizer.argocd.argoproj.io   # deleting the app also deletes its pods/services
+		spec:
+		  project: default
+		  source:
+			repoURL: https://github.com/KIRAN-MDRP/manifest_14_OCT_2026.git
+			targetRevision: main            # branch to watch
+			path: helm/java-app            # folder with Chart.yaml
+			helm:
+			  releaseName: app-dev      # keeps object names booking-dev-myjavaapp
+			  valueFiles:
+				- values-dev.yaml           # relative to the chart folder
+		  destination:
+			server: https://kubernetes.default.svc   # the cluster Argo CD runs in
+			namespace: dev
+		  syncPolicy:
+			automated:
+			  prune: true                   # delete objects that were removed from Git
+			  selfHeal: true                # undo manual kubectl changes
+			syncOptions:
+			  - CreateNamespace=true
+			  
+			  
+	  3)The below things are required as prerequisites for argo cd.
+			1)A running cluster with kubectl get nodes working (minikube, kind or EKS)
+			2)The Helm lab done once (you know the myjavaapp chart)
+			3)For step 5: push access to the repo (your own fork, or the teacher does it live)
+			
+	  4)Now go to the argocd folder location from VS code terminal and execute the below commands.
+	    Command:
+		===========
+		kubectl create namespace argocd
 		
+		Output:
+		============
+		E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026\argocd>kubectl create namespace argocd
+		namespace/argocd created
+		
+		Command:
+		=========
+		kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+		
+		Output:
+		=========
+		E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026\argocd>kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+		customresourcedefinition.apiextensions.k8s.io/applications.argoproj.io serverside-applied
+		customresourcedefinition.apiextensions.k8s.io/applicationsets.argoproj.io serverside-applied
+		customresourcedefinition.apiextensions.k8s.io/appprojects.argoproj.io serverside-applied
+		serviceaccount/argocd-application-controller serverside-applied
+		serviceaccount/argocd-applicationset-controller serverside-applied
+		serviceaccount/argocd-dex-server serverside-applied
+		serviceaccount/argocd-notifications-controller serverside-applied
+		serviceaccount/argocd-redis serverside-applied
+		serviceaccount/argocd-repo-server serverside-applied
+		serviceaccount/argocd-server serverside-applied
+		role.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+		role.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+		role.rbac.authorization.k8s.io/argocd-dex-server serverside-applied
+		role.rbac.authorization.k8s.io/argocd-notifications-controller serverside-applied
+		role.rbac.authorization.k8s.io/argocd-redis serverside-applied
+		role.rbac.authorization.k8s.io/argocd-server serverside-applied
+		clusterrole.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+		clusterrole.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+		clusterrole.rbac.authorization.k8s.io/argocd-server serverside-applied
+		rolebinding.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+		rolebinding.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+		rolebinding.rbac.authorization.k8s.io/argocd-dex-server serverside-applied
+		rolebinding.rbac.authorization.k8s.io/argocd-notifications-controller serverside-applied
+		rolebinding.rbac.authorization.k8s.io/argocd-redis serverside-applied
+		rolebinding.rbac.authorization.k8s.io/argocd-server serverside-applied
+		clusterrolebinding.rbac.authorization.k8s.io/argocd-application-controller serverside-applied
+		clusterrolebinding.rbac.authorization.k8s.io/argocd-applicationset-controller serverside-applied
+		clusterrolebinding.rbac.authorization.k8s.io/argocd-server serverside-applied
+		configmap/argocd-cm serverside-applied
+		configmap/argocd-cmd-params-cm serverside-applied
+		configmap/argocd-gpg-keys-cm serverside-applied
+		configmap/argocd-notifications-cm serverside-applied
+		configmap/argocd-rbac-cm serverside-applied
+		configmap/argocd-ssh-known-hosts-cm serverside-applied
+		configmap/argocd-tls-certs-cm serverside-applied
+		secret/argocd-notifications-secret serverside-applied
+		secret/argocd-secret serverside-applied
+		service/argocd-application-controller serverside-applied
+		service/argocd-applicationset-controller serverside-applied
+		service/argocd-dex-server serverside-applied
+		service/argocd-metrics serverside-applied
+		service/argocd-notifications-controller-metrics serverside-applied
+		service/argocd-redis serverside-applied
+		service/argocd-repo-server serverside-applied
+		service/argocd-server serverside-applied
+		service/argocd-server-metrics serverside-applied
+		deployment.apps/argocd-applicationset-controller serverside-applied
+		deployment.apps/argocd-dex-server serverside-applied
+		deployment.apps/argocd-notifications-controller serverside-applied
+		deployment.apps/argocd-redis serverside-applied
+		deployment.apps/argocd-repo-server serverside-applied
+		deployment.apps/argocd-server serverside-applied
+		statefulset.apps/argocd-application-controller serverside-applied
+		networkpolicy.networking.k8s.io/argocd-application-controller-network-policy serverside-applied
+		networkpolicy.networking.k8s.io/argocd-applicationset-controller-network-policy serverside-applied
+		networkpolicy.networking.k8s.io/argocd-dex-server-network-policy serverside-applied
+		networkpolicy.networking.k8s.io/argocd-notifications-controller-network-policy serverside-applied
+		networkpolicy.networking.k8s.io/argocd-redis-network-policy serverside-applied
+		networkpolicy.networking.k8s.io/argocd-repo-server-network-policy serverside-applied
+		networkpolicy.networking.k8s.io/argocd-server-network-policy serverside-applied
+		
+		Command:
+		============
+		kubectl get pods -n argocd -w
+		
+		Output:
+		==========
+		E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026\argocd>kubectl get pods -n argocd -w
+		NAME                                               READY   STATUS    RESTARTS   AGE
+		argocd-application-controller-0                    1/1     Running   0          68s
+		argocd-applicationset-controller-c89dbf54b-9z96b   1/1     Running   0          69s
+		argocd-dex-server-79c78d477-vn7m9                  1/1     Running   0          69s
+		argocd-notifications-controller-9d797fbb4-sr5x5    1/1     Running   0          69s
+		argocd-redis-69cfc578c9-n8lvx                      1/1     Running   0          69s
+		argocd-repo-server-8647f8f6fb-t57nh                1/1     Running   0          68s
+		argocd-server-9bff5b968-x9k72                      1/1     Running   0          68s
+
+
+        ***** Lets wait till all pods are status becomes into Running then proceed ******
+
+     5)Now to see argocd User interface follow below steps
+		Command:
+		==============
+		kubectl port-forward svc/argocd-server -n argocd 8080:443
+		
+		Output:
+		===========
+		PS E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026\argocd> kubectl port-forward svc/argocd-server -n argocd 8080:443
+		Forwarding from 127.0.0.1:8080 -> 8080
+		Forwarding from [::1]:8080 -> 8080
+		
+	 6)From the above output we are able to access ArgoCD User interface with below URL
+        127.0.0.1:8080
+
+        Default username is: admin
+ 
+        To get the password for this execute the below command on windows powershell with administrator mode
+		
+		Command:
+		==============
+		[System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String((kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}")))
+		
+		
+		Output:
+		============
+		PS C:\windows\system32> [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String((kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}")))
+		YSRpafbzICvf7E0c
+		
+	7)On successfull submission we are able to see dashboard of ArgoCD portal.
+	
+	8)Now install ArgoCD cli on laptop from windows powershell with administrator mode
+	  Command:
+	  ============
+	  choco install argocd-cli
+	  
+	  Output:
+	  ===========
+        PS C:\windows\system32> choco install argocd-cli
+		Chocolatey v2.7.4
+		Installing the following packages:
+		argocd-cli
+		By installing, you accept licenses for the packages.
+		Downloading package from source 'https://community.chocolatey.org/api/v2/'
+
+		argocd-cli v3.6.1 [Approved]
+		argocd-cli package files install completed. Performing other installation steps.
+		The package argocd-cli wants to run 'chocolateyinstall.ps1'.
+		Note: If you don't run this script, the installation will fail.
+		Note: To confirm automatically next time, use '-y' or consider:
+		choco feature enable -n allowGlobalConfirmation
+		Do you want to run the script?([Y]es/[A]ll scripts/[N]o/[P]rint): Yes
+
+		Environment Vars (like PATH) have changed. Close/reopen your shell to
+		 see the changes (or in powershell/cmd.exe just type `refreshenv`).
+		 ShimGen has successfully created a shim for argocd.exe
+		 The install of argocd-cli was successful.
+		  Software install location not explicitly set, it could be in package or
+		  default install location of installer.
+
+		Chocolatey installed 1/1 packages.
+		 See the log for details (C:\ProgramData\chocolatey\logs\chocolatey.log).
+
+     9)Before proceeding further check whether there are any helms are existing or not in cluster.
+       Command:
+       ============
+		helm list -A
+		
+	   Output:
+	   ==========
+	   E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026\argocd>helm list -A
+	   NAME    NAMESPACE       REVISION        UPDATED STATUS  CHART   APP VERSION
+	   
+	   If any helm is existing with below command we can delete it.
+	   For example if helm ticket-booking-dev is existing under namespace dev. Then with below command we can delete helm under dev namespace.
+	   
+	   Command:
+	   =============
+	   helm uninstall ticket-booking-dev -n dev 
+	   
+	10)Now go to the VS code terminal at argocd folder location and execute below commands
+	   Command:
+	   ===========
+	   kubectl create namespace dev
+	   
+	   Output:
+	   ===========
+	   E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026\argocd>kubectl create namespace dev
+	   namespace/dev created
+	   
+	11)Get the namespace is there in the list of namespaces or not with below command
+	   Command:
+	   ==============
+	   kubectl get namespace
+	   
+	   Output:
+	   ============
+	   E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026\argocd>kubectl get namespace       
+		NAME              STATUS   AGE
+		argocd            Active   28m
+		default           Active   5h54m
+		dev               Active   4s
+		kube-node-lease   Active   5h54m
+		kube-public       Active   5h54m
+		kube-system       Active   5h54m
+		
+		
+	12)Now create the application with below command. And execute this command from VS code terminal at main folder location.
+	   For example here the location where we needs to execute this command is: 
+	   E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026\
+	   
+	   Command:
+	   ============
+	   kubectl apply -f argocd/application-dev.yaml
+	   
+	   Output:
+	   ============
+	   E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026>kubectl apply -f argocd/application-dev.yaml
+		Warning: metadata.finalizers: "resources-finalizer.argocd.argoproj.io": prefer a domain-qualified finalizer name including a path (/) to avoid accidental conflicts with other finalizer writers
+		application.argoproj.io/app-dev created
+		
+	13)On successfull output message we are able to see this application in ArgoCD portal dashboard.
+	   The details are looks like below in dashboard.
+	   
+	   app-dev ................
+	   
+	14)Now check the application from terminal with below commands 
+       Command:
+       ===============
+       kubectl get applications -n argocd
+
+       Output:
+       ==========
+	   E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026>kubectl get applications -n argocd
+		NAME      SYNC STATUS   HEALTH STATUS
+		app-dev   Synced        Healthy
+		
+	   Command:
+       =============	   
+	   kubectl get all -n dev
+	   
+	   Output:
+	   ============
+	   E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026>kubectl get all -n dev
+		NAME                                    READY   STATUS    RESTARTS   AGE
+		pod/app-dev-java-app-7b79d46ddf-dz8hh   1/1     Running   0          6m6s
+		pod/app-dev-java-app-7b79d46ddf-mwvsw   1/1     Running   0          6m6s
+
+		NAME                       TYPE       CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+		service/app-dev-java-app   NodePort   10.100.176.137   <none>        8080:32182/TCP   6m6s
+
+		NAME                               READY   UP-TO-DATE   AVAILABLE   AGE
+		deployment.apps/app-dev-java-app   2/2     2            2           6m7s
+
+		NAME                                          DESIRED   CURRENT   READY   AGE
+		replicaset.apps/app-dev-java-app-7b79d46ddf   2         2         2       6m7s
 	
 
-		
+      Command:
+      ===============
+      helm list -n dev
+
+      Output:
+      ===============
+      E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026>helm list -n dev
+	  NAME    NAMESPACE       REVISION        UPDATED STATUS  CHART   APP VERSION	  
+	  
+	  ***** Here No helm charts are created. Observe it carefully.*************'
+	  
+	15)To get application access through internet we needs to do port forwarding through below command
+	  Command:
+	  ============
+	  kubectl port-forward svc/app-dev-java-app 18080:8080 -n dev
+	  
+	  Output:
+	  ============
+	  E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026>kubectl port-forward svc/app-dev-java-app 18080:8080 -n dev     
+		Forwarding from 127.0.0.1:18080 -> 8080
+		Forwarding from [::1]:18080 -> 8080
 
 		
+     16)Now we can check wheter we are able to access application or not through below url
+	    http://127.0.0.1:18080/secondapp3/api/welcome
 		
-	
-	
+	 17)Check how many number of pods are running currently under dev namespace with below command
+        Command:
+        =============
+		kubectl get pods -n dev
+		
+		Output:
+		===========
+        PS E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026> kubectl get pods -n dev
+		NAME                                READY   STATUS    RESTARTS   AGE
+		app-dev-java-app-7b79d46ddf-dz8hh   1/1     Running   0          15m
+		app-dev-java-app-7b79d46ddf-mwvsw   1/1     Running   0          15m		
+	 17)Now edit the replicasCount value in values-dev.yaml file to 8, commit and push into git.
+	 18)Now check how many pods are running under dev with same above command
+	    Command:
+        =============
+        kubectl get pods -n dev
 
+        Output:
+        ===========
+		PS E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026> kubectl get pods -n dev
+		NAME                                READY   STATUS    RESTARTS   AGE
+		app-dev-java-app-7b79d46ddf-25z68   1/1     Running   0          9s
+		app-dev-java-app-7b79d46ddf-dz8hh   1/1     Running   0          19m
+		app-dev-java-app-7b79d46ddf-f7f6m   1/1     Running   0          9s
+		app-dev-java-app-7b79d46ddf-fmw7h   1/1     Running   0          9s
+		app-dev-java-app-7b79d46ddf-hkpjk   1/1     Running   0          9s
+		app-dev-java-app-7b79d46ddf-mwvsw   1/1     Running   0          19m
+		app-dev-java-app-7b79d46ddf-n8kmc   1/1     Running   0          9s
+		app-dev-java-app-7b79d46ddf-nx6cx   1/1     Running   0          9s
+	    
+    19)Now we are able to see 8 pods are running under dev namespace
+    20)Now check the history of argocd 
+	   Command:
+       ===============
+		argocd login localhost:8080 --username admin --insecure
+		
+	   Output:
+	   =========
+	   PS E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026> argocd login localhost:8080 --username admin --insecure
+	   Password: 
+	   
+	   Enter the password:
+	   
+	   After entered password output looks like below.
+	   PS E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026> argocd login localhost:8080 --username admin --insecure
+		Password: 
+		'admin:login' logged in successfully
+		Context 'localhost:8080' updated
+	
+       Command:
+       =============
+		argocd app history 
+		
+	   Output:
+	   =========
+	   PS E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026> argocd app history app-dev                             
+		SOURCE  https://github.com/KIRAN-MDRP/manifest_14_OCT_2026.git
+		ID      DATE                           REVISION
+		0       2026-11-08 18:29:48 +0530 IST  main (74e09ed)
+		1       2026-11-08 18:49:17 +0530 IST  main (37c04a7)
+		
+	21)Now revert back to original and check the pods
+       Commands:
+       ================
+       git revert HEAD
+       git push
+  
+       Output:
+       ==========
+		PS E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026> kubectl get pods -n dev
+		NAME                                READY   STATUS    RESTARTS   AGE
+		app-dev-java-app-7b79d46ddf-dz8hh   1/1     Running   0          36m
+		app-dev-java-app-7b79d46ddf-mwvsw   1/1     Running   0          36m
+      	 
+	 22)Now try to update replicasCount from terminal Ideally it should not get reflected.
+	    Command:
+		=========
+		kubectl scale deploy app-dev-java-app -n dev --replicas=6
+		
+		Command:
+		==============
+		kubectl get pods -n dev
+		
+		Output:
+		============
+		PS E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026> kubectl get pods -n dev                                  
+		NAME                                READY   STATUS    RESTARTS   AGE
+		app-dev-java-app-7b79d46ddf-dz8hh   1/1     Running   0          38m
+		app-dev-java-app-7b79d46ddf-mwvsw   1/1     Running   0          38m
+	
+	
+	22)Now see the differences before syncing with below commands
+	   Commands:
+	   ==============
+	   argocd app diff app-dev
+       argocd app manifests app-dev | head -40     # the YAML Argo CD rendered from our chart
+	   
+	23)Now clean up with below commands
+       kubectl delete -f argocd/application-dev.yaml       # finalizer also deletes the pods and Service
+		kubectl delete -f argocd/application-prod.yaml      # if you did step 8 (removes the AWS LoadBalancer)
+		kubectl delete namespace dev production
+		kubectl delete -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+		kubectl delete namespace argocd	
+		
+		
+		
+	To work with application-prod.yaml file we needs to follow the above process till 09th Step.
+	After that follow below steps.
+	
+	1)Create namespace called prod with below command
+	  Command:
+	  ============
+	  kubectl create namespace prod
+	  
+	  Output:
+	  ==========
+	  PS E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026> kubectl create namespace prod
+	  namespace/prod created
+	  
+	  Command:
+	  =========
+	  kubectl get namespace
+	  
+	  Output:
+	  ==========
+			  PS E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026> kubectl get namespace
+		NAME              STATUS   AGE
+		argocd            Active   5m36s
+		default           Active   26m
+		kube-node-lease   Active   26m
+		kube-public       Active   26m
+		kube-system       Active   26m
+		prod              Active   10s
+		
+	  Command:
+	  ============
+	  kubectl create secret docker-registry ecr-secret -n prod --docker-server=745125233316.dkr.ecr.us-west-2.amazonaws.com --docker-username=AWS --docker-password=$(aws ecr get-login-password --region us-west-2)
+	  
+	  ****** Here 745125233316.dkr.ecr.us-west-2.amazonaws.com, us-west-2 to be updated based on user and regions **************
+	  
+	  Output:
+	  ===========
+	  PS E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026> kubectl create secret docker-registry ecr-secret -n prod --docker-server=745125233316.dkr.ecr.us-west-2.amazonaws.com --docker-username=AWS --docker-password=$(aws ecr get-login-password --region us-west-2)
+	  secret/ecr-secret created
+	  
+	  Command:
+	  ===============
+	  kubectl apply -f argocd/application-prod.yaml
+	  
+	  Output:
+	  ==========
+	  PS E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026> kubectl apply -f argocd/application-prod.yaml
+    	Warning: metadata.finalizers: "resources-finalizer.argocd.argoproj.io": prefer a domain-qualified finalizer name including a path (/) to avoid accidental conflicts with other finalizer writers
+		application.argoproj.io/app-prod created
+		
+		
+	  Command:
+	  =========
+	  argocd login localhost:8080 --username admin --insecure
+	  
+	  Output:
+	  ============
+	  PS E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026> argocd login localhost:8080 --username admin --insecure
+		Password: 
+		'admin:login' logged in successfully
+		Context 'localhost:8080' updated
+		
+	  Command:
+	  ===============
+	  argocd app sync app-prod
+	  
+	  
+	  Output:
+	  ==========
+	  PS E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026> argocd app sync app-prod
+
+		Name:               argocd/app-prod
+		Project:            default
+		Server:             https://kubernetes.default.svc
+		Namespace:          prod
+		URL:                https://localhost:8080/applications/app-prod
+		Source:
+		- Repo:             https://github.com/KIRAN-MDRP/manifest_14_OCT_2026.git
+		  Target:           main
+		  Path:             helm/java-app
+		  Helm Values:      values-prod.yaml
+		SyncWindow:         Sync Allowed
+		Sync Policy:        Manual
+		Sync Status:        Synced to main (2ddd88b)
+		Health Status:      Progressing
+
+		Operation:          Sync
+		Sync Revision:      2ddd88b102348d7d1d8fc83b651986bf3b0da4f4
+		Phase:              Succeeded
+		Start:              2026-11-09 18:24:48 +0530 IST
+		Finished:           2026-11-09 18:24:48 +0530 IST
+		Duration:           0s
+		Message:            successfully synced (all tasks run)
+
+		GROUP  KIND        NAMESPACE  NAME               STATUS  HEALTH       HOOK  MESSAGE
+			   Service     prod       app-prod-java-app  Synced  Healthy            service/app-prod-java-app created
+		apps   Deployment  prod       app-prod-java-app  Synced  Progressing        deployment.apps/app-prod-java-app created
+	  
+    Command:
+    ==============
+	kubectl get svc app-prod-java-app -n prod	
+	
+	Output:
+	==========
+	PS E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026> kubectl get svc app-prod-java-app -n prod
+	NAME                TYPE           CLUSTER-IP      EXTERNAL-IP                                                               PORT(S)          AGE
+	app-prod-java-app   LoadBalancer   10.100.87.131   af216cb5c913a415ea20953589e9629a-1506169925.us-west-2.elb.amazonaws.com   8080:30612/TCP   98s	
+	
+	In browser verify whether you are able to access the application or not with below url
+	http://af216cb5c913a415ea20953589e9629a-1506169925.us-west-2.elb.amazonaws.com:8080/secondapp3/api/welcome
+	
+	2)On successfull portal access you are able to see the webpage.
+	
+	3)To see the history we can execute the below command
+	  Command:
+	  =============
+	  argocd app history app-prod
+	  
+	  Output:
+	  ===========
+	  PS E:\LEARNINGS\DURGASOFT\AWS\manifest_14_OCT_2026> argocd app history app-prod
+		SOURCE  https://github.com/KIRAN-MDRP/manifest_14_OCT_2026.git
+		ID      DATE                           REVISION
+		0       2026-11-09 18:24:48 +0530 IST  main (2ddd88b)
+	
+	3)Now we can perform clean up activities with below set of commands execution
+	  kubectl delete -f argocd/application-dev.yaml       # finalizer also deletes the pods and Service
+		kubectl delete -f argocd/application-prod.yaml      # if you did step 8 (removes the AWS LoadBalancer)
+		kubectl delete namespace dev production
+		kubectl delete -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+		kubectl delete namespace argocd
+		
+SESSION 27:
+==============
+Prod application file deployment repeated using argocd.
+
+**** How Loadbalancer works?
+     A)In real time whenever n number of requests comes first request goes to the Classical Load Balancer (CLB) then it routes those requests to different 
+	   n numnber of Service Load Balancers(SLB) and from there SLB routes requests to different available pods.**************
+
+SESSION 28:
+==============
+****** When we needs to use LoadBalancer and Cluster IP?
+       A)When our application requires public access then we have to go for LoadBalancer. When resources or application not required the public access like intranet
+	     for example with in our organisation we needs to use resources then will go for the  Cluster IP. ********************
+		 
+Config Maps & Secrets:
+=============================
+	Where do settings and passwords go.
+	Suppose in our application, we needs to abstract or encrypt passwords or tokens or api or keys for outside persons or clients. It will be achieved through Config Maps & Secrets.
+	
+Ingress:
+============
+	This is typicall the way of reaching many applications through one gateway or door.
+	It is nothing but Application Load Balancer which routes requests based on path.
+	
+PV/PVC:
+==============
+	To maintain the data persistence such as volumes in AWS container will make use of PV/PVC.
+	
+RBAC:
+==============
+	RBAC stands for Role Based Authentication/Access Control which represents who is allowed to do what.
+	
+Network Policies:
+====================
+	Communication between different pods we define rules and regulations.
+	
+Classical Load Balancer (CLB)  vs Application Load Balancer (ALB):
+==========================================================================
+	ALB is completely path based routing. Based on path it redirects the dedicated application.
+
+SESSION 29:
+================
+	
+	
 
 
 
