@@ -1,0 +1,5 @@
+CREATE PROCEDURE `get_Student_Personal_Details_By_CityName` (IN s_city varchar(100))
+BEGIN
+	SELECT SID, SNAME, CITY FROM STUDENT_PERSONAL_DETAILS WHERE CITY = s_city
+END
+

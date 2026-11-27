@@ -1,0 +1,419 @@
+SHOW DATABASES;
+CREATE DATABASE PRACTISE01;
+USE PRACTISE01;
+SHOW TABLES;
+CREATE TABLE EMPLOYEE_DATA(
+	EID INT NOT NULL,
+    ENAME VARCHAR(100) NOT NULL,
+    CONTACT_NO INT NOT NULL,
+    CITY VARCHAR(200) NOT NULL,
+    PRIMARY KEY(EID, CONTACT_NO));
+    
+ALTER TABLE EMPLOYEE_DATA
+MODIFY CONTACT_NO VARCHAR(15) NOT NULL;
+    
+INSERT INTO EMPLOYEE_DATA (EID, ENAME, CONTACT_NO, CITY)
+VALUES
+(1, 'Kiran Kumar', '9876500001', 'Hyderabad'),
+(2, 'Satish Kumar', '9876500002', 'Bangalore'),
+(3, 'Sudhir Kumar', '9876500003', 'Chennai'),
+(4, 'Ramesh Kumar', '9876500004', 'Mumbai'),
+(5, 'Suresh Kumar', '9876500005', 'Pune'),
+(6, 'Rajesh Kumar', '9876500006', 'Delhi'),
+(7, 'Mahesh Kumar', '9876500007', 'Kolkata'),
+(8, 'Praveen Kumar', '9876500008', 'Vijayawada'),
+(9, 'Naveen Kumar', '9876500009', 'Guntur'),
+(10, 'Ravi Kumar', '9876500010', 'Warangal'),
+(11, 'Arun Kumar', '9876500011', 'Hyderabad'),
+(12, 'Varun Kumar', '9876500012', 'Bangalore'),
+(13, 'Anil Kumar', '9876500013', 'Chennai'),
+(14, 'Sunil Kumar', '9876500014', 'Mumbai'),
+(15, 'Manoj Kumar', '9876500015', 'Pune'),
+(16, 'Vijay Kumar', '9876500016', 'Delhi'),
+(17, 'Ajay Kumar', '9876500017', 'Kolkata'),
+(18, 'Sanjay Kumar', '9876500018', 'Vijayawada'),
+(19, 'Rohit Kumar', '9876500019', 'Guntur'),
+(20, 'Pavan Kumar', '9876500020', 'Warangal'),
+(21, 'Lakshmi Devi', '9876500021', 'Hyderabad'),
+(22, 'Sita Devi', '9876500022', 'Bangalore'),
+(23, 'Geetha Devi', '9876500023', 'Chennai'),
+(24, 'Radha Devi', '9876500024', 'Mumbai'),
+(25, 'Padma Devi', '9876500025', 'Pune'),
+(26, 'Swathi', '9876500026', 'Delhi'),
+(27, 'Bhavani', '9876500027', 'Kolkata'),
+(28, 'Priya', '9876500028', 'Vijayawada'),
+(29, 'Divya', '9876500029', 'Guntur'),
+(30, 'Kavitha', '9876500030', 'Warangal'),
+(31, 'Sravani', '9876500031', 'Hyderabad'),
+(32, 'Harika', '9876500032', 'Bangalore'),
+(33, 'Anusha', '9876500033', 'Chennai'),
+(34, 'Deepika', '9876500034', 'Mumbai'),
+(35, 'Sneha', '9876500035', 'Pune'),
+(36, 'Pooja', '9876500036', 'Delhi'),
+(37, 'Meena', '9876500037', 'Kolkata'),
+(38, 'Latha', '9876500038', 'Vijayawada'),
+(39, 'Sowmya', '9876500039', 'Guntur'),
+(40, 'Madhavi', '9876500040', 'Warangal'),
+(41, 'Chandra Sekhar', '9876500041', 'Hyderabad'),
+(42, 'Krishna Rao', '9876500042', 'Bangalore'),
+(43, 'Venkatesh', '9876500043', 'Chennai'),
+(44, 'Raghavendra', '9876500044', 'Mumbai'),
+(45, 'Nagarjuna', '9876500045', 'Pune'),
+(46, 'Srinivas', '9876500046', 'Delhi'),
+(47, 'Srinath', '9876500047', 'Kolkata'),
+(48, 'Mohan Rao', '9876500048', 'Vijayawada'),
+(49, 'Gopal Krishna', '9876500049', 'Guntur'),
+(50, 'Ramachandra', '9876500050', 'Warangal'),
+(51, 'Mounika', '9876500051', 'Hyderabad'),
+(52, 'Manasa', '9876500052', 'Bangalore'),
+(53, 'Sirisha', '9876500053', 'Chennai'),
+(54, 'Sushma', '9876500054', 'Mumbai'),
+(55, 'Niharika', '9876500055', 'Pune'),
+(56, 'Prasanna', '9876500056', 'Delhi'),
+(57, 'Akhila', '9876500057', 'Kolkata'),
+(58, 'Sravya', '9876500058', 'Vijayawada'),
+(59, 'Keerthi', '9876500059', 'Guntur'),
+(60, 'Vaishnavi', '9876500060', 'Warangal'),
+(61, 'Dinesh Kumar', '9876500061', 'Hyderabad'),
+(62, 'Harish Kumar', '9876500062', 'Bangalore'),
+(63, 'Nikhil Kumar', '9876500063', 'Chennai'),
+(64, 'Akash Kumar', '9876500064', 'Mumbai'),
+(65, 'Abhishek Kumar', '9876500065', 'Pune'),
+(66, 'Karthik Kumar', '9876500066', 'Delhi'),
+(67, 'Surya Kumar', '9876500067', 'Kolkata'),
+(68, 'Chaitanya', '9876500068', 'Vijayawada'),
+(69, 'Teja', '9876500069', 'Guntur'),
+(70, 'Sai Kumar', '9876500070', 'Warangal'),
+(71, 'Prasad', '9876500071', 'Hyderabad'),
+(72, 'Madhusudhan', '9876500072', 'Bangalore'),
+(73, 'Ramakrishna', '9876500073', 'Chennai'),
+(74, 'Shankar', '9876500074', 'Mumbai'),
+(75, 'Narayana', '9876500075', 'Pune'),
+(76, 'Jagadeesh', '9876500076', 'Delhi'),
+(77, 'Srinath Kumar', '9876500077', 'Kolkata'),
+(78, 'Bharath', '9876500078', 'Vijayawada'),
+(79, 'Charan', '9876500079', 'Guntur'),
+(80, 'Yashwanth', '9876500080', 'Warangal'),
+(81, 'Sailaja', '9876500081', 'Hyderabad'),
+(82, 'Rajani', '9876500082', 'Bangalore'),
+(83, 'Sravya Devi', '9876500083', 'Chennai'),
+(84, 'Hema', '9876500084', 'Mumbai'),
+(85, 'Sandhya', '9876500085', 'Pune'),
+(86, 'Aparna', '9876500086', 'Delhi'),
+(87, 'Rupa', '9876500087', 'Kolkata'),
+(88, 'Nandini', '9876500088', 'Vijayawada'),
+(89, 'Bindu', '9876500089', 'Guntur'),
+(90, 'Shilpa', '9876500090', 'Warangal'),
+(91, 'Aditya', '9876500091', 'Hyderabad'),
+(92, 'Pavan Teja', '9876500092', 'Bangalore'),
+(93, 'Vamsi Krishna', '9876500093', 'Chennai'),
+(94, 'Sai Charan', '9876500094', 'Mumbai'),
+(95, 'Lokesh', '9876500095', 'Pune'),
+(96, 'Rakesh', '9876500096', 'Delhi'),
+(97, 'Kalyan', '9876500097', 'Kolkata'),
+(98, 'Sandeep', '9876500098', 'Vijayawada'),
+(99, 'Abhiram', '9876500099', 'Guntur'),
+(100, 'Mohan Kumar', '9876500100', 'Warangal');
+
+SELECT * FROM EMPLOYEE_DATA WHERE EID = 100;
+SELECT DISTINCT CITY FROM EMPLOYEE_DATA ORDER BY CITY;
+SELECT COUNT(DISTINCT CITY) FROM EMPLOYEE_DATA;
+SELECT COUNT(DISTINCT EID) FROM EMPLOYEE_DATA;
+SELECT EID, ENAME, CONTACT_NO, CITY FROM EMPLOYEE_DATA WHERE CITY = 'Hyderabad' ORDER BY ENAME DESC;
+SELECT EID, ENAME, CONTACT_NO, CITY FROM EMPLOYEE_DATA ORDER BY ENAME DESC, EID;
+INSERT INTO EMPLOYEE_DATA (EID, ENAME, CONTACT_NO, CITY)
+VALUES (101, 'KiranKumar Mandarapu', '9705430428', 'Hyderabad');
+SELECT EID, ENAME, CONTACT_NO, CITY FROM EMPLOYEE_DATA WHERE ENAME = "KiranKumar Mandarapu" AND (CITY = "Hyderabad" or CITY = "Rajahmundry");
+INSERT INTO EMPLOYEE_DATA (EID, ENAME, CONTACT_NO, CITY)
+VALUES (102, 'KiranKumar Mandarapu', '9705430428', 'Rajahmundry');
+SELECT EID, ENAME, CONTACT_NO, CITY FROM EMPLOYEE_DATA WHERE ENAME = "KiranKumar Mandarapu" and NOT CITY = "Hyderabad" ;
+INSERT INTO EMPLOYEE_DATA (EID, ENAME, CONTACT_NO, CITY)
+VALUES 
+	(103,'Harish Munuga','9865986566','Hyderabad'),
+    (104,'Katta Kalyan','9856985698','Chelluru');
+SELECT EID,ENAME,CONTACT_NO,CITY FROM EMPLOYEE_DATA WHERE ENAME = "KIRANKUMAR BALABALJI MANDARAPU";
+UPDATE EMPLOYEE_DATA SET ENAME = "KIRANKUMAR BALABALJI MANDARAPU" WHERE ENAME = "KiranKumar Mandarapu";
+DESC EMPLOYEE_DATA;
+UPDATE EMPLOYEE_DATA SET CONTACT_NO = "9666036339" WHERE EID = 102;
+DELETE FROM EMPLOYEE_DATA WHERE EID = 101;
+SELECT EID,ENAME,CONTACT_NO, CITY FROM EMPLOYEE_DATA WHERE CITY = "Hyderabad";
+DELETE FROM EMPLOYEE_DATA WHERE CITY = "Pune";
+SELECT EID,ENAME,CONTACT_NO,CITY FROM EMPLOYEE_DATA WHERE CITY = "Hyderabad" LIMIT 5;
+SELECT MIN(EID) FROM EMPLOYEE_DATA;
+SELECT MAX(EID) FROM EMPLOYEE_DATA;
+SELECT COUNT(EID) FROM EMPLOYEE_DATA;
+SELECT SUM(EID) FROM EMPLOYEE_DATA;
+SELECT AVG(EID) FROM EMPLOYEE_DATA;
+INSERT INTO EMPLOYEE_DATA (EID, ENAME, CONTACT_NO, CITY) VALUES (105,"A","1","A"),(106,"Ab","2","Ab"),(107,"Abc","3","Abc");
+SELECT EID,ENAME,CONTACT_NO,CITY FROM EMPLOYEE_DATA WHERE ENAME LIKE "A_";
+SELECT EID,ENAME,CONTACT_NO,CITY FROM EMPLOYEE_DATA WHERE ENAME LIKE "_b";
+SELECT EID,ENAME,CONTACT_NO,CITY FROM EMPLOYEE_DATA WHERE ENAME LIKE "A%";
+SELECT EID,ENAME,CONTACT_NO,CITY FROM EMPLOYEE_DATA WHERE ENAME LIKE "%A%";
+SELECT EID,ENAME,CONTACT_NO,CITY FROM EMPLOYEE_DATA WHERE CITY LIKE "H%d";
+SELECT MAX(EID) FROM EMPLOYEE_DATA;
+INSERT INTO EMPLOYEE_DATA (EID,ENAME,CONTACT_NO,CITY) VALUES (108, "London","1234567891","London"),(109,"Lindon", "123445678","Lindon");
+SELECT EID,ENAME,CONTACT_NO,CITY FROM EMPLOYEE_DATA WHERE CITY LIKE "L_n_on";
+SELECT EID,ENAME,CONTACT_NO,CITY FROM EMPLOYEE_DATA WHERE CITY IN ("Hyderabad","Warangal") limit 6;
+CREATE TABLE STUDENT_DETAILS (
+	SID INT NOT NULL,
+    SNAME VARCHAR(100) NOT NULL,
+    ENGLISH INT NOT NULL,
+    TELUGU INT NOT NULL,
+    HINDI INT NOT NULL,
+    MATHS INT NOT NULL,
+    SCIENCE INT NOT NULL,
+    SOCIAL INT NOT NULL,
+    SCONTACT_NO VARCHAR(10) NOT NULL,
+    PRIMARY KEY (SID, SCONTACT_NO));
+commit;
+INSERT INTO STUDENT_DETAILS
+(SID, SNAME, ENGLISH, TELUGU, HINDI, MATHS, SCIENCE, SOCIAL, SCONTACT_NO)
+VALUES
+(1, 'Kiran Kumar', 85, 90, 78, 95, 88, 82, '9705430001'),
+(2, 'Satish Kumar', 78, 85, 80, 88, 92, 75, '9705430002'),
+(3, 'Sudhir Kumar', 90, 92, 85, 96, 91, 89, '9705430003'),
+(4, 'Ramesh Kumar', 65, 70, 68, 75, 72, 80, '9705430004'),
+(5, 'Suresh Kumar', 88, 82, 90, 85, 87, 91, '9705430005'),
+(6, 'Rajesh Kumar', 72, 78, 75, 80, 85, 77, '9705430006'),
+(7, 'Mahesh Kumar', 95, 92, 89, 98, 94, 90, '9705430007'),
+(8, 'Praveen Kumar', 81, 86, 79, 90, 88, 84, '9705430008'),
+(9, 'Naveen Kumar', 76, 80, 82, 85, 79, 88, '9705430009'),
+(10, 'Ravi Kumar', 89, 91, 86, 93, 90, 87, '9705430010'),
+(11, 'Arun Kumar', 68, 72, 75, 78, 80, 74, '9705430011'),
+(12, 'Varun Kumar', 92, 88, 90, 95, 93, 91, '9705430012'),
+(13, 'Anil Kumar', 75, 79, 82, 84, 78, 80, '9705430013'),
+(14, 'Sunil Kumar', 84, 87, 85, 89, 91, 86, '9705430014'),
+(15, 'Manoj Kumar', 70, 75, 72, 80, 77, 82, '9705430015'),
+(16, 'Vijay Kumar', 96, 94, 92, 99, 97, 95, '9705430016'),
+(17, 'Ajay Kumar', 82, 84, 80, 86, 88, 85, '9705430017'),
+(18, 'Sanjay Kumar', 77, 81, 79, 83, 85, 80, '9705430018'),
+(19, 'Rohit Kumar', 91, 89, 94, 96, 92, 90, '9705430019'),
+(20, 'Pavan Kumar', 85, 88, 83, 91, 87, 89, '9705430020'),
+(21, 'Lakshmi Devi', 93, 95, 91, 97, 96, 94, '9705430021'),
+(22, 'Sita Devi', 78, 82, 85, 80, 84, 88, '9705430022'),
+(23, 'Geetha Devi', 86, 90, 88, 92, 89, 91, '9705430023'),
+(24, 'Radha Devi', 72, 76, 79, 81, 75, 80, '9705430024'),
+(25, 'Padma Devi', 89, 87, 90, 94, 91, 88, '9705430025'),
+(26, 'Swathi', 95, 93, 96, 98, 94, 92, '9705430026'),
+(27, 'Bhavani', 80, 85, 82, 88, 86, 84, '9705430027'),
+(28, 'Priya', 88, 91, 89, 93, 90, 87, '9705430028'),
+(29, 'Divya', 75, 80, 78, 84, 82, 79, '9705430029'),
+(30, 'Kavitha', 91, 94, 90, 96, 93, 92, '9705430030'),
+(31, 'Sravani', 83, 86, 85, 89, 87, 90, '9705430031'),
+(32, 'Harika', 90, 92, 88, 95, 91, 94, '9705430032'),
+(33, 'Anusha', 77, 82, 80, 85, 83, 81, '9705430033'),
+(34, 'Deepika', 85, 88, 86, 90, 89, 87, '9705430034'),
+(35, 'Sneha', 92, 90, 94, 97, 95, 93, '9705430035'),
+(36, 'Pooja', 68, 73, 70, 76, 74, 78, '9705430036'),
+(37, 'Meena', 81, 84, 82, 87, 85, 89, '9705430037'),
+(38, 'Latha', 88, 86, 90, 92, 91, 89, '9705430038'),
+(39, 'Sowmya', 94, 96, 92, 98, 95, 93, '9705430039'),
+(40, 'Madhavi', 79, 83, 81, 86, 84, 82, '9705430040'),
+(41, 'Chandra Sekhar', 86, 89, 84, 91, 88, 90, '9705430041'),
+(42, 'Krishna Rao', 90, 92, 91, 95, 93, 89, '9705430042'),
+(43, 'Venkatesh', 74, 78, 76, 82, 80, 85, '9705430043'),
+(44, 'Raghavendra', 88, 91, 89, 94, 92, 90, '9705430044'),
+(45, 'Nagarjuna', 82, 85, 83, 88, 86, 84, '9705430045'),
+(46, 'Srinivas', 95, 97, 94, 99, 96, 95, '9705430046'),
+(47, 'Mohan Rao', 71, 75, 73, 79, 77, 81, '9705430047'),
+(48, 'Gopal Krishna', 89, 87, 91, 93, 90, 88, '9705430048'),
+(49, 'Ramachandra', 80, 84, 82, 86, 85, 83, '9705430049'),
+(50, 'Dinesh Kumar', 92, 94, 90, 97, 95, 93, '9705430050'),
+(51, 'Mounika', 87, 90, 88, 93, 91, 89, '9705430051'),
+(52, 'Manasa', 76, 80, 78, 84, 82, 85, '9705430052'),
+(53, 'Sirisha', 93, 95, 92, 98, 96, 94, '9705430053'),
+(54, 'Sushma', 84, 86, 83, 89, 87, 90, '9705430054'),
+(55, 'Niharika', 90, 92, 89, 95, 93, 91, '9705430055'),
+(56, 'Prasanna', 72, 76, 74, 80, 78, 82, '9705430056'),
+(57, 'Akhila', 88, 91, 90, 94, 92, 89, '9705430057'),
+(58, 'Sravya', 95, 93, 96, 99, 97, 94, '9705430058'),
+(59, 'Keerthi', 81, 85, 83, 87, 86, 84, '9705430059'),
+(60, 'Vaishnavi', 89, 92, 90, 95, 93, 91, '9705430060'),
+(61, 'Harish Kumar', 78, 82, 80, 85, 83, 87, '9705430061'),
+(62, 'Nikhil Kumar', 91, 94, 92, 97, 95, 93, '9705430062'),
+(63, 'Akash Kumar', 85, 88, 86, 91, 89, 87, '9705430063'),
+(64, 'Abhishek Kumar', 73, 77, 75, 81, 79, 83, '9705430064'),
+(65, 'Karthik Kumar', 90, 93, 91, 96, 94, 92, '9705430065'),
+(66, 'Surya Kumar', 82, 86, 84, 89, 87, 85, '9705430066'),
+(67, 'Chaitanya', 96, 94, 97, 99, 98, 95, '9705430067'),
+(68, 'Teja', 79, 83, 81, 86, 84, 88, '9705430068'),
+(69, 'Sai Kumar', 88, 90, 89, 94, 92, 91, '9705430069'),
+(70, 'Prasad', 75, 79, 77, 83, 81, 85, '9705430070'),
+(71, 'Madhusudhan', 92, 95, 93, 98, 96, 94, '9705430071'),
+(72, 'Ramakrishna', 84, 87, 85, 90, 88, 86, '9705430072'),
+(73, 'Shankar', 70, 74, 72, 78, 76, 80, '9705430073'),
+(74, 'Narayana', 89, 91, 90, 95, 93, 92, '9705430074'),
+(75, 'Jagadeesh', 81, 85, 83, 88, 86, 84, '9705430075'),
+(76, 'Bharath', 94, 96, 93, 99, 97, 95, '9705430076'),
+(77, 'Charan', 86, 89, 87, 92, 90, 88, '9705430077'),
+(78, 'Yashwanth', 77, 81, 79, 84, 82, 86, '9705430078'),
+(79, 'Aditya', 90, 93, 91, 96, 94, 92, '9705430079'),
+(80, 'Pavan Teja', 83, 87, 85, 90, 88, 86, '9705430080');
+SELECT SID,SNAME,ENGLISH,HINDI,TELUGU,MATHS,SCIENCE,SOCIAL,SCONTACT_NO FROM STUDENT_DETAILS;
+SELECT SID,SNAME,ENGLISH,HINDI,TELUGU,MATHS,SCIENCE,SOCIAL,SCONTACT_NO FROM STUDENT_DETAILS WHERE SNAME LIKE "%Kumar";
+SELECT SID,SNAME,ENGLISH,HINDI,TELUGU,MATHS,SCIENCE,SOCIAL,SCONTACT_NO, (ENGLISH + HINDI + TELUGU + MATHS + SCIENCE + SOCIAL) AS TOTAL_MARKS FROM STUDENT_DETAILS;
+SELECT SID,SNAME,ENGLISH,HINDI,TELUGU,MATHS,SCIENCE,SOCIAL,SCONTACT_NO, (ENGLISH + HINDI + TELUGU + MATHS + SCIENCE + SOCIAL) AS TOTAL_MARKS FROM 
+STUDENT_DETAILS ORDER BY TOTAL_MARKS DESC LIMIT 5;
+SELECT SID,SNAME,ENGLISH,HINDI,TELUGU,MATHS,SCIENCE,SOCIAL,SCONTACT_NO, (ENGLISH + HINDI + TELUGU + MATHS + SCIENCE + SOCIAL) AS TOTAL_MARKS FROM 
+STUDENT_DETAILS ORDER BY TOTAL_MARKS DESC, SNAME LIMIT 5;
+SELECT SID,SNAME,ENGLISH,HINDI,TELUGU,MATHS,SCIENCE,SOCIAL,SCONTACT_NO, (ENGLISH + HINDI + TELUGU + MATHS + SCIENCE + SOCIAL) AS TOTAL_MARKS FROM 
+STUDENT_DETAILS WHERE (ENGLISH + HINDI + TELUGU + MATHS + SCIENCE + SOCIAL) BETWEEN 300 AND 600 ORDER BY TOTAL_MARKS DESC;
+SELECT SID,SNAME,ENGLISH,HINDI,TELUGU,MATHS,SCIENCE,SOCIAL,SCONTACT_NO, (ENGLISH + HINDI + TELUGU + MATHS + SCIENCE + SOCIAL) AS TOTAL_MARKS FROM 
+STUDENT_DETAILS WHERE (ENGLISH + HINDI + TELUGU + MATHS + SCIENCE + SOCIAL) NOT BETWEEN 300 AND 520 ORDER BY TOTAL_MARKS DESC;
+SELECT SID,SNAME, concat_ws(",",SID,SNAME,SCONTACT_NO) AS STUDENT_DETAILS FROM STUDENT_DETAILS;
+CREATE TABLE STUDENT_PERSONAL_DETAILS(
+	SID INT NOT NULL,
+    SNAME VARCHAR(200) NOT NULL,
+    CITY VARCHAR(200) NOT NULL,
+    PRIMARY KEY(SID));
+INSERT INTO STUDENT_PERSONAL_DETAILS (SID, SNAME, CITY)
+VALUES
+(1, 'Kiran Kumar', 'Hyderabad'),
+(2, 'Satish Kumar', 'Bangalore'),
+(3, 'Sudhir Kumar', 'Chennai'),
+(4, 'Ramesh Kumar', 'Mumbai'),
+(5, 'Suresh Kumar', 'Pune'),
+(6, 'Rajesh Kumar', 'Delhi'),
+(7, 'Mahesh Kumar', 'Kolkata'),
+(8, 'Praveen Kumar', 'Vijayawada'),
+(9, 'Naveen Kumar', 'Guntur'),
+(10, 'Ravi Kumar', 'Warangal'),
+(11, 'Arun Kumar', 'Hyderabad'),
+(12, 'Varun Kumar', 'Bangalore'),
+(13, 'Anil Kumar', 'Chennai'),
+(14, 'Sunil Kumar', 'Mumbai'),
+(15, 'Manoj Kumar', 'Pune'),
+(16, 'Vijay Kumar', 'Delhi'),
+(17, 'Ajay Kumar', 'Kolkata'),
+(18, 'Sanjay Kumar', 'Vijayawada'),
+(19, 'Rohit Kumar', 'Guntur'),
+(20, 'Pavan Kumar', 'Warangal'),
+(21, 'Lakshmi Devi', 'Hyderabad'),
+(22, 'Sita Devi', 'Bangalore'),
+(23, 'Geetha Devi', 'Chennai'),
+(24, 'Radha Devi', 'Mumbai'),
+(25, 'Padma Devi', 'Pune'),
+(26, 'Swathi', 'Delhi'),
+(27, 'Bhavani', 'Kolkata'),
+(28, 'Priya', 'Vijayawada'),
+(29, 'Divya', 'Guntur'),
+(30, 'Kavitha', 'Warangal'),
+(31, 'Sravani', 'Hyderabad'),
+(32, 'Harika', 'Bangalore'),
+(33, 'Anusha', 'Chennai'),
+(34, 'Deepika', 'Mumbai'),
+(35, 'Sneha', 'Pune'),
+(36, 'Pooja', 'Delhi'),
+(37, 'Meena', 'Kolkata'),
+(38, 'Latha', 'Vijayawada'),
+(39, 'Sowmya', 'Guntur'),
+(40, 'Madhavi', 'Warangal'),
+(41, 'Chandra Sekhar', 'Hyderabad'),
+(42, 'Krishna Rao', 'Bangalore'),
+(43, 'Venkatesh', 'Chennai'),
+(44, 'Raghavendra', 'Mumbai'),
+(45, 'Nagarjuna', 'Pune'),
+(46, 'Srinivas', 'Delhi'),
+(47, 'Mohan Rao', 'Kolkata'),
+(48, 'Gopal Krishna', 'Vijayawada'),
+(49, 'Ramachandra', 'Guntur'),
+(50, 'Dinesh Kumar', 'Warangal'),
+(51, 'Mounika', 'Hyderabad'),
+(52, 'Manasa', 'Bangalore'),
+(53, 'Sirisha', 'Chennai'),
+(54, 'Sushma', 'Mumbai'),
+(55, 'Niharika', 'Pune'),
+(56, 'Prasanna', 'Delhi'),
+(57, 'Akhila', 'Kolkata'),
+(58, 'Sravya', 'Vijayawada'),
+(59, 'Keerthi', 'Guntur'),
+(60, 'Vaishnavi', 'Warangal'),
+(61, 'Harish Kumar', 'Hyderabad'),
+(62, 'Nikhil Kumar', 'Bangalore'),
+(63, 'Akash Kumar', 'Chennai'),
+(64, 'Abhishek Kumar', 'Mumbai'),
+(65, 'Karthik Kumar', 'Pune'),
+(66, 'Surya Kumar', 'Delhi'),
+(67, 'Chaitanya', 'Kolkata'),
+(68, 'Teja', 'Vijayawada'),
+(69, 'Sai Kumar', 'Guntur'),
+(70, 'Prasad', 'Warangal'),
+(71, 'Madhusudhan', 'Hyderabad'),
+(72, 'Ramakrishna', 'Bangalore'),
+(73, 'Shankar', 'Chennai'),
+(74, 'Narayana', 'Mumbai'),
+(75, 'Jagadeesh', 'Pune'),
+(76, 'Bharath', 'Delhi'),
+(77, 'Charan', 'Kolkata'),
+(78, 'Yashwanth', 'Vijayawada'),
+(79, 'Aditya', 'Guntur'),
+(80, 'Pavan Teja', 'Warangal');
+
+SELECT SID,SNAME,CITY FROM STUDENT_PERSONAL_DETAILS;
+SELECT SD.SID, SD.SNAME, SPD.CITY FROM STUDENT_DETAILS SD INNER JOIN STUDENT_PERSONAL_DETAILS SPD ON SD.SNAME = SPD.SNAME;
+SELECT SD.SID, SD.SNAME, SPD.CITY FROM STUDENT_DETAILS SD LEFT JOIN STUDENT_PERSONAL_DETAILS SPD ON SD.SNAME = SPD.SNAME;
+SELECT SD.SID, SD.SNAME, SPD.CITY FROM STUDENT_DETAILS SD RIGHT JOIN STUDENT_PERSONAL_DETAILS SPD ON SD.SNAME = SPD.SNAME;
+SELECT SD.SID, SPD.CITY FROM STUDENT_DETAILS SD CROSS JOIN STUDENT_PERSONAL_DETAILS SPD;
+DESC STUDENT_PERSONAL_DETAILS;
+UPDATE STUDENT_PERSONAL_DETAILS SET CITY = "SECUNDERABAD" WHERE CITY = "HYDERABAD";
+commit;
+CREATE TABLE ELEMENT_DETAILS(
+	EID INT NOT NULL,
+    ELEMENT_NAME VARCHAR(100) NOT NULL,
+    ECODE INT NOT NULL,
+    PRIMARY KEY(EID,ECODE));
+INSERT INTO ELEMENT_DETAILS ( EID, ELEMENT_NAME, ECODE) VALUES (36,"KIRANKUMAR",35),(35,"SATISHKUMAR",35),(34,"SIVAKUMAR",34),(33,"SUDHIRKUMAR",37);
+SELECT E1.EID, E1.ELEMENT_NAME, E2.ECODE FROM ELEMENT_DETAILS E1, ELEMENT_DETAILS E2 WHERE E1.EID = E2.ECODE;
+SELECT SID, SNAME FROM STUDENT_DETAILS UNION SELECT SID,CITY FROM STUDENT_PERSONAL_DETAILS;
+SELECT SID, SNAME FROM STUDENT_DETAILS UNION ALL SELECT SID,CITY FROM STUDENT_PERSONAL_DETAILS;
+SELECT CITY, COUNT(SID) AS TOTAL_NUMBER_OF_STUDENTS FROM STUDENT_PERSONAL_DETAILS GROUP BY CITY;
+SELECT * FROM STUDENT_PERSONAL_DETAILS;
+INSERT INTO STUDENT_PERSONAL_DETAILS(SID,SNAME, CITY) VALUES (81,"Harish Munuga","SECUNDERABAD");
+SELECT CITY, COUNT(SID) AS TOTAL_STUDENTS FROM STUDENT_PERSONAL_DETAILS GROUP BY CITY HAVING TOTAL_STUDENTS > 8;
+SELECT SD.SID, SPD.CITY FROM STUDENT_DETAILS SD INNER JOIN STUDENT_PERSONAL_DETAILS SPD WHERE EXISTS ( SELECT SID FROM STUDENT_DETAILS WHERE SID < 10);
+SELECT SID, SNAME,
+CASE
+	WHEN CITY = "SECUNDERABAD" THEN "TOWN"
+    ELSE "VILLAGE"
+END AS TOWN_VILLAGE
+FROM STUDENT_PERSONAL_DETAILS;
+commit;
+CALL get_Student_Personal_Details_By_CityName("SECUNDERABAD");
+-- This is comment from MySQL
+CREATE TABLE PARENT_DETAILS(
+	PID INT NOT NULL,
+    SID INT NOT NULL,
+    FOREIGN KEY (SID) REFERENCES STUDENT_PERSONAL_DETAILS(SID),
+    PARENT_NAME VARCHAR(100) NOT NULL,
+    PRIMARY KEY(PARENT_NAME));
+DESC PARENT_DETAILS;
+SELECT DISTINCT(CITY) FROM STATION WHERE CITY REGEXP "^[aeiou]";
+SELECT DISTINCT(CITY) FROM STATION WHERE CITY REGEXP "[aeiou]$";
+SELECT LENGTH(SNAME) FROM STUDENT_PERSONAL_DETAILS;
+(SELECT CITY, LENGTH(CITY) FROM STATION ORDER BY LENGTH(CITY), CITY LIMIT 1)
+UNION
+(SELECT CITY, LENGTH(CITY) FROM STATION ORDER BY LENGTH(CITY) DESC, CITY LIMIT 1); 
+SELECT DISTINCT(CITY) FROM STATION WHERE CITY REGEXP "^[aeiou].*[aeiou]$";
+(SELECT CITY, LENGTH(CITY) FROM STATION ORDER BY LENGTH(CITY), CITY LIMIT 1)
+UNION
+(SELECT CITY, LENGTH(CITY) FROM STATION ORDER BY LENGTH(CITY) DESC, CITY LIMIT 1);
+SELECT NAME FROM STUDENTS WHERE MARKS > 75 ORDER BY RIGHT(NAME, 3) ASC, ID ASC;
+SELECT RIGHT(SNAME,4) FROM STUDENT_PERSONAL_DETAILS;
+SELECT
+    CASE
+        WHEN A + B <= C OR A + C <= B OR B + C <= A
+            THEN 'Not A Triangle'
+
+        WHEN A = B AND B = C
+            THEN 'Equilateral'
+
+        WHEN A = B OR B = C OR A = C
+            THEN 'Isosceles'
+
+        ELSE 'Scalene'
+    END AS TRIANGLE_TYPE
+FROM TRIANGLES;
+
+
+
+Types of TriAngle completed.
