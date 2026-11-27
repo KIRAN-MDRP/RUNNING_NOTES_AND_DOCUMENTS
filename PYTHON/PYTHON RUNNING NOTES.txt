@@ -1188,7 +1188,13 @@ os._exit(0) - PVM will shut down here.
 
 SESSION 32:
 =================
-
+Nested try except and finally blocks
+There are two types of exceptons.
+	1)Predefined exceptions (Valueerror, Nameerror, TypeError etc)
+	2)Userdefined exceptions(Customized Errors)
+	
+We do have else block in Exception handling. If there are no exceptions are raised during program executioon,
+then else block will get executed.
 	
 
 	
