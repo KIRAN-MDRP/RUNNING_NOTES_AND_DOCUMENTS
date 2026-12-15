@@ -613,3 +613,444 @@ INNER JOIN BOWLER_DETAILS BL ON BL.BID = BT.BTID;
 SELECT PD.PID,PD.PNAME,PD.PSKILL,BT.BTTYPE,BL.BTYPE FROM PLAYER_DETAILS PD LEFT OUTER JOIN BATTING_TYPE BT ON PD.PID = BT.BTID
 LEFT OUTER JOIN BOWLER_DETAILS BL ON BL.BID = BT.BTID;
 
+'^[[:alnum:]_.%+-]+@[[:alnum:].-]+MAIL\.COM$'
+
+'^https://www.[[:alnum:]]+\.com','i'
+
+CREATE TABLE STUDENT_DETAILS(
+    SID NUMBER NOT NULL,
+    SNAME VARCHAR2(100) NOT NULL,
+    SAGE NUMBER NOT NULL,
+    PNAME VARCHAR2(200) NOT NULL,
+    SCONTACT VARCHAR2(10) NOT NULL,
+    PRIMARY KEY (SID,SCONTACT)
+)
+
+INSERT ALL
+    INTO STUDENT_DETAILS VALUES (1, 'Aarav Sharma', 18, 'Rajesh Sharma', '9000000001')
+    INTO STUDENT_DETAILS VALUES (2, 'Ananya Patel', 19, 'Meena Patel', '9000000002')
+    INTO STUDENT_DETAILS VALUES (3, 'Rohan Kumar', 20, 'Suresh Kumar', '9000000003')
+    INTO STUDENT_DETAILS VALUES (4, 'Diya Reddy', 18, 'Lakshmi Reddy', '9000000004')
+    INTO STUDENT_DETAILS VALUES (5, 'Vivaan Singh', 21, 'Amit Singh', '9000000005')
+    INTO STUDENT_DETAILS VALUES (6, 'Isha Nair', 19, 'Priya Nair', '9000000006')
+    INTO STUDENT_DETAILS VALUES (7, 'Arjun Gupta', 20, 'Neha Gupta', '9000000007')
+    INTO STUDENT_DETAILS VALUES (8, 'Meera Joshi', 18, 'Sunil Joshi', '9000000008')
+    INTO STUDENT_DETAILS VALUES (9, 'Kabir Rao', 22, 'Kavita Rao', '9000000009')
+    INTO STUDENT_DETAILS VALUES (10, 'Saanvi Das', 19, 'Anil Das', '9000000010')
+    INTO STUDENT_DETAILS VALUES (11, 'Aditya Verma', 20, 'Pooja Verma', '9000000011')
+    INTO STUDENT_DETAILS VALUES (12, 'Aanya Iyer', 18, 'Ravi Iyer', '9000000012')
+    INTO STUDENT_DETAILS VALUES (13, 'Reyansh Shah', 21, 'Nisha Shah', '9000000013')
+    INTO STUDENT_DETAILS VALUES (14, 'Myra Menon', 19, 'Kiran Menon', '9000000014')
+    INTO STUDENT_DETAILS VALUES (15, 'Krishna Bhat', 20, 'Deepa Bhat', '9000000015')
+    INTO STUDENT_DETAILS VALUES (16, 'Sara Khan', 18, 'Imran Khan', '9000000016')
+    INTO STUDENT_DETAILS VALUES (17, 'Atharv Jain', 22, 'Ritu Jain', '9000000017')
+    INTO STUDENT_DETAILS VALUES (18, 'Tara Pillai', 19, 'Mohan Pillai', '9000000018')
+    INTO STUDENT_DETAILS VALUES (19, 'Dev Malhotra', 20, 'Sunita Malhotra', '9000000019')
+    INTO STUDENT_DETAILS VALUES (20, 'Nisha Kulkarni', 18, 'Vijay Kulkarni', '9000000020')
+    INTO STUDENT_DETAILS VALUES (21, 'Ishaan Kapoor', 21, 'Radhika Kapoor', '9000000021')
+    INTO STUDENT_DETAILS VALUES (22, 'Avni Chawla', 19, 'Manoj Chawla', '9000000022')
+    INTO STUDENT_DETAILS VALUES (23, 'Yash Thakur', 20, 'Seema Thakur', '9000000023')
+    INTO STUDENT_DETAILS VALUES (24, 'Riya Bose', 18, 'Sanjay Bose', '9000000024')
+    INTO STUDENT_DETAILS VALUES (25, 'Om Prakash', 22, 'Lalita Prakash', '9000000025')
+    INTO STUDENT_DETAILS VALUES (26, 'Zoya Ali', 19, 'Farah Ali', '9000000026')
+    INTO STUDENT_DETAILS VALUES (27, 'Dhruv Sethi', 20, 'Asha Sethi', '9000000027')
+    INTO STUDENT_DETAILS VALUES (28, 'Kavya Rao', 18, 'Nitin Rao', '9000000028')
+    INTO STUDENT_DETAILS VALUES (29, 'Manav Arora', 21, 'Shalini Arora', '9000000029')
+    INTO STUDENT_DETAILS VALUES (30, 'Pihu Ghosh', 19, 'Rakesh Ghosh', '9000000030')
+    INTO STUDENT_DETAILS VALUES (31, 'Neil Fernandes', 20, 'Maria Fernandes', '9000000031')
+    INTO STUDENT_DETAILS VALUES (32, 'Aditi Sinha', 18, 'Pradeep Sinha', '9000000032')
+    INTO STUDENT_DETAILS VALUES (33, 'Shaurya Mehta', 22, 'Anita Mehta', '9000000033')
+    INTO STUDENT_DETAILS VALUES (34, 'Kiara Dutta', 19, 'Subhash Dutta', '9000000034')
+    INTO STUDENT_DETAILS VALUES (35, 'Parth Desai', 20, 'Hema Desai', '9000000035')
+    INTO STUDENT_DETAILS VALUES (36, 'Mira Sood', 18, 'Rajiv Sood', '9000000036')
+    INTO STUDENT_DETAILS VALUES (37, 'Ayaan Bose', 21, 'Madhuri Bose', '9000000037')
+    INTO STUDENT_DETAILS VALUES (38, 'Tanvi Shetty', 19, 'Ganesh Shetty', '9000000038')
+    INTO STUDENT_DETAILS VALUES (39, 'Ritvik Sen', 20, 'Mousumi Sen', '9000000039')
+    INTO STUDENT_DETAILS VALUES (40, 'Ira Deshmukh', 18, 'Prakash Deshmukh', '9000000040')
+    INTO STUDENT_DETAILS VALUES (41, 'Samar Gill', 22, 'Harpreet Gill', '9000000041')
+    INTO STUDENT_DETAILS VALUES (42, 'Aarohi Naidu', 19, 'Chandra Naidu', '9000000042')
+    INTO STUDENT_DETAILS VALUES (43, 'Kunal Oberoi', 20, 'Rekha Oberoi', '9000000043')
+    INTO STUDENT_DETAILS VALUES (44, 'Anvi Bansal', 18, 'Rohit Bansal', '9000000044')
+    INTO STUDENT_DETAILS VALUES (45, 'Rudra Pawar', 21, 'Smita Pawar', '9000000045')
+    INTO STUDENT_DETAILS VALUES (46, 'Simran Kaur', 19, 'Jasbir Kaur', '9000000046')
+    INTO STUDENT_DETAILS VALUES (47, 'Nikhil Yadav', 20, 'Sunita Yadav', '9000000047')
+    INTO STUDENT_DETAILS VALUES (48, 'Ishita Roy', 18, 'Amit Roy', '9000000048')
+    INTO STUDENT_DETAILS VALUES (49, 'Pranav Hegde', 22, 'Shobha Hegde', '9000000049')
+    INTO STUDENT_DETAILS VALUES (50, 'Mahi Choudhary', 19, 'Dinesh Choudhary', '9000000050')
+    INTO STUDENT_DETAILS VALUES (51, 'Aryan Saxena', 20, 'Kavita Saxena', '9000000051')
+    INTO STUDENT_DETAILS VALUES (52, 'Sia Mukherjee', 18, 'Arindam Mukherjee', '9000000052')
+    INTO STUDENT_DETAILS VALUES (53, 'Raghav Bedi', 21, 'Meena Bedi', '9000000053')
+    INTO STUDENT_DETAILS VALUES (54, 'Navya Krishnan', 19, 'Sridhar Krishnan', '9000000054')
+    INTO STUDENT_DETAILS VALUES (55, 'Varun Anand', 20, 'Geeta Anand', '9000000055')
+    INTO STUDENT_DETAILS VALUES (56, 'Jhanvi Puri', 18, 'Ashok Puri', '9000000056')
+    INTO STUDENT_DETAILS VALUES (57, 'Lakshya Goyal', 22, 'Nirmala Goyal', '9000000057')
+    INTO STUDENT_DETAILS VALUES (58, 'Aisha Qureshi', 19, 'Salim Qureshi', '9000000058')
+    INTO STUDENT_DETAILS VALUES (59, 'Kartik Babu', 20, 'Radha Babu', '9000000059')
+    INTO STUDENT_DETAILS VALUES (60, 'Veda Srinivas', 18, 'Ramesh Srinivas', '9000000060')
+    INTO STUDENT_DETAILS VALUES (61, 'Harsh Vardhan', 21, 'Usha Vardhan', '9000000061')
+    INTO STUDENT_DETAILS VALUES (62, 'Nandini Lal', 19, 'Ashish Lal', '9000000062')
+    INTO STUDENT_DETAILS VALUES (63, 'Madhav Tripathi', 20, 'Sharda Tripathi', '9000000063')
+    INTO STUDENT_DETAILS VALUES (64, 'Sakshi Kohli', 18, 'Ramesh Kohli', '9000000064')
+    INTO STUDENT_DETAILS VALUES (65, 'Abhinav Rane', 22, 'Sunanda Rane', '9000000065')
+    INTO STUDENT_DETAILS VALUES (66, 'Trisha Paul', 19, 'Debashish Paul', '9000000066')
+    INTO STUDENT_DETAILS VALUES (67, 'Veer Chauhan', 20, 'Kusum Chauhan', '9000000067')
+    INTO STUDENT_DETAILS VALUES (68, 'Radhika Pillai', 18, 'Suresh Pillai', '9000000068')
+    INTO STUDENT_DETAILS VALUES (69, 'Keshav Mittal', 21, 'Renu Mittal', '9000000069')
+    INTO STUDENT_DETAILS VALUES (70, 'Sonal Borkar', 19, 'Mahesh Borkar', '9000000070')
+    INTO STUDENT_DETAILS VALUES (71, 'Aman Tiwari', 20, 'Shweta Tiwari', '9000000071')
+    INTO STUDENT_DETAILS VALUES (72, 'Esha Anand', 18, 'Vivek Anand', '9000000072')
+    INTO STUDENT_DETAILS VALUES (73, 'Gautam Lamba', 22, 'Rashmi Lamba', '9000000073')
+    INTO STUDENT_DETAILS VALUES (74, 'Charvi Suri', 19, 'Pankaj Suri', '9000000074')
+    INTO STUDENT_DETAILS VALUES (75, 'Rishi Bhandari', 20, 'Sunita Bhandari', '9000000075')
+    INTO STUDENT_DETAILS VALUES (76, 'Manya Jha', 18, 'Sanjay Jha', '9000000076')
+    INTO STUDENT_DETAILS VALUES (77, 'Tejas Kamat', 21, 'Madhavi Kamat', '9000000077')
+    INTO STUDENT_DETAILS VALUES (78, 'Apoorva Naik', 19, 'Shankar Naik', '9000000078')
+    INTO STUDENT_DETAILS VALUES (79, 'Siddharth Walia', 20, 'Anjali Walia', '9000000079')
+    INTO STUDENT_DETAILS VALUES (80, 'Anushka Ghoshal', 18, 'Ranjit Ghoshal', '9000000080')
+    INTO STUDENT_DETAILS VALUES (81, 'Ronav Dey', 22, 'Chitra Dey', '9000000081')
+    INTO STUDENT_DETAILS VALUES (82, 'Prisha Tomar', 19, 'Deepak Tomar', '9000000082')
+    INTO STUDENT_DETAILS VALUES (83, 'Chirag Bhatia', 20, 'Renu Bhatia', '9000000083')
+    INTO STUDENT_DETAILS VALUES (84, 'Mahika Salvi', 18, 'Ketan Salvi', '9000000084')
+    INTO STUDENT_DETAILS VALUES (85, 'Kiaan Mathew', 21, 'Jessy Mathew', '9000000085')
+    INTO STUDENT_DETAILS VALUES (86, 'Pallavi Sahu', 19, 'Rajendra Sahu', '9000000086')
+    INTO STUDENT_DETAILS VALUES (87, 'Naveen Reddy', 20, 'Vasudha Reddy', '9000000087')
+    INTO STUDENT_DETAILS VALUES (88, 'Anika Suresh', 18, 'Muralidhar Suresh', '9000000088')
+    INTO STUDENT_DETAILS VALUES (89, 'Dhanush Balan', 22, 'Uma Balan', '9000000089')
+    INTO STUDENT_DETAILS VALUES (90, 'Ira Kapoor', 19, 'Sandeep Kapoor', '9000000090')
+    INTO STUDENT_DETAILS VALUES (91, 'Yuvraj Bansal', 20, 'Preeti Bansal', '9000000091')
+    INTO STUDENT_DETAILS VALUES (92, 'Lavanya Raju', 18, 'Nagesh Raju', '9000000092')
+    INTO STUDENT_DETAILS VALUES (93, 'Sahil Grover', 21, 'Kiran Grover', '9000000093')
+    INTO STUDENT_DETAILS VALUES (94, 'Aarna Sethi', 19, 'Rajat Sethi', '9000000094')
+    INTO STUDENT_DETAILS VALUES (95, 'Mohit Jaiswal', 20, 'Sarla Jaiswal', '9000000095')
+    INTO STUDENT_DETAILS VALUES (96, 'Suhana D''Souza', 18, 'Michael D''Souza', '9000000096')
+    INTO STUDENT_DETAILS VALUES (97, 'Rohan Kulkarni', 22, 'Mira Kulkarni', '9000000097')
+    INTO STUDENT_DETAILS VALUES (98, 'Aditi Bhattacharya', 19, 'Suman Bhattacharya', '9000000098')
+    INTO STUDENT_DETAILS VALUES (99, 'Pari Wadhwa', 20, 'Vikas Wadhwa', '9000000099')
+    INTO STUDENT_DETAILS VALUES (100, 'Zainab Mirza', 18, 'Nadeem Mirza', '9000000100')
+SELECT 1 FROM dual;
+
+COMMIT;
+DESC STUDENT_DETAILS;
+SELECT SID, SNAME, SAGE, PNAME, SCONTACT FROM STUDENT_DETAILS ORDER BY SNAME DESC;
+CREATE TABLE UNIVERSITY_DETAILS(
+    UNIVERSITY_ID NUMBER NOT NULL,
+    UNIVERSITY_NAME VARCHAR2(100) NOT NULL,
+    CONSTRAINT PK_UNIVERSITY_DETAILS PRIMARY KEY (UNIVERSITY_ID)
+);
+INSERT ALL
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (1, 'University of Delhi')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (2, 'University of Mumbai')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (3, 'University of Calcutta')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (4, 'University of Madras')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (5, 'University of Hyderabad')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (6, 'Jawaharlal Nehru University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (7, 'Banaras Hindu University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (8, 'University of Calicut')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (9, 'Panjab University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (10, 'Savitribai Phule Pune University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (11, 'Anna University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (12, 'Osmania University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (13, 'Andhra University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (14, 'University of Kerala')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (15, 'University of Mysore')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (16, 'Bangalore University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (17, 'University of Rajasthan')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (18, 'University of Lucknow')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (19, 'Aligarh Muslim University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (20, 'Jamia Millia Islamia')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (21, 'University of Allahabad')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (22, 'Gujarat University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (23, 'University of Jammu')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (24, 'University of Kashmir')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (25, 'Kurukshetra University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (26, 'Mangalore University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (27, 'Bharathiar University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (28, 'Bharathidasan University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (29, 'Periyar University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (30, 'Visva-Bharati University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (31, 'North-Eastern Hill University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (32, 'Tezpur University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (33, 'Gauhati University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (34, 'Dibrugarh University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (35, 'University of Burdwan')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (36, 'Ranchi University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (37, 'Patna University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (38, 'Utkal University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (39, 'Sambalpur University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (40, 'Dr. Babasaheb Ambedkar Marathwada University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (41, 'Shivaji University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (42, 'Guru Nanak Dev University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (43, 'Devi Ahilya Vishwavidyalaya')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (44, 'Barkatullah University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (45, 'Hemchandracharya North Gujarat University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (46, 'Saurashtra University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (47, 'Karnatak University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (48, 'Tumkur University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (49, 'Kuvempu University')
+    INTO UNIVERSITY_DETAILS (UNIVERSITY_ID, UNIVERSITY_NAME) VALUES (50, 'Kannur University')
+SELECT 1 FROM DUAL;
+
+COMMIT;
+
+CREATE TABLE STUDENT_ADDRESS(
+    SID NUMBER NOT NULL,
+    UNIVERSITY_ID NUMBER NOT NULL,
+    SNAME VARCHAR2(100) NOT NULL,
+    HOUSE_NUMBER VARCHAR2(100) NOT NULL,
+    STREET_NAME VARCHAR2(100) NOT NULL,
+    LANDMARK VARCHAR2(100) NOT NULL,
+    TOWN_NAME VARCHAR2(100) NOT NULL,
+    DISTRICT_NAME VARCHAR2(100) NOT NULL,
+    STATE_NAME VARCHAR2(100) NOT NULL,
+    COUNTRY_NAME VARCHAR2(100) NOT NULL,
+    PINCODE_NUMBER VARCHAR2(100) NOT NULL,
+    CONSTRAINT PK_STUDENT_ADDRESS PRIMARY KEY(SID),
+    CONSTRAINT FK_STUDENT_ADDRESS FOREIGN KEY (UNIVERSITY_ID) REFERENCES UNIVERSITY_DETAILS);
+
+    
+COMMIT;
+
+DROP TABLE STUDENT_ADDRESS;
+SELECT * FROM STUDENT_ADDRESS;
+SELECT * FROM UNIVERSITY_DETAILS;
+
+INSERT ALL
+    INTO STUDENT_ADDRESS VALUES (1, 1, 'Aarav Sharma', '12A', 'MG Road', 'City Library', 'Bengaluru', 'Bengaluru Urban', 'Karnataka', 'India', '560001')
+    INTO STUDENT_ADDRESS VALUES (2, 2, 'Ananya Patel', '24', 'Ring Road', 'Central Park', 'Ahmedabad', 'Ahmedabad', 'Gujarat', 'India', '380001')
+    INTO STUDENT_ADDRESS VALUES (3, 3, 'Rohan Kumar', '7B', 'Anna Salai', 'Metro Station', 'Chennai', 'Chennai', 'Tamil Nadu', 'India', '600002')
+    INTO STUDENT_ADDRESS VALUES (4, 4, 'Diya Reddy', '18', 'Banjara Hills Road', 'Apollo Hospital', 'Hyderabad', 'Hyderabad', 'Telangana', 'India', '500034')
+    INTO STUDENT_ADDRESS VALUES (5, 5, 'Vivaan Singh', '31', 'Park Street', 'St. Xavier College', 'Kolkata', 'Kolkata', 'West Bengal', 'India', '700016')
+    INTO STUDENT_ADDRESS VALUES (6, 6, 'Isha Nair', '9', 'Church Street', 'Brigade Road', 'Bengaluru', 'Bengaluru Urban', 'Karnataka', 'India', '560001')
+    INTO STUDENT_ADDRESS VALUES (7, 7, 'Arjun Gupta', '45C', 'Satellite Road', 'Iscon Mall', 'Ahmedabad', 'Ahmedabad', 'Gujarat', 'India', '380015')
+    INTO STUDENT_ADDRESS VALUES (8, 8, 'Meera Joshi', '16', 'T Nagar Main Road', 'Pondy Bazaar', 'Chennai', 'Chennai', 'Tamil Nadu', 'India', '600017')
+    INTO STUDENT_ADDRESS VALUES (9, 9, 'Kabir Rao', '22A', 'Kukatpally Road', 'JNTU Metro', 'Hyderabad', 'Medchal-Malkajgiri', 'Telangana', 'India', '500072')
+    INTO STUDENT_ADDRESS VALUES (10, 10, 'Saanvi Das', '5', 'Salt Lake Sector 1', 'City Centre', 'Kolkata', 'North 24 Parganas', 'West Bengal', 'India', '700064')
+    INTO STUDENT_ADDRESS VALUES (11, 11, 'Aditya Verma', '63', 'Indiranagar 100 Feet Road', 'CMH Hospital', 'Bengaluru', 'Bengaluru Urban', 'Karnataka', 'India', '560038')
+    INTO STUDENT_ADDRESS VALUES (12, 12, 'Aanya Iyer', '11B', 'Navrangpura Road', 'Gujarat University', 'Ahmedabad', 'Ahmedabad', 'Gujarat', 'India', '380009')
+    INTO STUDENT_ADDRESS VALUES (13, 13, 'Reyansh Shah', '28', 'Velachery Main Road', 'Phoenix Marketcity', 'Chennai', 'Chennai', 'Tamil Nadu', 'India', '600042')
+    INTO STUDENT_ADDRESS VALUES (14, 14, 'Myra Menon', '14', 'Madhapur Main Road', 'Inorbit Mall', 'Hyderabad', 'Rangareddy', 'Telangana', 'India', '500081')
+    INTO STUDENT_ADDRESS VALUES (15, 15, 'Krishna Bhat', '39', 'Howrah Road', 'Howrah Bridge', 'Kolkata', 'Howrah', 'West Bengal', 'India', '711101')
+    INTO STUDENT_ADDRESS VALUES (16, 16, 'Sara Khan', '8A', 'Jayanagar 4th Block', 'Ragigudda Temple', 'Bengaluru', 'Bengaluru Urban', 'Karnataka', 'India', '560011')
+    INTO STUDENT_ADDRESS VALUES (17, 17, 'Atharv Jain', '52', 'Maninagar Road', 'Kankaria Lake', 'Ahmedabad', 'Ahmedabad', 'Gujarat', 'India', '380008')
+    INTO STUDENT_ADDRESS VALUES (18, 18, 'Tara Pillai', '19C', 'Adyar Bridge Road', 'Adyar Library', 'Chennai', 'Chennai', 'Tamil Nadu', 'India', '600020')
+    INTO STUDENT_ADDRESS VALUES (19, 19, 'Dev Malhotra', '33', 'Begumpet Road', 'Lifestyle Store', 'Hyderabad', 'Hyderabad', 'Telangana', 'India', '500016')
+    INTO STUDENT_ADDRESS VALUES (20, 20, 'Nisha Kulkarni', '6B', 'Rashbehari Avenue', 'Deshapriya Park', 'Kolkata', 'Kolkata', 'West Bengal', 'India', '700029')
+    INTO STUDENT_ADDRESS VALUES (21, 21, 'Ishaan Kapoor', '71', 'Whitefield Main Road', 'Forum Shantiniketan', 'Bengaluru', 'Bengaluru Urban', 'Karnataka', 'India', '560066')
+    INTO STUDENT_ADDRESS VALUES (22, 22, 'Avni Chawla', '17', 'Thaltej Road', 'Zydus Hospital', 'Ahmedabad', 'Ahmedabad', 'Gujarat', 'India', '380054')
+    INTO STUDENT_ADDRESS VALUES (23, 23, 'Yash Thakur', '42A', 'OMR Road', 'Tidel Park', 'Chennai', 'Chennai', 'Tamil Nadu', 'India', '600113')
+    INTO STUDENT_ADDRESS VALUES (24, 24, 'Riya Bose', '25', 'Dilsukhnagar Road', 'Dilsukhnagar Bus Stop', 'Hyderabad', 'Rangareddy', 'Telangana', 'India', '500060')
+    INTO STUDENT_ADDRESS VALUES (25, 25, 'Om Prakash', '10', 'VIP Road', 'City Centre 2', 'Kolkata', 'North 24 Parganas', 'West Bengal', 'India', '700052')
+    INTO STUDENT_ADDRESS VALUES (26, 26, 'Zoya Ali', '4C', 'Malleshwaram 8th Cross', 'Mantri Square Mall', 'Bengaluru', 'Bengaluru Urban', 'Karnataka', 'India', '560003')
+    INTO STUDENT_ADDRESS VALUES (27, 27, 'Dhruv Sethi', '83', 'Gandhinagar Road', 'Akshardham Temple', 'Gandhinagar', 'Gandhinagar', 'Gujarat', 'India', '382421')
+    INTO STUDENT_ADDRESS VALUES (28, 28, 'Kavya Rao', '13', 'Mylapore Tank Road', 'Kapaleeshwarar Temple', 'Chennai', 'Chennai', 'Tamil Nadu', 'India', '600004')
+    INTO STUDENT_ADDRESS VALUES (29, 29, 'Manav Arora', '36B', 'Jubilee Hills Road', 'KBR Park', 'Hyderabad', 'Hyderabad', 'Telangana', 'India', '500033')
+    INTO STUDENT_ADDRESS VALUES (30, 30, 'Pihu Ghosh', '21', 'New Town Main Road', 'Eco Park', 'Kolkata', 'North 24 Parganas', 'West Bengal', 'India', '700156')
+    INTO STUDENT_ADDRESS VALUES (31, 31, 'Neil Fernandes', '55', 'Sarjapur Road', 'Bellandur Lake', 'Bengaluru', 'Bengaluru Urban', 'Karnataka', 'India', '560103')
+    INTO STUDENT_ADDRESS VALUES (32, 32, 'Aditi Sinha', '20A', 'Paldi Road', 'Vasna Bus Stop', 'Ahmedabad', 'Ahmedabad', 'Gujarat', 'India', '380007')
+    INTO STUDENT_ADDRESS VALUES (33, 33, 'Shaurya Mehta', '3B', 'Guindy Road', 'IIT Madras', 'Chennai', 'Chennai', 'Tamil Nadu', 'India', '600036')
+    INTO STUDENT_ADDRESS VALUES (34, 34, 'Kiara Dutta', '48', 'Ameerpet Road', 'Ameerpet Metro', 'Hyderabad', 'Hyderabad', 'Telangana', 'India', '500016')
+    INTO STUDENT_ADDRESS VALUES (35, 35, 'Parth Desai', '27', 'Alipore Road', 'Alipore Zoo', 'Kolkata', 'Kolkata', 'West Bengal', 'India', '700027')
+    INTO STUDENT_ADDRESS VALUES (36, 36, 'Mira Sood', '15', 'Electronic City Phase 1', 'Infosys Gate', 'Bengaluru', 'Bengaluru Urban', 'Karnataka', 'India', '560100')
+    INTO STUDENT_ADDRESS VALUES (37, 37, 'Ayaan Bose', '62', 'Bopal Road', 'Bopal Crossroads', 'Ahmedabad', 'Ahmedabad', 'Gujarat', 'India', '380058')
+    INTO STUDENT_ADDRESS VALUES (38, 38, 'Tanvi Shetty', '30C', 'Porur Main Road', 'Sri Ramachandra Hospital', 'Chennai', 'Chennai', 'Tamil Nadu', 'India', '600116')
+    INTO STUDENT_ADDRESS VALUES (39, 39, 'Ritvik Sen', '41', 'Nallagandla Road', 'University of Hyderabad', 'Hyderabad', 'Rangareddy', 'Telangana', 'India', '500019')
+    INTO STUDENT_ADDRESS VALUES (40, 40, 'Ira Deshmukh', '9B', 'Lake Gardens Road', 'Rabindra Sarobar', 'Kolkata', 'Kolkata', 'West Bengal', 'India', '700045')
+    INTO STUDENT_ADDRESS VALUES (41, 41, 'Samar Gill', '23', 'Banashankari 3rd Stage', 'Monotype Bus Stop', 'Bengaluru', 'Bengaluru Urban', 'Karnataka', 'India', '560085')
+    INTO STUDENT_ADDRESS VALUES (42, 42, 'Aarohi Naidu', '19A', 'Gota Road', 'Gota Overbridge', 'Ahmedabad', 'Ahmedabad', 'Gujarat', 'India', '382481')
+    INTO STUDENT_ADDRESS VALUES (43, 43, 'Kunal Oberoi', '8', 'Tambaram Road', 'Tambaram Railway Station', 'Chennai', 'Chengalpattu', 'Tamil Nadu', 'India', '600045')
+    INTO STUDENT_ADDRESS VALUES (44, 44, 'Anvi Bansal', '67', 'Manikonda Road', 'Lanco Hills', 'Hyderabad', 'Rangareddy', 'Telangana', 'India', '500089')
+    INTO STUDENT_ADDRESS VALUES (45, 45, 'Rudra Pawar', '32A', 'Behala Chowrasta', 'Behala Tram Depot', 'Kolkata', 'Kolkata', 'West Bengal', 'India', '700008')
+    INTO STUDENT_ADDRESS VALUES (46, 46, 'Simran Kaur', '2D', 'HSR Layout Sector 2', 'Agara Lake', 'Bengaluru', 'Bengaluru Urban', 'Karnataka', 'India', '560102')
+    INTO STUDENT_ADDRESS VALUES (47, 47, 'Nikhil Yadav', '50', 'Vastrapur Road', 'Alpha One Mall', 'Ahmedabad', 'Ahmedabad', 'Gujarat', 'India', '380015')
+    INTO STUDENT_ADDRESS VALUES (48, 48, 'Ishita Roy', '26', 'Chromepet Main Road', 'Chromepet Railway Station', 'Chennai', 'Chengalpattu', 'Tamil Nadu', 'India', '600044')
+    INTO STUDENT_ADDRESS VALUES (49, 49, 'Pranav Hegde', '73C', 'Kondapur Road', 'Botanical Garden', 'Hyderabad', 'Rangareddy', 'Telangana', 'India', '500084')
+    INTO STUDENT_ADDRESS VALUES (50, 50, 'Mahi Choudhary', '11', 'Dum Dum Road', 'Dum Dum Metro', 'Kolkata', 'North 24 Parganas', 'West Bengal', 'India', '700074')
+SELECT 1 FROM DUAL;
+
+COMMIT;
+
+SELECT UNIVERSITY_ID, UNIVERSITY_NAME FROM UNIVERSITY_DETAILS WHERE UNIVERSITY_ID < 20 ORDER BY UNIVERSITY_NAME DESC, UNIVERSITY_ID;
+DESC STUDENT_ADDRESS;
+SELECT SA.SID, UA.UNIVERSITY_ID, SA.SNAME, SA.TOWN_NAME, UA.UNIVERSITY_NAME FROM STUDENT_ADDRESS SA INNER JOIN UNIVERSITY_DETAILS
+UA ON SA.UNIVERSITY_ID = UA.UNIVERSITY_ID WHERE UA.UNIVERSITY_ID < 10;
+
+SELECT SNAME FROM STUDENT_ADDRESS WHERE SID < 5;
+SELECT SNAME, '('||SUBSTR(SNAME,1,5)||')' AS SHORT_NAME FROM STUDENT_ADDRESS WHERE SID < 5;
+CREATE TABLE TEACHER_DETAILS(
+    TID NUMBER NOT NULL,
+    TNAME VARCHAR2(100) NOT NULL,
+    TSUBJECT VARCHAR2(100) NOT NULL,
+    NO_OF_STUDENTS NUMBER NOT NULL,
+    PRIMARY KEY (TID));
+
+DROP TABLE TEACHER_DETAILS;
+
+INSERT ALL
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Anita Sharma', 'Mathematics', 32)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Rahul Patel', 'Physics', 28)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Meera Kumar', 'Chemistry', 30)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Suresh Reddy', 'Biology', 26)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Priya Nair', 'English', 34)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Arjun Gupta', 'History', 29)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Kavita Joshi', 'Geography', 31)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Vikram Singh', 'Computer Science', 27)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Neha Verma', 'Economics', 25)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Amit Rao', 'Civics', 33)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Pooja Iyer', 'Mathematics', 30)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Karan Shah', 'Physics', 24)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Divya Menon', 'Chemistry', 29)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Manoj Das', 'Biology', 35)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Sneha Kapoor', 'English', 28)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Rakesh Bhat', 'History', 32)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Lakshmi Rao', 'Geography', 27)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Nikhil Jain', 'Computer Science', 31)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Asha Kulkarni', 'Economics', 26)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Deepak Mishra', 'Civics', 30)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Ritu Malhotra', 'Mathematics', 25)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Sanjay Pillai', 'Physics', 33)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Swati Chawla', 'Chemistry', 28)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Mohan Das', 'Biology', 31)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Anjali Bose', 'English', 27)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Rohit Mehta', 'History', 34)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Sunita Yadav', 'Geography', 29)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Vijay Kumar', 'Computer Science', 30)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Rekha Sinha', 'Economics', 32)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Ashok Ghosh', 'Civics', 24)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Nisha Reddy', 'Mathematics', 36)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Varun Nair', 'Physics', 27)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Geeta Sharma', 'Chemistry', 33)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Prakash Verma', 'Biology', 28)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Madhuri Shah', 'English', 31)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Ajay Menon', 'History', 26)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Shalini Gupta', 'Geography', 35)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Naveen Iyer', 'Computer Science', 29)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Pallavi Singh', 'Economics', 27)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Harish Joshi', 'Civics', 31)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Kiran Rao', 'Mathematics', 28)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Maya Patel', 'Physics', 30)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Gopal Kumar', 'Chemistry', 25)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Tara Nair', 'Biology', 32)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Ramesh Gupta', 'English', 29)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Sonal Verma', 'History', 30)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Imran Khan', 'Geography', 26)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Leela Iyer', 'Computer Science', 34)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Ashwin Rao', 'Economics', 28)
+    INTO TEACHER_DETAILS (TNAME, TSUBJECT, NO_OF_STUDENTS) VALUES ('Farah Ali', 'Civics', 33)
+SELECT 1 FROM DUAL; 
+
+SELECT TOWN_NAME FROM STUDENT_ADDRESS;
+DESC STUDENT_ADDRESS;
+SELECT TOWN_NAME || ' HAVING ' || '(' || COUNT(SID) || ') NUMBER OF STUDENTS!' FROM STUDENT_ADDRESS GROUP BY TOWN_NAME; 
+SELECT TOWN_NAME, COUNT(SID) FROM STUDENT_ADDRESS GROUP BY TOWN_NAME ORDER BY COUNT(SID) DESC FETCH FIRST 1 ROW ONLY;
+SELECT TOWN_NAME, COUNT(SID) FROM STUDENT_ADDRESS GROUP BY TOWN_NAME ORDER BY COUNT(SID) FETCH NEXT 2 ROW ONLY;
+SELECT TOWN_NAME, COUNT(SID) FROM STUDENT_ADDRESS GROUP BY TOWN_NAME ORDER BY COUNT(SID) FETCH FIRST 4 ROW ONLY;
+SELECT TOWN_NAME, COUNT(SID) FROM STUDENT_ADDRESS GROUP BY TOWN_NAME ORDER BY COUNT(SID) OFFSET 2 ROWS FETCH FIRST 4 ROW ONLY;
+SELECT SID, SNAME, TOWN_NAME FROM STUDENT_ADDRESS WHERE TOWN_NAME LIKE 'H%';
+SELECT SID, SNAME, TOWN_NAME FROM STUDENT_ADDRESS WHERE TOWN_NAME NOT LIKE 'H%';
+SELECT SID, SNAME, TOWN_NAME FROM STUDENT_ADDRESS WHERE REGEXP_LIKE(TOWN_NAME, '[dS]$');
+SELECT SID, SNAME FROM STUDENT_ADDRESS WHERE REGEXP_LIKE(SNAME, 'A[a]{1}');
+SELECT SID, SNAME, TOWN_NAME FROM STUDENT_ADDRESS WHERE REGEXP_LIKE(TOWN_NAME, '^[A|E|I|O|U]') ORDER BY SNAME;
+    
+
+CREATE TABLE WT_TRACKER(
+    MID NUMBER NOT NULL,
+    MNAME VARCHAR2(100) NOT NULL,
+    MWEIGHT NUMBER NOT NULL,
+    PRIMARY KEY (MID, MNAME)
+);
+INSERT INTO WT_TRACKER (MID, MNAME, MWEIGHT)
+SELECT level,
+       'Member ' || TO_CHAR(level),
+       40 + MOD(level, 61)
+FROM dual
+CONNECT BY level <= 1000;
+
+CREATE INDEX IDX_STUDENT_ADDRESS_TOWN
+ON STUDENT_ADDRESS (TOWN_NAME);
+
+SELECT SID, SNAME, TOWN_NAME
+FROM STUDENT_ADDRESS
+WHERE TOWN_NAME = 'Bengaluru';
+
+EXPLAIN PLAN FOR
+SELECT SID, SNAME, TOWN_NAME
+FROM STUDENT_ADDRESS
+WHERE TOWN_NAME = 'Bengaluru';
+
+SELECT PLAN_TABLE_OUTPUT
+FROM TABLE(DBMS_XPLAN.DISPLAY);
+
+SELECT SYSDATE FROM DUAL;
+SELECT SYSDATE + 2 FROM DUAL;
+SELECT SYSDATE - 4 FROM DUAL;  
+
+CREATE TABLE MOBILE_NUMBER(
+    PERSON VARCHAR2(100) NOT NULL,
+    MNUMBER VARCHAR2(100) NOT NULL
+);
+
+DROP TABLE MOBILE_NUMBER;
+
+INSERT ALL
+    INTO MOBILE_NUMBER(PERSON,MNUMBER) VALUES ('KIRANKUMAR1', '+91 970-543-0428')
+    INTO MOBILE_NUMBER(PERSON,MNUMBER) VALUES ('HARISH', '9705430428')
+SELECT * FROM DUAL;
+
+SELECT PERSON, MNUMBER FROM MOBILE_NUMBER WHERE REGEXP_LIKE(MNUMBER, '^\+91[1-9][0-9]{9}$');
+SELECT PERSON, MNUMBER FROM MOBILE_NUMBER WHERE REGEXP_LIKE(MNUMBER, '^\+91 [6-9][0-9]{2}-[0-9]{3}-[0-9]{4}$');
+
+CREATE TABLE MAIL_ID(
+    MEMBER_NAME VARCHAR2(100) NOT NULL,
+    MEMBER_MAIL_ID VARCHAR2(100) NOT NULL
+);
+
+INSERT ALL
+    INTO MAIL_ID(MEMBER_NAME, MEMBER_MAIL_ID) VALUES ('KIRANKUMAR GMAIL', 'KIRANKUMAR0604@GMAIL.COM')
+    INTO MAIL_ID(MEMBER_NAME, MEMBER_MAIL_ID) VALUES ('KIRANKUMAR HOTMAIL', 'KIRANKUMAR@HOTMAIL.COM')
+    INTO MAIL_ID(MEMBER_NAME, MEMBER_MAIL_ID) VALUES ('KIRANKUMAR YAHOO', 'KIRANKUMAR@YAHOO.COM')
+SELECT * FROM DUAL;
+
+SELECT member_name, member_mail_id
+FROM mail_id
+WHERE REGEXP_LIKE(member_mail_id, '^[[:alnum:]_.%+-]+@[[:alnum:].-]+\.COM$', 'i');
+
+SELECT member_name, member_mail_id
+FROM mail_id
+WHERE REGEXP_LIKE(member_mail_id,
+'^[[:alnum:]_.%+-]+@[[:alnum:].-]+MAIL\.COM$','i');
+
+CREATE TABLE WEBSITE(
+    SITE_ID NUMBER NOT NULL,
+    SITE_NAME VARCHAR2(100) NOT NULL
+);
+DROP TABLE WEBSITE;
+
+INSERT ALL
+    INTO WEBSITE(SITE_ID, SITE_NAME) VALUES (1,'https://www.google.com')
+    INTO WEBSITE(SITE_ID, SITE_NAME) VALUES (2,'https://www.google123.com')
+    INTO WEBSITE(SITE_ID, SITE_NAME) VALUES (3,'https://www.google+++.com')
+    INTO WEBSITE(SITE_ID, SITE_NAME) VALUES (4,'https://www.123google.com')
+    INTO WEBSITE(SITE_ID, SITE_NAME) VALUES (5,'https://www.goo123gle.com')
+    INTO WEBSITE(SITE_ID, SITE_NAME) VALUES (6,'https://www.----google.com')
+    INTO WEBSITE(SITE_ID, SITE_NAME) VALUES (6,'https://www.12345610.com')
+    INTO WEBSITE(SITE_ID, SITE_NAME) VALUES (6,'https://www.webmail.com')
+SELECT * FROM DUAL;
+SELECT SITE_ID, SITE_NAME FROM WEBSITE WHERE REGEXP_LIKE(SITE_NAME, '^https://www.[[:alnum:]]+\.com','i');
+SELECT SITE_ID, SITE_NAME FROM WEBSITE WHERE REGEXP_LIKE(SITE_NAME, '^https://www.[[:digit:]]+\.com','i');
+SELECT SITE_ID, SITE_NAME FROM WEBSITE WHERE REGEXP_LIKE(SITE_NAME, '^https://www.[[:alpha:]]+\.com','i');
+
+
+Regular Expression Symbolls:
+=================================
+^ - Starts with
+$ - Ends with
+. - Any single Character
+* - Zero or more occurances
++ - One or more occurances
+? - Zero or One occurances
+[] - Character set
+[^] - Negated Character set
+` - Or condition
+{n} - Exactly n occurances
+{n, m} - In between n and m occurances.
+

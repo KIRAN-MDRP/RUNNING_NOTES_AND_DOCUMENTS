@@ -1,0 +1,4371 @@
+MONGO DB RUNNING NOTES:
+=============================
+SESSION 1:
+===============
+db.help() returns all defautl used commands in mongo db.
+In mongo DB any command starts with db. only
+db.getName returns name of the database
+db.getUser returns information about the current user
+
+To handle very huge amount of data MongoDB came into picture.
+MongoDB is most popular and trending Database.
+Vendor for MongoDB is MongoDB (Mongo Database)
+
+https://www.mongodb.com is the official website to download any software related to MongoDB.
+
+Where we can use this MongoDB?
+A)We can use if everywhere like, Desktop apps, webapps, mobile apps.
+  It best suites for Web application development.
+  
+Two types of Stack:
+===========================
+	1)MEAN Stack = 
+	   MongoDB  - M
+	   Express  - E
+	   Angular  - A
+	   Node JS  - N 
+	2)MERN Stack
+	   MongoDB  - M
+	   Express  - E
+	   React    - R
+	   Node JS  - N 
+	   
+Both MEAN and MERN are Javascript based Stack frameworks.
+Express is based on Javascript
+Angular also is based on Javascript
+MongoDB is also based on Javascript
+NodeJS is also based on Javascript.
+
+MongoDB internally uses Mozilla's Spider Monkey Java Script Engine.
+
+Q)What is the type of MongoDB database?
+A)It is the Document Database/NOSQL means it is NOSQL database.
+
+There are two types of Databases are available in software field.
+	1)Relational Database:
+		- Total data stored in the form of tables
+		- Each table will have relationships with another tables such as one to one, one to many, many to one, many to many etc.
+		- Each table having fixed schema or structure.
+	2)Docuument Database or NoSQL Database:
+		- Data stored in the form of documents and each document is independent on each other.
+		- Each database contains collections. (collection1, collection2 etc)
+		- Inside each collection, we do have documents.
+		- Each collection is called tables.
+		- Each document is called record or row
+		- Data stored inside the document and each document is independent of others.
+		- Example of such database is nothing but MongoDB.
+		- These documents don't have any fixed schema.
+		
+MongoDB Structure:
+==========================
+MongoDB physical DB contains n number of logical Databases.
+Each Logical database contains several collections.
+Each collection contains several documents.
+Each document is nothing but a record or row in Relational Database.
+
+Ex:
+====
+	Database - Shopping Cart Database
+	Collections - Customers, Products, Orders
+	Customer Collection - Contains several documents
+	document 1:
+		{
+			"Name":"KiranKumar",
+			"age":40,
+			"Parent":"M.M.Satyanarayana"
+		}
+		
+	document 2:
+				{
+			"Name":"SatishKumar",
+			"age":36,
+			"Parent":"M.M.Satyanarayana",
+			"School":"Bharatiya Vidya Bhavan"
+		}
+		
+	**** There is no fixed schema in case of Document Database or NOSQL Database.
+	     Every document is nothing but a Json object.***************
+
+Q)How data represented in MongoDB?
+A)Data represented in MongoDB in the form of JSON (BSON).
+  JSON - Java Script Object Notation.
+  BSON - Binary JSON - This is the form used by MongoDB internally.
+  
+Q)What is the biggest advantage of MongoDB?
+A)High performance due to the more flexibility of data fetching.
+
+***** By default no relations are there in MongoDB *************
+
+Key Characterstics of MongoDB:
+=====================================
+	1)Complete data related to documents will be stored in single place, hence data retrieval will be done very smoothly and quickly.
+      No needs to perform join activity.
+    2)Documents are independent of each other and no fixed schema. Hence we can store unstructured data such as videos, audio files.
+    3)We can perform operations such as editing existing document, deleting document and inserting document very easily.
+    4)We can retrieve the data without any conversions in the form of JSON which can be understandable by any programming language.
+    5)We can store very huge amount of data and hence scalability is more.
+    6)Installation of MongoDB is very easy.	
+
+Note: Performance and more flexibility is biggest advantage of MongoDB.
+=====
+
+SESSION 2:
+===================
+Mongo word identified from English terminology Humongous. The meaning of Humongous is very large.
+Structure of MongoDB:
+==========================
+	The hierarchy is below:
+		Physical Database -> Logical Database -> Collections -> Documents (Rows)
+		
+Abbrevation for NoSQL Database is Not Only SQL Database.
+
+Installation:
+========================
+	Once we installed MongoDB we will get below two components.
+	The below two components are separate java script based applications.
+	
+				MongoDB Server                       vs                      MongoDB Shell
+		===================================================================================================
+		1)It is responsible to store our data.       vs    1)It is responsible to manage MongoDB server 
+		                                                     By using this MongoDB we can perform all
+															 required CRUD operations.
+															 
+C - Create document
+R - Retrieve document
+U - Update document
+D - Delete document
+
+MongoDB shell is the client to perform all CRUD operations
+
+MongoDB server by default can be installed on same machine where MongoDB shell installed.
+But sometimes MongoDB shell can be manage MongoDB Server that is located either in local or remotely can be in cloud.
+
+To launch or Start MongoDB server command is:
+	mongod - To launch or start mongodb server
+	mongo  - To launch or start mongodb shell
+	
+MongoDB shell is kind of command prompt. But GUI support is also there for MongoDB shell.
+Compass is the GUI for MongoDB shell provided by MongoDB itself and another GUI applicaiton is Robo T3.
+
+MongoDB drivers:
+==========================
+	When any programming language application wants to communicate with MongoDB then we needs special software called MongoDB driver.
+	The role of driver is from application if we wants to communicate with MongoDB some software is required that software is nothing but MongoDB driver.
+	
+Commands:
+===================
+	db.version() -  Server version
+	db.help()    -  Various commands
+	show dbs     -  Default logical databases available in Physical Database
+	use admin    -  Switched to admin database
+	show collections - 
+	
+Validation of MongoDB Server and Shell:
+=================================================
+Commands:
+==================
+	C:\Program Files\MongoDB\Server\9.0\bin>mongod --version
+	db version v9.0.8
+	Build Info: {
+		"version": "9.0.8",
+		"gitVersion": "115a0fe2dcd8edd5bacd4557bd2e741a8e080665",
+		"modules": [],
+		"allocator": "tcmalloc-gperf",
+		"javascriptEngine": "mozjs-wasm",
+		"environment": {
+			"distmod": "windows",
+			"distarch": "amd64",
+			"target_arch": "amd64"
+		}
+	}
+	
+	
+SESSION 3:
+================
+db.dropDatabase
+Default port for mongodb is 27017
+
+admin  - mongodb admin will be used these default database. It is used to stored user authentication and authorization information such as usernames, passwords and roles etc.
+         This database used by administrators to create, update and delete users and their respective roles. 
+config - The configuration information of MongoDB server stored in this config database. This DB used by administrators.
+local  - This DB can be used in the replication process by Administrator.
+
+MongoDB server takes care about JSON to BSON conversion.
+To understand the commands from user BSON conversion is required.
+	BSON provides some extra types also such as 32 bit integer, Object ID, Date etc.
+    The data of BSON format requires less memory.
+In Javascript only 6 types are available:
+	1)String
+	2)Object
+	3)Array
+	4)Boolean
+	5)Null
+	
+At the time of Retrieval BSON data will be converted into EJSON(Extendable JSON) for human understandable format.
+DataFormats in MongoDB:
+==============================
+There are three formats will be used in MongoDB.
+	1)JSON 
+	2)BSON
+	3)EJSON
+	
+	Insertion operation -> JSON to BSON
+	Retrieval Operation -> BSON to EJSON
+	
+How to create our own database, collection and document?
+A)use databasename
+  When ever we are creating collections and inserting data in document then only new database will be created dynamically.
+  Databases won't be created at begining.
+  
+db.createCollection("collectionname")
+ex: db.createCollection("employee")
+
+show dbs
+show collections
+
+How to drop collection?
+===============================
+	db.collectionname.drop()
+	
+How to drop database:
+===========================
+	db.dropDatabase() - It will drop current database.
+	
+db.getName() - Currently on which database we are.
+
+To insert data:
+=====================
+	db.collecion.insertOne() -> Single Javascript object is the argument.
+	db.collecion.insertMany() -> To insert multiple documents.
+	db.collecion.insert()
+	
+Read/Retrieval Operation:
+===============================
+	db.collection.find() - To get all documents in the given collection1
+	db.collection.findOne() - To get only one document based on matched.
+	
+	db.collection.find().pretty() - To retrieve the data in more organised format.
+	
+Update Documents:
+========================
+	db.collection.updateOne()
+	db.collection.updateMany()
+	db.collection.replaceOne()
+	
+	
+Note: If anything is prefixed with $ that is predefined in MongoDB.
+=====
+
+4)Delete document:
+============================
+	db.collection.deleteOne()
+	db.collection.deleteMany()
+	
+db.getName()
+practise1
+show collections()
+MongoshInvalidInputError: [COMMON-10001] 'collections()' is not a valid argument for "show".
+show collections
+show dbs
+admin   40.00 KiB
+config  96.00 KiB
+local   40.00 KiB
+db.practise1.createCollection("students")
+TypeError: db.practise1.createCollection is not a function
+db.createCollection("students")
+{ ok: 1 }
+show dbs
+admin      40.00 KiB
+config     96.00 KiB
+local      40.00 KiB
+practise1   8.00 KiB
+use practise1
+already on db practise1
+show collections
+students
+db.students.insertOne({sid:36,sname:"kirankumar mandarapu",gender:'male'})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b11b14f973501ab7f9a77fe')
+}
+db.students.insertOne({sid:35,sname:"Naimuddin"})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b11b171973501ab7f9a77ff')
+}
+db.students.find()
+{
+  _id: ObjectId('6b11b14f973501ab7f9a77fe'),
+  sid: 36,
+  sname: 'kirankumar mandarapu',
+  gender: 'male'
+}
+{
+  _id: ObjectId('6b11b171973501ab7f9a77ff'),
+  sid: 35,
+  sname: 'Naimuddin'
+}
+db.students.findOne({sid: 36})
+{
+  _id: ObjectId('6b11b14f973501ab7f9a77fe'),
+  sid: 36,
+  sname: 'kirankumar mandarapu',
+  gender: 'male'
+}
+db.students.findOne({sid:34})
+null
+db.students.updateOne({sid: 36},{sname:"mandarapu balabalaji kirankumar"})
+MongoInvalidArgumentError: Update document requires atomic operators
+db.students.updateOne({sid: 36},{$set:{sname:"mandarapu balabalaji kirankumar"}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+db.students.findOne({sid:36})
+{
+  _id: ObjectId('6b11b14f973501ab7f9a77fe'),
+  sid: 36,
+  sname: 'mandarapu balabalaji kirankumar',
+  gender: 'male'
+}
+db.collections()
+TypeError: db.collections is not a function
+show collections
+students
+db.students.find()
+{
+  _id: ObjectId('6b11b14f973501ab7f9a77fe'),
+  sid: 36,
+  sname: 'mandarapu balabalaji kirankumar',
+  gender: 'male'
+}
+{
+  _id: ObjectId('6b11b171973501ab7f9a77ff'),
+  sid: 35,
+  sname: 'Naimuddin'
+}
+db.students.find().pretty()
+{
+  _id: ObjectId('6b11b14f973501ab7f9a77fe'),
+  sid: 36,
+  sname: 'mandarapu balabalaji kirankumar',
+  gender: 'male'
+}
+{
+  _id: ObjectId('6b11b171973501ab7f9a77ff'),
+  sid: 35,
+  sname: 'Naimuddin'
+}
+db.students.updateOne({sid:37},{$set:{sname:"sirisha",gender:"female"}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+db.students.find()
+{
+  _id: ObjectId('6b11b14f973501ab7f9a77fe'),
+  sid: 36,
+  sname: 'mandarapu balabalaji kirankumar',
+  gender: 'male'
+}
+{
+  _id: ObjectId('6b11b171973501ab7f9a77ff'),
+  sid: 35,
+  sname: 'Naimuddin'
+}
+db.students.deleteOne({sid:35})
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.students.find()
+{
+  _id: ObjectId('6b11b14f973501ab7f9a77fe'),
+  sid: 36,
+  sname: 'mandarapu balabalaji kirankumar',
+  gender: 'male'
+}
+db.students.deleteOne({sid:36})
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.students.find()
+db.dropDatabase("students")
+{ ok: 1, dropped: 'practise1' }
+practise1
+
+
+SESSION 4:
+===================
+Capped Collection:
+=========================
+If we wants to specify number of documents are allowed and size of collection then will go for Capped collection.
+
+Syntax is: 
+====================
+	db.createCollection(collectionname, options)
+	Ex:
+	====	
+		db.createCollection("employees",{capped: true, size: 3736578, max:1000})
+If we tried to insert documents more than specified limit then old documents will get deleted.
+
+db.createCollection("employees") -> Valid
+db.createCollection("employees",{capped:true}) -> Invalid
+db.createCollection("employees",{size:3736578}) -> Invalid
+db.createCollection("employees",{capped:true, size:3736578}) -> Valid
+db.createCollection("employees",{capped:true, size:3736578, max: 1000}) - Valid
+
+
+Q)What is Capped Collection?
+A)If we set size of documents while collection creation that is called capped collection.
+
+I wants to create a document first and then insert into a collection
+==========================================================================
+	var emp = {};
+	emp.eno = 1
+	emp.ename = "KiranKumar"
+	emp.eage = 40
+	db.employees.insertOne(emp)
+	
+show dbs
+admin      40.00 KiB
+config     96.00 KiB
+local      40.00 KiB
+practise1  40.00 KiB
+show collections
+employees
+db.employees.find()
+{
+  _id: ObjectId('6b11b5e3973501ab7f9a7800'),
+  eid: 1,
+  ename: 'Employee1'
+}
+db.employees.drop()
+true
+db.employees.find()
+db.dropDatabase('employees')
+{ ok: 1, dropped: 'practise1' }
+show dbs
+admin   40.00 KiB
+config  88.00 KiB
+local   40.00 KiB
+use practise1
+already on db practise1
+db.createCollection("employees",{capped:true, size:37568, max:2})
+{ ok: 1 }
+show collections
+employees
+db.employees.insertOne({eid:1, ename:"KiranKumar"})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b11c33c973501ab7f9a7801')
+}
+db.employees.insertMany([{eid:2,ename"Gayathri",gender:"Female"},{eid:3, ename:"KattaKalyan", age:50}])
+SyntaxError: Unexpected token, expected "," (1:37)
+
+> 1 | db.employees.insertMany([{eid:2,ename"Gayathri",gender:"Female"},{eid:3, ename:"KattaKalyan", age:50}])
+    |                                      ^
+db.employees.insertMany([{eid:2,ename:"Gayathri",gender:"Female"},{eid:3, ename:"KattaKalyan", age:50}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b11c39e973501ab7f9a7802'),
+    '1': ObjectId('6b11c39e973501ab7f9a7803')
+  }
+}
+db.employees.find()
+{
+  _id: ObjectId('6b11c39e973501ab7f9a7802'),
+  eid: 2,
+  ename: 'Gayathri',
+  gender: 'Female'
+}
+{
+  _id: ObjectId('6b11c39e973501ab7f9a7803'),
+  eid: 3,
+  ename: 'KattaKalyan',
+  age: 50
+}
+db.employees.insertOne({eid:1, ename:"KiranKumar"})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b11c3d3973501ab7f9a7804')
+}
+db.employees.find()
+{
+  _id: ObjectId('6b11c39e973501ab7f9a7803'),
+  eid: 3,
+  ename: 'KattaKalyan',
+  age: 50
+}
+{
+  _id: ObjectId('6b11c3d3973501ab7f9a7804'),
+  eid: 1,
+  ename: 'KiranKumar'
+}
+var s1 = []
+s1
+[]
+s1.sid = 1
+1
+s1.sname="Chaithvika"
+Chaithvika
+db.employees.insertOne(s1)
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b11c410973501ab7f9a7805')
+}
+db.employees.find().pretty()
+{
+  _id: ObjectId('6b11c3d3973501ab7f9a7804'),
+  eid: 1,
+  ename: 'KiranKumar'
+}
+{
+  _id: ObjectId('6b11c410973501ab7f9a7805'),
+  sid: 1,
+  sname: 'Chaithvika'
+}
+s1.age = 6
+6
+db.employees.find().pretty()
+{
+  _id: ObjectId('6b11c3d3973501ab7f9a7804'),
+  eid: 1,
+  ename: 'KiranKumar'
+}
+{
+  _id: ObjectId('6b11c410973501ab7f9a7805'),
+  sid: 1,
+  sname: 'Chaithvika'
+}
+db.employees.insertOne({_id:"ABCD", oid:3, orderitem:"IceCream"})
+{
+  acknowledged: true,
+  insertedId: 'ABCD'
+}
+db.employees.find().pretty()
+{
+  _id: ObjectId('6b11c410973501ab7f9a7805'),
+  sid: 1,
+  sname: 'Chaithvika'
+}
+{
+  _id: 'ABCD',
+  oid: 3,
+  orderitem: 'IceCream'
+}
+db.employees.insertOne({_id:"ABCD", oid:3, orderitem:"CreamCake"})
+MongoServerError: E11000 duplicate key error collection: practise1.employees index: _id_ dup key: { _id: "ABCD" }
+practise1
+
+SESSION 5:
+===================
+Executing commands from javascript file:
+===============================================
+load(javascript file path)
+ex:
+==========
+load("E:\Learnings\employee.js")
+
+Inserting Document from Javascript file: 
+===============================================
+There is a small difference between JSON and javascript.
+In JSON for keys, quote symbolls are mandatory where as in Javascript object for keys quote symbolls are optional.
+
+db.collection.insertOne(javascript object) = Here javascript object quote is optional.
+To insert documents from javascript file we have to use some utility called mongoimport which imports documents from json into mongoDB.
+
+mongoimport is not available by default. We have to make it available manually.
+copy mongoimport.exe file into MongoDB home path >> bin folder
+**** mongoimport command should be executed from command prompt but not from the shell ************
+From command prompt go the location where we do have json file.
+
+Command is:
+=======================
+	mongoimport --db databasename --collection collectionname --file filename --jsonArray
+	
+mongoimport commands creates database, collection automatically if not exists.
+If collection is already available, then the new documents will get appended to that respective collection.
+
+SESSION 6:
+======================
+Nested Documents Insertion:
+==================================
+Ex:
+=======
+	employees{
+		eid: 1,
+		ename: "KiranKumar",
+		emobile: 9705430428,
+		eaddress: {
+			houseno: 3883,
+			streetno: 9,
+			town: "Hyderabad"
+		}
+	}
+	
+
+SESSION 6:
+===================
+Note:
+===========
+MongoDB supports upto 100 levels of nesting
+
+Arrays in Documents:
+==========================
+A document can contain arrays also.
+
+
+***** ObjectID:
+===================
+	For every document mongodb server will assign a unique id which is nothing but object id. 
+	It is something like primary key in relational database.
+	Object Id will be assinged to _id field.
+	It is not JSON type and it is of BSON type.
+	Object Id is of 12 bytes.
+		Among that first 4 bytes represents timestamp when this document insertedId
+		Next 3 bytes represents machine identifier (Host name)
+		The next 2 bytes represents process id.
+		The last 3 bytes represents some random incremental value.
+
+Why this lengthy object id?
+A)Unique ness.
+
+To generate timestamp from ObjectID:
+================================================
+	db.employees.find()  -> List out all documents
+	db.employees.find()[0] -> Find only first document.
+	db.employees.find()[0]._id -> Find first document _id attribute value.
+	db.employees.find()[0]._id.getTimestamp() -> Returns on which date this document was created.
+	
+**** We can provide our own Object ID while inserting documents. But when we done this
+then we are not able to generate machine identifier, process id and timestamp. Hence it is recommended dont provide customized Object Id. **********
+
+Immutable:
+================
+Object IDs are immutable.
+Once we create and assign Object IDs we can't change it.
+
+Q)Can we use same Object ID in another collection?
+A)Yes we can use it. Uniqueness is per collection not per database in MongoDB.
+
+Q)_id: 100 and _id: "100" are permitted in same collection?
+A)Yes it is allowed as both are different datatypes.
+
+Which of the following are TRUE?
+==========================================
+Q)We cannot store documents with out ObjectID?
+A)True
+
+Q)_id field will be added automatically by MongoDB if we not provide?
+A)TRUE
+
+Q)ObjectID is not Json type it is BSON type.
+A)True
+
+Q)Default Object ID is generated by MongoDB of 12 bytes?
+A)Yes
+
+Q)Object IDs are unique?
+A)Yes
+
+Q)Object IDs are immutable?
+A)Yes
+
+Q)We can't update ObjectIDs after creation?
+A)Yes
+
+Q)Default ObjectID contains timestamp, process ID and machine identifier?
+A)Yes
+
+Q)The advantage of using default ObjectId we can get several fiels like timestamp etc.
+A)Yes
+
+Q)If we provided our own ObjectId then we won't get fields like timestamp, machine identifier and process id etc.
+A)TRUE
+
+Q)All of the above
+A)TRUE
+
+
+show collections
+db.students.insertMany([])
+MongoInvalidArgumentError: Invalid BulkOperation, Batch cannot be empty
+db.students.insertMany([
+  {sid: 1, sname:"KiranKumar",sage:40},
+  {sid: 2, sname:"SriLakshmiBhavani",sage:31},
+  {sid: 3, sname:"PavanKumar",sage: 5},
+  {sid: 4, sname:"Vaidehi Kumari", sage:2}
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b16ae5a973501ab7f9a7806'),
+    '1': ObjectId('6b16ae5a973501ab7f9a7807'),
+    '2': ObjectId('6b16ae5a973501ab7f9a7808'),
+    '3': ObjectId('6b16ae5a973501ab7f9a7809')
+  }
+}
+show dbs
+admin      40.00 KiB
+config     72.00 KiB
+local      40.00 KiB
+practise1   8.00 KiB
+show collections
+students
+db.students.find()
+{
+  _id: ObjectId('6b16ae5a973501ab7f9a7806'),
+  sid: 1,
+  sname: 'KiranKumar',
+  sage: 40
+}
+{
+  _id: ObjectId('6b16ae5a973501ab7f9a7807'),
+  sid: 2,
+  sname: 'SriLakshmiBhavani',
+  sage: 31
+}
+{
+  _id: ObjectId('6b16ae5a973501ab7f9a7808'),
+  sid: 3,
+  sname: 'PavanKumar',
+  sage: 5
+}
+{
+  _id: ObjectId('6b16ae5a973501ab7f9a7809'),
+  sid: 4,
+  sname: 'Vaidehi Kumari',
+  sage: 2
+}
+db.students.findOne(sage:2)
+SyntaxError: Unexpected token, expected "," (1:24)
+
+> 1 | db.students.findOne(sage:2)
+    |                         ^
+db.students.findOne({sage:2})
+{
+  _id: ObjectId('6b16ae5a973501ab7f9a7809'),
+  sid: 4,
+  sname: 'Vaidehi Kumari',
+  sage: 2
+}
+db.students.insertOne({sid:5,sname:"VayuPuthra"})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b16aef9973501ab7f9a780a')
+}
+db.students.find({
+  sname:{
+    $regex:"^V"
+  }
+})
+{
+  _id: ObjectId('6b16ae5a973501ab7f9a7809'),
+  sid: 4,
+  sname: 'Vaidehi Kumari',
+  sage: 2
+}
+{
+  _id: ObjectId('6b16aef9973501ab7f9a780a'),
+  sid: 5,
+  sname: 'VayuPuthra'
+}
+db.students.insertOne({sid:6, sname:"vaidehi Kumari"})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b16b103973501ab7f9a780b')
+}
+db.students.find({sname:{}})
+db.students.find({
+sname:{
+  $regex:"^V",
+  $options:"i"
+}
+})
+{
+  _id: ObjectId('6b16ae5a973501ab7f9a7809'),
+  sid: 4,
+  sname: 'Vaidehi Kumari',
+  sage: 2
+}
+{
+  _id: ObjectId('6b16aef9973501ab7f9a780a'),
+  sid: 5,
+  sname: 'VayuPuthra'
+}
+{
+  _id: ObjectId('6b16b103973501ab7f9a780b'),
+  sid: 6,
+  sname: 'vaidehi Kumari'
+}
+show dbs
+admin       40.00 KiB
+config     100.00 KiB
+local       40.00 KiB
+practise1   64.00 KiB
+db.employees_mail.insertMany([{eid:1, ename:"KiranKumar",email:"kirankumar0604@gmail.com"},
+                              {eid:10, ename:"HarishKumar", email:"HarishKumar@yahoomail.com"},
+                              {eid:12, ename:"KattaKalyan", email:"kattakalyan@rediffmail.com"},
+                              {eid:6, ename:"HarishMunuga", email:"harishmunuga@yahoo.com"}
+                             
+                             ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b16b970973501ab7f9a780c'),
+    '1': ObjectId('6b16b970973501ab7f9a780d'),
+    '2': ObjectId('6b16b970973501ab7f9a780e'),
+    '3': ObjectId('6b16b970973501ab7f9a780f')
+  }
+}
+db.employees_mail.find()
+{
+  _id: ObjectId('6b16b970973501ab7f9a780c'),
+  eid: 1,
+  ename: 'KiranKumar',
+  email: 'kirankumar0604@gmail.com'
+}
+{
+  _id: ObjectId('6b16b970973501ab7f9a780d'),
+  eid: 10,
+  ename: 'HarishKumar',
+  email: 'HarishKumar@yahoomail.com'
+}
+{
+  _id: ObjectId('6b16b970973501ab7f9a780e'),
+  eid: 12,
+  ename: 'KattaKalyan',
+  email: 'kattakalyan@rediffmail.com'
+}
+{
+  _id: ObjectId('6b16b970973501ab7f9a780f'),
+  eid: 6,
+  ename: 'HarishMunuga',
+  email: 'harishmunuga@yahoo.com'
+}
+db.employees_mail.find({
+  email:{}
+})
+db.employees_mail.find({
+  email:{
+    $regex:"^[[:alnum:]]+@gmail\.com"
+  }
+  
+})
+{
+  _id: ObjectId('6b16b970973501ab7f9a780c'),
+  eid: 1,
+  ename: 'KiranKumar',
+  email: 'kirankumar0604@gmail.com'
+}
+db.employees_mail.find({
+  email:{
+    $regex:"^[[:alnum:]]+@[[:alpha:]]+mail\.com"
+  }
+  
+})
+{
+  _id: ObjectId('6b16b970973501ab7f9a780c'),
+  eid: 1,
+  ename: 'KiranKumar',
+  email: 'kirankumar0604@gmail.com'
+}
+{
+  _id: ObjectId('6b16b970973501ab7f9a780d'),
+  eid: 10,
+  ename: 'HarishKumar',
+  email: 'HarishKumar@yahoomail.com'
+}
+{
+  _id: ObjectId('6b16b970973501ab7f9a780e'),
+  eid: 12,
+  ename: 'KattaKalyan',
+  email: 'kattakalyan@rediffmail.com'
+}
+db.employee_mobile.insertMany([
+  {ename: "KiranKumar Mandarapu", emobile:97054304283,
+  {ename:"KiranKumar Mandarapu 11", emobile: 97054304281},
+  {ename: "KiranKumar Mandarapu 12", emobile: 970543042812}
+                              ])
+SyntaxError: Unexpected token (3:2)
+
+  1 | db.employee_mobile.insertMany([
+  2 |   {ename: "KiranKumar Mandarapu", emobile:97054304283,
+> 3 |   {ename:"KiranKumar Mandarapu 11", emobile: 97054304281},
+    |   ^
+  4 |   {ename: "KiranKumar Mandarapu 12", emobile: 970543042812}
+  5 |                               ])
+db.employee_mobile.insertMany([
+  {ename: "KiranKumar Mandarapu", emobile:97054304283},
+  {ename:"KiranKumar Mandarapu 11", emobile: 97054304281},
+  {ename: "KiranKumar Mandarapu 12", emobile: 970543042812}
+                              ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b16bb54973501ab7f9a7810'),
+    '1': ObjectId('6b16bb54973501ab7f9a7811'),
+    '2': ObjectId('6b16bb54973501ab7f9a7812')
+  }
+}
+db.employee_mobile.find()
+{
+  _id: ObjectId('6b16bb54973501ab7f9a7810'),
+  ename: 'KiranKumar Mandarapu',
+  emobile: Long('97054304283')
+}
+{
+  _id: ObjectId('6b16bb54973501ab7f9a7811'),
+  ename: 'KiranKumar Mandarapu 11',
+  emobile: Long('97054304281')
+}
+{
+  _id: ObjectId('6b16bb54973501ab7f9a7812'),
+  ename: 'KiranKumar Mandarapu 12',
+  emobile: Long('970543042812')
+}
+db.employee_mobile.find({
+  emobile:{
+    $regex:".{10}"
+  }
+})
+db.employee_mobile.insertMany([
+  {ename: "KiranKumar Mandarapu"", emobile:"9705430428"},
+  {ename:"KiranKumar Mandarapu 11", emobile: "97054304281"},
+  {ename: "KiranKumar Mandarapu 12", emobile: "970543042812"}
+                              ])
+SyntaxError: Unexpected token, expected "," (2:32)
+
+  1 | db.employee_mobile.insertMany([
+> 2 |   {ename: "KiranKumar Mandarapu"", emobile:"9705430428"},
+    |                                 ^
+  3 |   {ename:"KiranKumar Mandarapu 11", emobile: "97054304281"},
+  4 |   {ename: "KiranKumar Mandarapu 12", emobile: "970543042812"}
+  5 |                               ])
+db.employee_mobile.insertMany([
+  {ename:"KiranKumar Mandarapu 11", emobile: "97054304281"},
+  {ename: "KiranKumar Mandarapu 12", emobile: "970543042812"}
+                              ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b16bc6a973501ab7f9a7813'),
+    '1': ObjectId('6b16bc6a973501ab7f9a7814')
+  }
+}
+db.employee_mobile.find()
+{
+  _id: ObjectId('6b16bb54973501ab7f9a7810'),
+  ename: 'KiranKumar Mandarapu',
+  emobile: Long('97054304283')
+}
+{
+  _id: ObjectId('6b16bb54973501ab7f9a7811'),
+  ename: 'KiranKumar Mandarapu 11',
+  emobile: Long('97054304281')
+}
+{
+  _id: ObjectId('6b16bb54973501ab7f9a7812'),
+  ename: 'KiranKumar Mandarapu 12',
+  emobile: Long('970543042812')
+}
+{
+  _id: ObjectId('6b16bc6a973501ab7f9a7813'),
+  ename: 'KiranKumar Mandarapu 11',
+  emobile: '97054304281'
+}
+{
+  _id: ObjectId('6b16bc6a973501ab7f9a7814'),
+  ename: 'KiranKumar Mandarapu 12',
+  emobile: '970543042812'
+}
+db.employee_mobile.find({
+  emobile:{
+    $regex:"^.{10}$"
+  }
+}
+                       )
+db.employee_mobile.find({
+  emobile:{
+    $regex:"^.{11}$"
+  }
+}
+                       )
+{
+  _id: ObjectId('6b16bc6a973501ab7f9a7813'),
+  ename: 'KiranKumar Mandarapu 11',
+  emobile: '97054304281'
+}
+db.employee_mobile.find({
+  emobile:{
+    $regex:"^.{12}$"
+  }
+}
+                       )
+{
+  _id: ObjectId('6b16bc6a973501ab7f9a7814'),
+  ename: 'KiranKumar Mandarapu 12',
+  emobile: '970543042812'
+}
+show collections
+employee_mobile
+employees_mail
+students
+db.employee_address.insertMany([
+  {eid: 36, 
+   ename: "KiranKumar Bala Balaji Mandarapu",
+   eaddress: {
+     					house_number: "3883",
+              flat_name: "Sri Venkateshwara Nilayam",
+              colony_name: ["MIG Phase 2","Vidyuth Nagar"],
+              landmark: "Water Tank Center",
+              street_number: 9,
+              locality: "BHEL",
+              city:"Sangareddy",
+              postoffice: "Ameenpura",
+              district: 
+                "Sangareddy",
+              state: "Telangana",
+              country:"India",
+              pincode: "502032",
+              continent: {
+                region: "Asia",
+                timezone: "Kolkatta"
+              }
+   }
+  }
+  
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b16cceb973501ab7f9a7815')
+  }
+}
+db.employee_address.find()
+{
+  _id: ObjectId('6b16cceb973501ab7f9a7815'),
+  eid: 36,
+  ename: 'KiranKumar Bala Balaji Mandarapu',
+  eaddress: {
+    house_number: '3883',
+    flat_name: 'Sri Venkateshwara Nilayam',
+    colony_name: [
+      'MIG Phase 2',
+      'Vidyuth Nagar'
+    ],
+    landmark: 'Water Tank Center',
+    street_number: 9,
+    locality: 'BHEL',
+    city: 'Sangareddy',
+    postoffice: 'Ameenpura',
+    district: 'Sangareddy',
+    state: 'Telangana',
+    country: 'India',
+    pincode: '502032',
+    continent: {
+      region: 'Asia',
+      timezone: 'Kolkatta'
+    }
+  }
+}
+db.employee_address.find()[0]._id
+TypeError: Cannot read properties of undefined (reading '_id')
+db.employee_address.find()
+{
+  _id: ObjectId('6b16cceb973501ab7f9a7815'),
+  eid: 36,
+  ename: 'KiranKumar Bala Balaji Mandarapu',
+  eaddress: {
+    house_number: '3883',
+    flat_name: 'Sri Venkateshwara Nilayam',
+    colony_name: [
+      'MIG Phase 2',
+      'Vidyuth Nagar'
+    ],
+    landmark: 'Water Tank Center',
+    street_number: 9,
+    locality: 'BHEL',
+    city: 'Sangareddy',
+    postoffice: 'Ameenpura',
+    district: 'Sangareddy',
+    state: 'Telangana',
+    country: 'India',
+    pincode: '502032',
+    continent: {
+      region: 'Asia',
+      timezone: 'Kolkatta'
+    }
+  }
+}
+db.employee_address.find()[0]
+db.employee_address.find()[0]._id
+TypeError: Cannot read properties of undefined (reading '_id')
+db.employee_address.find().toArray()[0]
+{
+  _id: ObjectId('6b16cceb973501ab7f9a7815'),
+  eid: 36,
+  ename: 'KiranKumar Bala Balaji Mandarapu',
+  eaddress: {
+    house_number: '3883',
+    flat_name: 'Sri Venkateshwara Nilayam',
+    colony_name: [ 'MIG Phase 2', 'Vidyuth Nagar' ],
+    landmark: 'Water Tank Center',
+    street_number: 9,
+    locality: 'BHEL',
+    city: 'Sangareddy',
+    postoffice: 'Ameenpura',
+    district: 'Sangareddy',
+    state: 'Telangana',
+    country: 'India',
+    pincode: '502032',
+    continent: { region: 'Asia', timezone: 'Kolkatta' }
+  }
+}
+db.employee_address.find().toArray()[0].id
+db.employee_address.find().toArray()[0]._id
+ObjectId('6b16cceb973501ab7f9a7815')
+db.employee_address.find().toArray()[0]._id.getTimestamp()
+2026-12-07T15:12:43.000Z
+db.employee_address.find().toArray()[0].eid
+36
+db.employee_address.find().toArray()[0].eaddress
+{
+  house_number: '3883',
+  flat_name: 'Sri Venkateshwara Nilayam',
+  colony_name: [ 'MIG Phase 2', 'Vidyuth Nagar' ],
+  landmark: 'Water Tank Center',
+  street_number: 9,
+  locality: 'BHEL',
+  city: 'Sangareddy',
+  postoffice: 'Ameenpura',
+  district: 'Sangareddy',
+  state: 'Telangana',
+  country: 'India',
+  pincode: '502032',
+  continent: { region: 'Asia', timezone: 'Kolkatta' }
+}
+db.employee_address.find().toArray()[0].eaddress.house_number
+3883
+db.employee_address.find().toArray()[0].eaddress.colony_name
+[ 'MIG Phase 2', 'Vidyuth Nagar' ]
+db.employee_address.find().toArray()[0].eaddress.colony_name[1]
+Vidyuth Nagar
+db.employee_address.find().toArray()[0].eaddress.continent.timezone
+Kolkatta
+
+db.employee_address.updateOne({eid:36},{$set:{ename:"Mandarapu Bala Balaji Kiran Kumar", "eaddress.city":"Hyderabad"}})
+
+
+
+
+SESSION 7: (Simplilearn.com)
+======================================
+Key Features of MongoDB:
+============================
+	1)Aggregation
+	2)Grid FS
+	3)Sharding
+	4)Document Oriented
+	5)Replication
+	6)Schema less Database
+	7)Indexing
+	8)Adhoc Queries
+	9)High performance.
+	
+Applications of MongoDB:
+=============================
+	1)IOT (Internet Of Things)
+    2)Mobile Applications
+	3)Realtime Analysis
+	4)Personalization
+	5)Catalog Management 
+	6)Content Management
+
+Companies Using MongoDB:
+==============================
+	Google, Bosch, eBay etc.
+	
+DataModels used in MongoDB:
+======================================
+	1)Conceptual DataModel
+	2)Logical DataModel
+	3)Physical DataModel
+	
+Types Of Relationships in DataModel:
+============================================
+	1)One to One 
+	2)One to Many
+	3)Many to Many
+	
+Different Types of Operator:
+==================================
+	1)Query and Projection Operator.
+		a)Comparision Operator:
+		===============================
+			$eq
+			$ne
+			$gt
+			$gte
+			$lt
+			$lte
+			$in/$nin
+Examples:
+===================
+db.student_progress_report.insertMany([
+  {sid:36, sname:"KiranKumar", english:45, telugu:56, maths:67, physics:78,science:98},
+   {sid: 37, sname: "SatishKumar", english: 67, telugu: 78, maths: 89, physics: 65, science: 88},
+    {sid: 38, sname: "SudhirKumar", english: 76, telugu: 85, maths: 92, physics: 81, science: 90},
+    {sid: 39, sname: "BalaKrishna", english: 58, telugu: 69, maths: 74, physics: 82, science: 95},
+    {sid: 40, sname: "RaviKumar", english: 88, telugu: 79, maths: 95, physics: 91, science: 86}]
+  )
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b18eb3a973501ab7f9a7816'),
+    '1': ObjectId('6b18eb3a973501ab7f9a7817'),
+    '2': ObjectId('6b18eb3a973501ab7f9a7818'),
+    '3': ObjectId('6b18eb3a973501ab7f9a7819'),
+    '4': ObjectId('6b18eb3a973501ab7f9a781a')
+  }
+}
+db.student_progress_report.find()
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7816'),
+  sid: 36,
+  sname: 'KiranKumar',
+  english: 45,
+  telugu: 56,
+  maths: 67,
+  physics: 78,
+  science: 98
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7817'),
+  sid: 37,
+  sname: 'SatishKumar',
+  english: 67,
+  telugu: 78,
+  maths: 89,
+  physics: 65,
+  science: 88
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7818'),
+  sid: 38,
+  sname: 'SudhirKumar',
+  english: 76,
+  telugu: 85,
+  maths: 92,
+  physics: 81,
+  science: 90
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7819'),
+  sid: 39,
+  sname: 'BalaKrishna',
+  english: 58,
+  telugu: 69,
+  maths: 74,
+  physics: 82,
+  science: 95
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a781a'),
+  sid: 40,
+  sname: 'RaviKumar',
+  english: 88,
+  telugu: 79,
+  maths: 95,
+  physics: 91,
+  science: 86
+}
+db.student_progress_report.find().pretty()
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7816'),
+  sid: 36,
+  sname: 'KiranKumar',
+  english: 45,
+  telugu: 56,
+  maths: 67,
+  physics: 78,
+  science: 98
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7817'),
+  sid: 37,
+  sname: 'SatishKumar',
+  english: 67,
+  telugu: 78,
+  maths: 89,
+  physics: 65,
+  science: 88
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7818'),
+  sid: 38,
+  sname: 'SudhirKumar',
+  english: 76,
+  telugu: 85,
+  maths: 92,
+  physics: 81,
+  science: 90
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7819'),
+  sid: 39,
+  sname: 'BalaKrishna',
+  english: 58,
+  telugu: 69,
+  maths: 74,
+  physics: 82,
+  science: 95
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a781a'),
+  sid: 40,
+  sname: 'RaviKumar',
+  english: 88,
+  telugu: 79,
+  maths: 95,
+  physics: 91,
+  science: 86
+}
+db.student_progress_report.find({},{sid:1,sname:1,english:1,telugu:1,maths:1,physics:1,science:1,_id:0})
+{
+  sid: 36,
+  sname: 'KiranKumar',
+  english: 45,
+  telugu: 56,
+  maths: 67,
+  physics: 78,
+  science: 98
+}
+{
+  sid: 37,
+  sname: 'SatishKumar',
+  english: 67,
+  telugu: 78,
+  maths: 89,
+  physics: 65,
+  science: 88
+}
+{
+  sid: 38,
+  sname: 'SudhirKumar',
+  english: 76,
+  telugu: 85,
+  maths: 92,
+  physics: 81,
+  science: 90
+}
+{
+  sid: 39,
+  sname: 'BalaKrishna',
+  english: 58,
+  telugu: 69,
+  maths: 74,
+  physics: 82,
+  science: 95
+}
+{
+  sid: 40,
+  sname: 'RaviKumar',
+  english: 88,
+  telugu: 79,
+  maths: 95,
+  physics: 91,
+  science: 86
+}
+db.student_progress_report.find().limit(2)
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7816'),
+  sid: 36,
+  sname: 'KiranKumar',
+  english: 45,
+  telugu: 56,
+  maths: 67,
+  physics: 78,
+  science: 98
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7817'),
+  sid: 37,
+  sname: 'SatishKumar',
+  english: 67,
+  telugu: 78,
+  maths: 89,
+  physics: 65,
+  science: 88
+}
+db.student_progress_report.find({sname:{
+  $regex: "Kumar$"
+}})
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7816'),
+  sid: 36,
+  sname: 'KiranKumar',
+  english: 45,
+  telugu: 56,
+  maths: 67,
+  physics: 78,
+  science: 98
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7817'),
+  sid: 37,
+  sname: 'SatishKumar',
+  english: 67,
+  telugu: 78,
+  maths: 89,
+  physics: 65,
+  science: 88
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7818'),
+  sid: 38,
+  sname: 'SudhirKumar',
+  english: 76,
+  telugu: 85,
+  maths: 92,
+  physics: 81,
+  science: 90
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a781a'),
+  sid: 40,
+  sname: 'RaviKumar',
+  english: 88,
+  telugu: 79,
+  maths: 95,
+  physics: 91,
+  science: 86
+}
+db.student_progress_report.find({sname:{
+  $not:{
+  $regex: "Kumar$"}
+}})
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7819'),
+  sid: 39,
+  sname: 'BalaKrishna',
+  english: 58,
+  telugu: 69,
+  maths: 74,
+  physics: 82,
+  science: 95
+}
+db.student_progress_report.find({sid:{
+  $eq:40
+}})
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a781a'),
+  sid: 40,
+  sname: 'RaviKumar',
+  english: 88,
+  telugu: 79,
+  maths: 95,
+  physics: 91,
+  science: 86
+}
+db.student_progress.report.find({
+  physics:{
+    $lt:35
+  }
+})
+db.student_progress.report.find({
+  physics:{
+    $lte:80
+  }
+})
+db.student_progress.report.find({
+  physics:{
+    $lte:90
+  }
+})
+db.student_progress.report.find({
+  physics:{
+    $lt:90
+  }
+})
+db.student_progress_report.find({},{sid:1,sname:1,physics:1})
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7816'),
+  sid: 36,
+  sname: 'KiranKumar',
+  physics: 78
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7817'),
+  sid: 37,
+  sname: 'SatishKumar',
+  physics: 65
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7818'),
+  sid: 38,
+  sname: 'SudhirKumar',
+  physics: 81
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7819'),
+  sid: 39,
+  sname: 'BalaKrishna',
+  physics: 82
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a781a'),
+  sid: 40,
+  sname: 'RaviKumar',
+  physics: 91
+}
+db.student_progress_report.find({},{sid:1,sname:1,physics:1,_id:0})
+{
+  sid: 36,
+  sname: 'KiranKumar',
+  physics: 78
+}
+{
+  sid: 37,
+  sname: 'SatishKumar',
+  physics: 65
+}
+{
+  sid: 38,
+  sname: 'SudhirKumar',
+  physics: 81
+}
+{
+  sid: 39,
+  sname: 'BalaKrishna',
+  physics: 82
+}
+{
+  sid: 40,
+  sname: 'RaviKumar',
+  physics: 91
+}
+db.student_progress_report.find({},{sid:1,sname:1,physics:1,_id:0}).pretty()
+{
+  sid: 36,
+  sname: 'KiranKumar',
+  physics: 78
+}
+{
+  sid: 37,
+  sname: 'SatishKumar',
+  physics: 65
+}
+{
+  sid: 38,
+  sname: 'SudhirKumar',
+  physics: 81
+}
+{
+  sid: 39,
+  sname: 'BalaKrishna',
+  physics: 82
+}
+{
+  sid: 40,
+  sname: 'RaviKumar',
+  physics: 91
+}
+db.student_progress_report.find({physics:{
+  $lt : 80
+}})
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7816'),
+  sid: 36,
+  sname: 'KiranKumar',
+  english: 45,
+  telugu: 56,
+  maths: 67,
+  physics: 78,
+  science: 98
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7817'),
+  sid: 37,
+  sname: 'SatishKumar',
+  english: 67,
+  telugu: 78,
+  maths: 89,
+  physics: 65,
+  science: 88
+}
+db.student_progress_report.find({physics:{
+  $lt : 80
+}},{_id:0, sid:1, sname:1, physics:1})
+{
+  sid: 36,
+  sname: 'KiranKumar',
+  physics: 78
+}
+{
+  sid: 37,
+  sname: 'SatishKumar',
+  physics: 65
+}
+db.student_progress_report.find({physics:{
+  $lt : 80
+}},{_id:0, sid:1, sname:1, physics:1}).limit(1)
+{
+  sid: 36,
+  sname: 'KiranKumar',
+  physics: 78
+}
+db.student_progress_report.find({physics:{
+  $gt : 80
+}},{_id:0, sid:1, sname:1, physics:1})
+{
+  sid: 38,
+  sname: 'SudhirKumar',
+  physics: 81
+}
+{
+  sid: 39,
+  sname: 'BalaKrishna',
+  physics: 82
+}
+{
+  sid: 40,
+  sname: 'RaviKumar',
+  physics: 91
+}
+db.student_progress_report.find({physics:{
+  $gte : 80
+}},{_id:0, sid:1, sname:1, physics:1})
+{
+  sid: 38,
+  sname: 'SudhirKumar',
+  physics: 81
+}
+{
+  sid: 39,
+  sname: 'BalaKrishna',
+  physics: 82
+}
+{
+  sid: 40,
+  sname: 'RaviKumar',
+  physics: 91
+}
+db.student_progress_report.find({physics:{
+  $eq : 80
+}},{_id:0, sid:1, sname:1, physics:1})
+db.student_progress_report.find({physics:{
+  $ne : 80
+}},{_id:0, sid:1, sname:1, physics:1})
+{
+  sid: 36,
+  sname: 'KiranKumar',
+  physics: 78
+}
+{
+  sid: 37,
+  sname: 'SatishKumar',
+  physics: 65
+}
+{
+  sid: 38,
+  sname: 'SudhirKumar',
+  physics: 81
+}
+{
+  sid: 39,
+  sname: 'BalaKrishna',
+  physics: 82
+}
+{
+  sid: 40,
+  sname: 'RaviKumar',
+  physics: 91
+}
+db.student_progress_report.find({
+  sid: [36,38,40]
+},{sid:1, sname:1, english:1, _id:0})
+db.student_progress_report.find({
+  sid: {}[36,38,40]
+},{sid:1, sname:1, english:1, _id:0})
+db.student_progress_report.find({
+  sid: {
+    $in:[36,38,40]
+  }
+},{sid:1, sname:1, english:1, _id:0})
+{
+  sid: 36,
+  sname: 'KiranKumar',
+  english: 45
+}
+{
+  sid: 38,
+  sname: 'SudhirKumar',
+  english: 76
+}
+{
+  sid: 40,
+  sname: 'RaviKumar',
+  english: 88
+}
+db.student_progress_report.find({
+  sid: {
+    $nin:[36,38,40]
+  }
+},{sid:1, sname:1, english:1, _id:0})
+{
+  sid: 37,
+  sname: 'SatishKumar',
+  english: 67
+}
+{
+  sid: 39,
+  sname: 'BalaKrishna',
+  english: 58
+}
+practise1
+Selection deleted
+		b)Logical Operators:
+		=========================
+			$and
+			$or
+			$nor
+			$not
+			
+Example:
+===================
+db.student_progress_report.find({
+  $and:
+    [{$sid:{$lt:38}},
+     {$english:{$gt:35}}
+    ]
+},{sid:1, sname:1, _id:0, $english:1})
+MongoServerError[BadValue]: unknown top level operator: $sid. If you have a field name that starts with a '$' symbol, consider using $getField or $setField.
+db.student_progress_report.find({
+  $and:
+    [{$sid:{$lt:38}},
+     {$english:{$gt:35}}
+    ]
+},{sid:1, sname:1, _id:0, $english:1})
+MongoServerError[BadValue]: unknown top level operator: $sid. If you have a field name that starts with a '$' symbol, consider using $getField or $setField.
+db.student_progress_report.find({
+  $and:
+    [{sid:{$lt:38}},
+     {english:{$gt:35}}
+    ]
+},{sid:1, sname:1, _id:0, $english:1})
+MongoServerError[Location16410]: Consider using $getField or $setField for a field path with '.' or '$'. :: caused by :: FieldPath field names may not start with '$', given '$english'.
+db.student_progress_report.find({
+  $and:
+    [{sid:{$lt:38}},
+     {english:{$gt:35}}
+    ]
+},{sid:1, sname:1, _id:0, english:1})
+{
+  sid: 36,
+  sname: 'KiranKumar',
+  english: 45
+}
+{
+  sid: 37,
+  sname: 'SatishKumar',
+  english: 67
+}
+db.student_progress_report.find({
+  $or:
+    [{sid:{$lt:38}},
+     {english:{$gt:35}}
+    ]
+},{sid:1, sname:1, _id:0, english:1})
+{
+  sid: 36,
+  sname: 'KiranKumar',
+  english: 45
+}
+{
+  sid: 37,
+  sname: 'SatishKumar',
+  english: 67
+}
+{
+  sid: 38,
+  sname: 'SudhirKumar',
+  english: 76
+}
+{
+  sid: 39,
+  sname: 'BalaKrishna',
+  english: 58
+}
+{
+  sid: 40,
+  sname: 'RaviKumar',
+  english: 88
+}
+db.student_progress_report.find({
+  $nor:
+    [{sid:{$lt:38}},
+     {english:{$gt:35}}
+    ]
+},{sid:1, sname:1, _id:0, english:1})
+db.student_progress_report.find({
+  $not:
+    [{sid:{$lt:38}},
+     {english:{$gt:35}}
+    ]
+},{sid:1, sname:1, _id:0, english:1})
+MongoServerError[BadValue]: unknown top level operator: $not. If you are trying to negate an entire expression, use $nor.
+practise1
+Selection deleted
+db.student_progress_report.find({
+  $nor:
+    [{sid:{$lt:38}},
+     {english:{$gt:35}}
+    ]
+},{sid:1, sname:1, _id:0, english:1})
+		
+		c)Element Query Operator:
+		================================
+			$exists
+			$type
+db.student_progress_report.insertOne({
+  sid:45, sname:"Harish", english:34, sanskrit:56
+})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b18f251973501ab7f9a781b')
+}
+db.student_progress_report.find({
+  sanskrit:{
+    exists: true
+  }
+})
+db.student_progress_report.find({
+  sanskrit:{
+    $exists: true
+  }
+})
+{
+  _id: ObjectId('6b18f251973501ab7f9a781b'),
+  sid: 45,
+  sname: 'Harish',
+  english: 34,
+  sanskrit: 56
+}
+db.student_progress_report.find({
+  sanskrit:{
+    $exists: false
+  }
+})
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7816'),
+  sid: 36,
+  sname: 'KiranKumar',
+  english: 45,
+  telugu: 56,
+  maths: 67,
+  physics: 78,
+  science: 98
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7817'),
+  sid: 37,
+  sname: 'SatishKumar',
+  english: 67,
+  telugu: 78,
+  maths: 89,
+  physics: 65,
+  science: 88
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7818'),
+  sid: 38,
+  sname: 'SudhirKumar',
+  english: 76,
+  telugu: 85,
+  maths: 92,
+  physics: 81,
+  science: 90
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7819'),
+  sid: 39,
+  sname: 'BalaKrishna',
+  english: 58,
+  telugu: 69,
+  maths: 74,
+  physics: 82,
+  science: 95
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a781a'),
+  sid: 40,
+  sname: 'RaviKumar',
+  english: 88,
+  telugu: 79,
+  maths: 95,
+  physics: 91,
+  science: 86
+}
+db.student_progress_report.find({
+  sanskrit:{
+    $exists: true
+  }
+},{_id:0, sid:1, sname:1})
+{
+  sid: 45,
+  sname: 'Harish'
+}
+db.student_progress_report.find({
+  sanskrit:{
+    $exists: false
+  }
+},{_id:0, sid:1, sname:1})
+{
+  sid: 36,
+  sname: 'KiranKumar'
+}
+{
+  sid: 37,
+  sname: 'SatishKumar'
+}
+{
+  sid: 38,
+  sname: 'SudhirKumar'
+}
+{
+  sid: 39,
+  sname: 'BalaKrishna'
+}
+{
+  sid: 40,
+  sname: 'RaviKumar'
+}
+db.student_progress_report.insertOne({
+  sid:67, sname:"KattaKalyan", english:"89"
+})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b18f2ea973501ab7f9a781c')
+}
+db.student_progress_report.find({
+  english:{
+    $type: "string"
+  }
+})
+{
+  _id: ObjectId('6b18f2ea973501ab7f9a781c'),
+  sid: 67,
+  sname: 'KattaKalyan',
+  english: '89'
+}
+db.student_progress_report.find({
+  english:{
+    $type: "int"
+  }
+})
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7816'),
+  sid: 36,
+  sname: 'KiranKumar',
+  english: 45,
+  telugu: 56,
+  maths: 67,
+  physics: 78,
+  science: 98
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7817'),
+  sid: 37,
+  sname: 'SatishKumar',
+  english: 67,
+  telugu: 78,
+  maths: 89,
+  physics: 65,
+  science: 88
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7818'),
+  sid: 38,
+  sname: 'SudhirKumar',
+  english: 76,
+  telugu: 85,
+  maths: 92,
+  physics: 81,
+  science: 90
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7819'),
+  sid: 39,
+  sname: 'BalaKrishna',
+  english: 58,
+  telugu: 69,
+  maths: 74,
+  physics: 82,
+  science: 95
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a781a'),
+  sid: 40,
+  sname: 'RaviKumar',
+  english: 88,
+  telugu: 79,
+  maths: 95,
+  physics: 91,
+  science: 86
+}
+{
+  _id: ObjectId('6b18f251973501ab7f9a781b'),
+  sid: 45,
+  sname: 'Harish',
+  english: 34,
+  sanskrit: 56
+}
+practise1
+Selection deleted
+		
+		d)Array Operators:
+		======================
+			$all
+			$size
+			$elemMatch
+Examples:
+===================
+db.student_progress_report.insertOne({
+  sid:45, sname:"Harish", english:34, sanskrit:56
+})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b18f251973501ab7f9a781b')
+}
+db.student_progress_report.find({
+  sanskrit:{
+    exists: true
+  }
+})
+db.student_progress_report.find({
+  sanskrit:{
+    $exists: true
+  }
+})
+{
+  _id: ObjectId('6b18f251973501ab7f9a781b'),
+  sid: 45,
+  sname: 'Harish',
+  english: 34,
+  sanskrit: 56
+}
+db.student_progress_report.find({
+  sanskrit:{
+    $exists: false
+  }
+})
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7816'),
+  sid: 36,
+  sname: 'KiranKumar',
+  english: 45,
+  telugu: 56,
+  maths: 67,
+  physics: 78,
+  science: 98
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7817'),
+  sid: 37,
+  sname: 'SatishKumar',
+  english: 67,
+  telugu: 78,
+  maths: 89,
+  physics: 65,
+  science: 88
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7818'),
+  sid: 38,
+  sname: 'SudhirKumar',
+  english: 76,
+  telugu: 85,
+  maths: 92,
+  physics: 81,
+  science: 90
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7819'),
+  sid: 39,
+  sname: 'BalaKrishna',
+  english: 58,
+  telugu: 69,
+  maths: 74,
+  physics: 82,
+  science: 95
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a781a'),
+  sid: 40,
+  sname: 'RaviKumar',
+  english: 88,
+  telugu: 79,
+  maths: 95,
+  physics: 91,
+  science: 86
+}
+db.student_progress_report.find({
+  sanskrit:{
+    $exists: true
+  }
+},{_id:0, sid:1, sname:1})
+{
+  sid: 45,
+  sname: 'Harish'
+}
+db.student_progress_report.find({
+  sanskrit:{
+    $exists: false
+  }
+},{_id:0, sid:1, sname:1})
+{
+  sid: 36,
+  sname: 'KiranKumar'
+}
+{
+  sid: 37,
+  sname: 'SatishKumar'
+}
+{
+  sid: 38,
+  sname: 'SudhirKumar'
+}
+{
+  sid: 39,
+  sname: 'BalaKrishna'
+}
+{
+  sid: 40,
+  sname: 'RaviKumar'
+}
+db.student_progress_report.insertOne({
+  sid:67, sname:"KattaKalyan", english:"89"
+})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b18f2ea973501ab7f9a781c')
+}
+db.student_progress_report.find({
+  english:{
+    $type: "string"
+  }
+})
+{
+  _id: ObjectId('6b18f2ea973501ab7f9a781c'),
+  sid: 67,
+  sname: 'KattaKalyan',
+  english: '89'
+}
+db.student_progress_report.find({
+  english:{
+    $type: "int"
+  }
+})
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7816'),
+  sid: 36,
+  sname: 'KiranKumar',
+  english: 45,
+  telugu: 56,
+  maths: 67,
+  physics: 78,
+  science: 98
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7817'),
+  sid: 37,
+  sname: 'SatishKumar',
+  english: 67,
+  telugu: 78,
+  maths: 89,
+  physics: 65,
+  science: 88
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7818'),
+  sid: 38,
+  sname: 'SudhirKumar',
+  english: 76,
+  telugu: 85,
+  maths: 92,
+  physics: 81,
+  science: 90
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7819'),
+  sid: 39,
+  sname: 'BalaKrishna',
+  english: 58,
+  telugu: 69,
+  maths: 74,
+  physics: 82,
+  science: 95
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a781a'),
+  sid: 40,
+  sname: 'RaviKumar',
+  english: 88,
+  telugu: 79,
+  maths: 95,
+  physics: 91,
+  science: 86
+}
+{
+  _id: ObjectId('6b18f251973501ab7f9a781b'),
+  sid: 45,
+  sname: 'Harish',
+  english: 34,
+  sanskrit: 56
+}
+db.students_progress_report.insertMany([
+  {sname:"RatnaKumari", subjects:["Telugu","English","Hindi"]},
+  {sname:"MadhuLatha", subjects:["Telugu"]},
+  {sname:"Harshitha", subjects:["English"]},
+  {sname:"KattaKalyan", subject:["Telugu","English"]}
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b18f74d973501ab7f9a781d'),
+    '1': ObjectId('6b18f74d973501ab7f9a781e'),
+    '2': ObjectId('6b18f74d973501ab7f9a781f'),
+    '3': ObjectId('6b18f74d973501ab7f9a7820')
+  }
+}
+db.students_progress_report.find({
+  subjects:{
+    $all:["Telugu","English"]
+  }
+})
+{
+  _id: ObjectId('6b18f74d973501ab7f9a781d'),
+  sname: 'RatnaKumari',
+  subjects: [
+    'Telugu',
+    'English',
+    'Hindi'
+  ]
+}
+db.students_progress_report.find({
+  subjects:{
+    $all:["Telugu","English"]
+  }
+},{sname:1,_id:0,subjects:1})
+{
+  sname: 'RatnaKumari',
+  subjects: [
+    'Telugu',
+    'English',
+    'Hindi'
+  ]
+}
+db.students_progress_report.find({
+  subjects:{
+    $all:["English","Telugu"]
+  }
+},{sname:1,_id:0,subjects:1})
+{
+  sname: 'RatnaKumari',
+  subjects: [
+    'Telugu',
+    'English',
+    'Hindi'
+  ]
+}
+db.student_progress_report.find().pretty()
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7816'),
+  sid: 36,
+  sname: 'KiranKumar',
+  english: 45,
+  telugu: 56,
+  maths: 67,
+  physics: 78,
+  science: 98
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7817'),
+  sid: 37,
+  sname: 'SatishKumar',
+  english: 67,
+  telugu: 78,
+  maths: 89,
+  physics: 65,
+  science: 88
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7818'),
+  sid: 38,
+  sname: 'SudhirKumar',
+  english: 76,
+  telugu: 85,
+  maths: 92,
+  physics: 81,
+  science: 90
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7819'),
+  sid: 39,
+  sname: 'BalaKrishna',
+  english: 58,
+  telugu: 69,
+  maths: 74,
+  physics: 82,
+  science: 95
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a781a'),
+  sid: 40,
+  sname: 'RaviKumar',
+  english: 88,
+  telugu: 79,
+  maths: 95,
+  physics: 91,
+  science: 86
+}
+{
+  _id: ObjectId('6b18f251973501ab7f9a781b'),
+  sid: 45,
+  sname: 'Harish',
+  english: 34,
+  sanskrit: 56
+}
+{
+  _id: ObjectId('6b18f2ea973501ab7f9a781c'),
+  sid: 67,
+  sname: 'KattaKalyan',
+  english: '89'
+}
+db.students_progress_report.find()
+{
+  _id: ObjectId('6b18f74d973501ab7f9a781d'),
+  sname: 'RatnaKumari',
+  subjects: [
+    'Telugu',
+    'English',
+    'Hindi'
+  ]
+}
+{
+  _id: ObjectId('6b18f74d973501ab7f9a781e'),
+  sname: 'MadhuLatha',
+  subjects: [
+    'Telugu'
+  ]
+}
+{
+  _id: ObjectId('6b18f74d973501ab7f9a781f'),
+  sname: 'Harshitha',
+  subjects: [
+    'English'
+  ]
+}
+{
+  _id: ObjectId('6b18f74d973501ab7f9a7820'),
+  sname: 'KattaKalyan',
+  subject: [
+    'Telugu',
+    'English'
+  ]
+}
+db.students_progress_report.find({
+  subjects:{
+    $all:["English"]
+  }
+},{sname:1,_id:0,subjects:1})
+{
+  sname: 'RatnaKumari',
+  subjects: [
+    'Telugu',
+    'English',
+    'Hindi'
+  ]
+}
+{
+  sname: 'Harshitha',
+  subjects: [
+    'English'
+  ]
+}
+db.students_progress_report.find({
+  subjects:{
+    $size:2
+  }
+},{sname:1,_id:0,subjects:1})
+db.students_progress_report.find({
+  subjects:{
+    $size: 1
+SyntaxError: Unexpected token, expected "," (3:12)
+
+  1 | db.students_progress_report.find({
+  2 |   subjects:{
+> 3 |     $size: 1
+    |             ^
+db.students_progress_report.find({
+  subjects:{
+    $size: 2
+  }
+},{sname:1,_id:0,subjects:1})
+db.students_progress_report.find({}},{sname:1,_id:0,subjects:1})
+SyntaxError: Unexpected token, expected "," (1:35)
+
+> 1 | db.students_progress_report.find({}},{sname:1,_id:0,subjects:1})
+    |                                    ^
+db.students_progress_report.find({},{sname:1,_id:0,subjects:1})
+{
+  sname: 'RatnaKumari',
+  subjects: [
+    'Telugu',
+    'English',
+    'Hindi'
+  ]
+}
+{
+  sname: 'MadhuLatha',
+  subjects: [
+    'Telugu'
+  ]
+}
+{
+  sname: 'Harshitha',
+  subjects: [
+    'English'
+  ]
+}
+{
+  sname: 'KattaKalyan'
+}
+db.students_progress_report.find({
+  subjects:{
+    $size: 1
+  }
+},{sname:1,_id:0,subjects:1})
+{
+  sname: 'MadhuLatha',
+  subjects: [
+    'Telugu'
+  ]
+}
+{
+  sname: 'Harshitha',
+  subjects: [
+    'English'
+  ]
+}
+db.student_progress_report.find(
+  {
+    $elemMatch:{}
+  }
+)
+MongoServerError[BadValue]: unknown top level operator: $elemMatch. If you have a field name that starts with a '$' symbol, consider using $getField or $setField.
+db.student_progress_report.insertMany([
+  {sname:"KiranKumar",marks:[Telugu:98,English:96]},
+  {sname:"Balaji", marks:[Telugu:95,English:95]
+])
+SyntaxError: Unexpected token, expected "," (2:35)
+
+  1 | db.student_progress_report.insertMany([
+> 2 |   {sname:"KiranKumar",marks:[Telugu:98,English:96]},
+    |                                    ^
+  3 |   {sname:"Balaji", marks:[Telugu:95,English:95]
+  4 | ])
+db.student_progress_report.insertMany([
+  {sname:"KiranKumar",marks:[Telugu:98,English:96]},
+  {sname:"Balaji", marks:[Telugu:95,English:95]}
+SyntaxError: Unexpected token, expected "," (2:35)
+
+  1 | db.student_progress_report.insertMany([
+> 2 |   {sname:"KiranKumar",marks:[Telugu:98,English:96]},
+    |                                    ^
+  3 |   {sname:"Balaji", marks:[Telugu:95,English:95]}
+db.student_progress_report.insertMany([
+  {sname:"KiranKumar",marks:[Telugu:98,English:96]},
+  {sname:"Balaji", marks:[Telugu:95,English:95]}
+])
+SyntaxError: Unexpected token, expected "," (2:35)
+
+  1 | db.student_progress_report.insertMany([
+> 2 |   {sname:"KiranKumar",marks:[Telugu:98,English:96]},
+    |                                    ^
+  3 |   {sname:"Balaji", marks:[Telugu:95,English:95]}
+  4 | ])
+db.student_progress_report.insertMany([
+  {sname:"KiranKumar",marks:["Telugu":98,"English":96]},
+  {sname:"Balaji", marks:["Telugu":95,"English":95]}
+])
+SyntaxError: Unexpected token, expected "," (2:37)
+
+  1 | db.student_progress_report.insertMany([
+> 2 |   {sname:"KiranKumar",marks:["Telugu":98,"English":96]},
+    |                                      ^
+  3 |   {sname:"Balaji", marks:["Telugu":95,"English":95]}
+  4 | ])
+db.student_progress_report.insertMany({[
+  {sname:"KiranKumar",marks:["Telugu":98,"English":96]},
+  {sname:"Balaji", marks:["Telugu":95,"English":95]}
+])}
+SyntaxError: Unexpected token, expected "," (2:37)
+
+  1 | db.student_progress_report.insertMany({[
+> 2 |   {sname:"KiranKumar",marks:["Telugu":98,"English":96]},
+    |                                      ^
+  3 |   {sname:"Balaji", marks:["Telugu":95,"English":95]}
+  4 | ])}
+db.student_progress_report.insertMany({[
+  {sname:"KiranKumar",marks:["Telugu":98,"English":96]},
+  {sname:"Balaji", marks:["Telugu":95,"English":95]}
+]})
+SyntaxError: Unexpected token, expected "," (2:37)
+
+  1 | db.student_progress_report.insertMany({[
+> 2 |   {sname:"KiranKumar",marks:["Telugu":98,"English":96]},
+    |                                      ^
+  3 |   {sname:"Balaji", marks:["Telugu":95,"English":95]}
+  4 | ]})
+db.student_progress_report.insertMany([
+  {sname:"KiranKumar",marks:[{"Telugu":98},{"English":96}]},
+  {sname:"Balaji", marks:[{"Telugu":95},{"English":95}]}
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b190c7e973501ab7f9a7821'),
+    '1': ObjectId('6b190c7e973501ab7f9a7822')
+  }
+}
+db.student_progress_report.find({
+  marks:{
+    $elemMatch:{
+    	Telugu:{
+        $gte: 95
+      }
+  }
+})
+SyntaxError: Unexpected token, expected "," (8:1)
+
+  6 |       }
+  7 |   }
+> 8 | })
+    |  ^
+db.student_progress_report.find({
+  marks:{
+    $elemMatch:{
+    	Telugu:{
+        $gte: 95
+      }
+  }
+}})
+{
+  _id: ObjectId('6b190c7e973501ab7f9a7821'),
+  sname: 'KiranKumar',
+  marks: [
+    {
+      Telugu: 98
+    },
+    {
+      English: 96
+    }
+  ]
+}
+{
+  _id: ObjectId('6b190c7e973501ab7f9a7822'),
+  sname: 'Balaji',
+  marks: [
+    {
+      Telugu: 95
+    },
+    {
+      English: 95
+    }
+  ]
+}
+db.student_progress_report.find({
+  marks:{
+    $elemMatch:{
+    	Telugu:{
+        $gte: 95
+      }
+  }
+}},{_id:0)
+SyntaxError: Unexpected token, expected "," (8:9)
+
+  6 |       }
+  7 |   }
+> 8 | }},{_id:0)
+    |          ^
+db.student_progress_report.find({
+  marks:{
+    $elemMatch:{
+    	Telugu:{
+        $gte: 95
+      }
+  }
+}},{_id:0})
+{
+  sname: 'KiranKumar',
+  marks: [
+    {
+      Telugu: 98
+    },
+    {
+      English: 96
+    }
+  ]
+}
+{
+  sname: 'Balaji',
+  marks: [
+    {
+      Telugu: 95
+    },
+    {
+      English: 95
+    }
+  ]
+}
+practise1
+Selection deleted
+			
+	2)Update Operator
+		$currentDate
+		$inc
+		$min
+		$max
+		$mul
+		$rename
+		
+db.student_progress_report.updateOne({
+  {sid:36},{
+  	$currentDate:{}
+  }
+}
+                                    )
+SyntaxError: Unexpected token (2:2)
+
+  1 | db.student_progress_report.updateOne({
+> 2 |   {sid:36},{
+    |   ^
+  3 |   	$currentDate:{}
+  4 |   }
+  5 | }
+db.student_progress_report.updateOne({
+  {sid:36},{
+  	$currentDate:{
+      updatedDate : true
+    }
+  
+  }
+}
+                                    )
+SyntaxError: Unexpected token (2:2)
+
+  1 | db.student_progress_report.updateOne({
+> 2 |   {sid:36},{
+    |   ^
+  3 |   	$currentDate:{
+  4 |       updatedDate : true
+  5 |     }
+db.student_progress_report.updateOne(
+  {sid:36},
+  	$currentDate:{}
+  }
+}
+                                    )
+SyntaxError: Unexpected token, expected "," (3:15)
+
+  1 | db.student_progress_report.updateOne(
+  2 |   {sid:36},
+> 3 |   	$currentDate:{}
+    |   	            ^
+  4 |   }
+  5 | }
+  6 |                                     )
+db.student_progress_report.updateOne(
+  {sid:36},
+  	$currentDate:{updatedDate: true
+                 }  }
+}
+                                    )
+SyntaxError: Unexpected token, expected "," (3:15)
+
+  1 | db.student_progress_report.updateOne(
+  2 |   {sid:36},
+> 3 |   	$currentDate:{updatedDate: true
+    |   	            ^
+  4 |                  }  }
+  5 | }
+  6 |                                     )
+db.student_progress_report.updateOne(
+  {sid:36},{
+  	$currentDate:{updatedDate: true
+                 }  }
+
+                                    )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+db.student_progress_report.find({sid:{$eq:36}})
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7816'),
+  sid: 36,
+  sname: 'KiranKumar',
+  english: 45,
+  telugu: 56,
+  maths: 67,
+  physics: 78,
+  science: 98,
+  updatedDate: ISODate('2026-12-09T09:14:11.260Z')
+}
+db.students_progress_report.find().pretty()
+{
+  _id: ObjectId('6b18f74d973501ab7f9a781d'),
+  sname: 'RatnaKumari',
+  subjects: [
+    'Telugu',
+    'English',
+    'Hindi'
+  ]
+}
+{
+  _id: ObjectId('6b18f74d973501ab7f9a781e'),
+  sname: 'MadhuLatha',
+  subjects: [
+    'Telugu'
+  ]
+}
+{
+  _id: ObjectId('6b18f74d973501ab7f9a781f'),
+  sname: 'Harshitha',
+  subjects: [
+    'English'
+  ]
+}
+{
+  _id: ObjectId('6b18f74d973501ab7f9a7820'),
+  sname: 'KattaKalyan',
+  subject: [
+    'Telugu',
+    'English'
+  ]
+}
+db.students_progress_report.find().pretty()
+{
+  _id: ObjectId('6b18f74d973501ab7f9a781d'),
+  sname: 'RatnaKumari',
+  subjects: [
+    'Telugu',
+    'English',
+    'Hindi'
+  ]
+}
+{
+  _id: ObjectId('6b18f74d973501ab7f9a781e'),
+  sname: 'MadhuLatha',
+  subjects: [
+    'Telugu'
+  ]
+}
+{
+  _id: ObjectId('6b18f74d973501ab7f9a781f'),
+  sname: 'Harshitha',
+  subjects: [
+    'English'
+  ]
+}
+{
+  _id: ObjectId('6b18f74d973501ab7f9a7820'),
+  sname: 'KattaKalyan',
+  subject: [
+    'Telugu',
+    'English'
+  ]
+}
+db.student_progress_report.find({sid:{}
+  })
+db.student_progress_report.find({sid:{$eq:36}}
+  })
+SyntaxError: Unexpected token, expected "," (2:2)
+
+  1 | db.student_progress_report.find({sid:{$eq:36}}
+> 2 |   })
+    |   ^
+db.student_progress_report.find({sid:{$eq:36}}
+  )
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7816'),
+  sid: 36,
+  sname: 'KiranKumar',
+  english: 45,
+  telugu: 56,
+  maths: 67,
+  physics: 78,
+  science: 98,
+  updatedDate: ISODate('2026-12-09T09:14:11.260Z')
+}
+db.student_progress_report.updateOne(
+  {sid:36},
+  {
+    $inc:{
+      telugu:5
+    }
+  }
+)
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+db.student_progress_report.find({sid:{$eq:36}}
+  )
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7816'),
+  sid: 36,
+  sname: 'KiranKumar',
+  english: 45,
+  telugu: 61,
+  maths: 67,
+  physics: 78,
+  science: 98,
+  updatedDate: ISODate('2026-12-09T09:14:11.260Z')
+}
+db.student_progress_report.find({
+  sname:{
+    $regex: "^Kiran"
+  }
+})
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7816'),
+  sid: 36,
+  sname: 'KiranKumar',
+  english: 45,
+  telugu: 61,
+  maths: 67,
+  physics: 78,
+  science: 98,
+  updatedDate: ISODate('2026-12-09T09:14:11.260Z')
+}
+{
+  _id: ObjectId('6b190c7e973501ab7f9a7821'),
+  sname: 'KiranKumar',
+  marks: [
+    {
+      Telugu: 98
+    },
+    {
+      English: 96
+    }
+  ]
+}
+db.student_progress_report.find({
+  sid:{
+    $eq: 36
+  }
+})
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7816'),
+  sid: 36,
+  sname: 'KiranKumar',
+  english: 45,
+  telugu: 61,
+  maths: 67,
+  physics: 78,
+  science: 98,
+  updatedDate: ISODate('2026-12-09T09:14:11.260Z')
+}
+db.student_progress_report.find({
+  sid:{
+    $eq: 36
+  }
+},{_id:0, sid:1, sname:1, english:1})
+{
+  sid: 36,
+  sname: 'KiranKumar',
+  english: 45
+}
+db.student_progress_report.updateOne({sid:36},
+                                     {$max:{
+                                       english:80
+                                     }}
+                                    )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+db.student_progress_report.find({
+  sid:{
+    $eq: 36
+  }
+},{_id:0, sid:1, sname:1, english:1})
+{
+  sid: 36,
+  sname: 'KiranKumar',
+  english: 80
+}
+db.student_progress_report.updateOne({sid:36},
+                                     {$max:{
+                                       english:60
+                                     }}
+                                    )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+db.student_progress_report.find({
+  sid:{
+    $eq: 36
+  }
+},{_id:0, sid:1, sname:1, english:1})
+{
+  sid: 36,
+  sname: 'KiranKumar',
+  english: 80
+}
+practise1
+Selection deleted
+
+
+db.student_progress_report.updateOne({
+  sid:{
+    $eq:36
+  },
+  {}
+})
+SyntaxError: Unexpected token (5:2)
+
+  3 |     $eq:36
+  4 |   },
+> 5 |   {}
+    |   ^
+  6 | })
+db.student_progress_report.updateOne({
+  sid:{
+    $eq:36
+  },
+  {$mul:{
+    Telugu:4,
+    English:5
+  }}
+})
+SyntaxError: Unexpected token (5:2)
+
+  3 |     $eq:36
+  4 |   },
+> 5 |   {$mul:{
+    |   ^
+  6 |     Telugu:4,
+  7 |     English:5
+  8 |   }}
+db.student_progress_report.updateOne({
+  sid:{
+    $eq:36
+  },
+  {
+  $mul:{
+    Telugu:4,
+    English:5
+  }}
+)
+SyntaxError: Unexpected token (5:2)
+
+  3 |     $eq:36
+  4 |   },
+> 5 |   {
+    |   ^
+  6 |   $mul:{
+  7 |     Telugu:4,
+  8 |     English:5
+db.student_progress_report.updateOne({
+  sid:
+    36}
+  ,
+  {
+  $mul:{
+    Telugu:4,
+    English:5
+  }}
+)
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+db.student_progress_report.find({
+  sid:{
+    $eq: 36
+  }
+})
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7816'),
+  sid: 36,
+  sname: 'KiranKumar',
+  english: 80,
+  telugu: 61,
+  maths: 67,
+  physics: 78,
+  science: 98,
+  updatedDate: ISODate('2026-12-09T09:14:11.260Z'),
+  English: 0,
+  Telugu: 0
+}
+db.student_progress_report.updateOne({
+  sid:
+    36}
+  ,
+  {
+  $mul:{
+    telugu:4,
+    english:5
+  }}
+)
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+db.student_progress_report.find({
+  sid:{
+    $eq: 36
+  }
+})
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7816'),
+  sid: 36,
+  sname: 'KiranKumar',
+  english: 400,
+  telugu: 244,
+  maths: 67,
+  physics: 78,
+  science: 98,
+  updatedDate: ISODate('2026-12-09T09:14:11.260Z'),
+  English: 0,
+  Telugu: 0
+}
+db.student_progress_report.updateOne({
+  sid:36
+},
+                                     {
+                                       $rename:{
+                                         sname: "StudentName"
+                                       }
+                                     }                                     
+                                    )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+db.student_progress_report.find({
+  sid:{
+    $eq: 36
+  }
+})
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7816'),
+  sid: 36,
+  english: 400,
+  telugu: 244,
+  maths: 67,
+  physics: 78,
+  science: 98,
+  updatedDate: ISODate('2026-12-09T09:14:11.260Z'),
+  English: 0,
+  Telugu: 0,
+  StudentName: 'KiranKumar'
+}
+db.student_progress_report.find()
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7816'),
+  sid: 36,
+  english: 400,
+  telugu: 244,
+  maths: 67,
+  physics: 78,
+  science: 98,
+  updatedDate: ISODate('2026-12-09T09:14:11.260Z'),
+  English: 0,
+  Telugu: 0,
+  StudentName: 'KiranKumar'
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7817'),
+  sid: 37,
+  sname: 'SatishKumar',
+  english: 67,
+  telugu: 78,
+  maths: 89,
+  physics: 65,
+  science: 88
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7818'),
+  sid: 38,
+  sname: 'SudhirKumar',
+  english: 76,
+  telugu: 85,
+  maths: 92,
+  physics: 81,
+  science: 90
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7819'),
+  sid: 39,
+  sname: 'BalaKrishna',
+  english: 58,
+  telugu: 69,
+  maths: 74,
+  physics: 82,
+  science: 95
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a781a'),
+  sid: 40,
+  sname: 'RaviKumar',
+  english: 88,
+  telugu: 79,
+  maths: 95,
+  physics: 91,
+  science: 86
+}
+{
+  _id: ObjectId('6b18f251973501ab7f9a781b'),
+  sid: 45,
+  sname: 'Harish',
+  english: 34,
+  sanskrit: 56
+}
+{
+  _id: ObjectId('6b18f2ea973501ab7f9a781c'),
+  sid: 67,
+  sname: 'KattaKalyan',
+  english: '89'
+}
+{
+  _id: ObjectId('6b190c7e973501ab7f9a7821'),
+  sname: 'KiranKumar',
+  marks: [
+    {
+      Telugu: 98
+    },
+    {
+      English: 96
+    }
+  ]
+}
+{
+  _id: ObjectId('6b190c7e973501ab7f9a7822'),
+  sname: 'Balaji',
+  marks: [
+    {
+      Telugu: 95
+    },
+    {
+      English: 95
+    }
+  ]
+}
+db.student_progress_report.updateMany({},{$set:{
+  sname: "StudentName"
+}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 9,
+  modifiedCount: 9,
+  upsertedCount: 0
+}
+db.student_progress_report.find()
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7816'),
+  sid: 36,
+  english: 400,
+  telugu: 244,
+  maths: 67,
+  physics: 78,
+  science: 98,
+  updatedDate: ISODate('2026-12-09T09:14:11.260Z'),
+  English: 0,
+  Telugu: 0,
+  StudentName: 'KiranKumar',
+  sname: 'StudentName'
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7817'),
+  sid: 37,
+  sname: 'StudentName',
+  english: 67,
+  telugu: 78,
+  maths: 89,
+  physics: 65,
+  science: 88
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7818'),
+  sid: 38,
+  sname: 'StudentName',
+  english: 76,
+  telugu: 85,
+  maths: 92,
+  physics: 81,
+  science: 90
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7819'),
+  sid: 39,
+  sname: 'StudentName',
+  english: 58,
+  telugu: 69,
+  maths: 74,
+  physics: 82,
+  science: 95
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a781a'),
+  sid: 40,
+  sname: 'StudentName',
+  english: 88,
+  telugu: 79,
+  maths: 95,
+  physics: 91,
+  science: 86
+}
+{
+  _id: ObjectId('6b18f251973501ab7f9a781b'),
+  sid: 45,
+  sname: 'StudentName',
+  english: 34,
+  sanskrit: 56
+}
+{
+  _id: ObjectId('6b18f2ea973501ab7f9a781c'),
+  sid: 67,
+  sname: 'StudentName',
+  english: '89'
+}
+{
+  _id: ObjectId('6b190c7e973501ab7f9a7821'),
+  sname: 'StudentName',
+  marks: [
+    {
+      Telugu: 98
+    },
+    {
+      English: 96
+    }
+  ]
+}
+{
+  _id: ObjectId('6b190c7e973501ab7f9a7822'),
+  sname: 'StudentName',
+  marks: [
+    {
+      Telugu: 95
+    },
+    {
+      English: 95
+    }
+  ]
+}
+db.student_progress_report.updateMany({},{$rename:{
+  sname: "StudentName"
+}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 9,
+  modifiedCount: 9,
+  upsertedCount: 0
+}
+db.student_progress_report.find()
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7816'),
+  sid: 36,
+  english: 400,
+  telugu: 244,
+  maths: 67,
+  physics: 78,
+  science: 98,
+  updatedDate: ISODate('2026-12-09T09:14:11.260Z'),
+  English: 0,
+  Telugu: 0,
+  StudentName: 'StudentName'
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7817'),
+  sid: 37,
+  english: 67,
+  telugu: 78,
+  maths: 89,
+  physics: 65,
+  science: 88,
+  StudentName: 'StudentName'
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7818'),
+  sid: 38,
+  english: 76,
+  telugu: 85,
+  maths: 92,
+  physics: 81,
+  science: 90,
+  StudentName: 'StudentName'
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a7819'),
+  sid: 39,
+  english: 58,
+  telugu: 69,
+  maths: 74,
+  physics: 82,
+  science: 95,
+  StudentName: 'StudentName'
+}
+{
+  _id: ObjectId('6b18eb3a973501ab7f9a781a'),
+  sid: 40,
+  english: 88,
+  telugu: 79,
+  maths: 95,
+  physics: 91,
+  science: 86,
+  StudentName: 'StudentName'
+}
+{
+  _id: ObjectId('6b18f251973501ab7f9a781b'),
+  sid: 45,
+  english: 34,
+  sanskrit: 56,
+  StudentName: 'StudentName'
+}
+{
+  _id: ObjectId('6b18f2ea973501ab7f9a781c'),
+  sid: 67,
+  english: '89',
+  StudentName: 'StudentName'
+}
+{
+  _id: ObjectId('6b190c7e973501ab7f9a7821'),
+  marks: [
+    {
+      Telugu: 98
+    },
+    {
+      English: 96
+    }
+  ],
+  StudentName: 'StudentName'
+}
+{
+  _id: ObjectId('6b190c7e973501ab7f9a7822'),
+  marks: [
+    {
+      Telugu: 95
+    },
+    {
+      English: 95
+    }
+  ],
+  StudentName: 'StudentName'
+}
+practise1
+Selection deleted
+
+
+
+		
+	3)Aggregation Pipeline
+
+db.collectionname.count() -> Returns how many number of documents are present under the collection.	
+MongoDB Projection:
+==============================
+db.employee.find({},{"eid":1,"ename":1,"_id":0})
+
+Limiting and Sorting MongoDB documents:
+=============================================
+db.memberAge.insertMany([
+  {name: "M.M.Satyanarayana", age:68 },
+  {name: "M.M.JejeRao", age:74},
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b192fac973501ab7f9a7823'),
+    '1': ObjectId('6b192fac973501ab7f9a7824')
+  }
+}
+db.memberAge.insertMany([
+  {name: "P.Nagamani", age:78},
+  {name: "V.Suryanarayana", age:78},
+  {name: "V.ChittiPolamba", age: 56}
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b19300a973501ab7f9a7825'),
+    '1': ObjectId('6b19300a973501ab7f9a7826'),
+    '2': ObjectId('6b19300a973501ab7f9a7827')
+  }
+}
+db.memberAge.find().pretty()
+{
+  _id: ObjectId('6b192fac973501ab7f9a7823'),
+  name: 'M.M.Satyanarayana',
+  age: 68
+}
+{
+  _id: ObjectId('6b192fac973501ab7f9a7824'),
+  name: 'M.M.JejeRao',
+  age: 74
+}
+{
+  _id: ObjectId('6b19300a973501ab7f9a7825'),
+  name: 'P.Nagamani',
+  age: 78
+}
+{
+  _id: ObjectId('6b19300a973501ab7f9a7826'),
+  name: 'V.Suryanarayana',
+  age: 78
+}
+{
+  _id: ObjectId('6b19300a973501ab7f9a7827'),
+  name: 'V.ChittiPolamba',
+  age: 56
+}
+db.memberAge.find().sort({age:1})
+{
+  _id: ObjectId('6b19300a973501ab7f9a7827'),
+  name: 'V.ChittiPolamba',
+  age: 56
+}
+{
+  _id: ObjectId('6b192fac973501ab7f9a7823'),
+  name: 'M.M.Satyanarayana',
+  age: 68
+}
+{
+  _id: ObjectId('6b192fac973501ab7f9a7824'),
+  name: 'M.M.JejeRao',
+  age: 74
+}
+{
+  _id: ObjectId('6b19300a973501ab7f9a7825'),
+  name: 'P.Nagamani',
+  age: 78
+}
+{
+  _id: ObjectId('6b19300a973501ab7f9a7826'),
+  name: 'V.Suryanarayana',
+  age: 78
+}
+db.memberAge.find().sort({age:1, name:-1})
+{
+  _id: ObjectId('6b19300a973501ab7f9a7827'),
+  name: 'V.ChittiPolamba',
+  age: 56
+}
+{
+  _id: ObjectId('6b192fac973501ab7f9a7823'),
+  name: 'M.M.Satyanarayana',
+  age: 68
+}
+{
+  _id: ObjectId('6b192fac973501ab7f9a7824'),
+  name: 'M.M.JejeRao',
+  age: 74
+}
+{
+  _id: ObjectId('6b19300a973501ab7f9a7826'),
+  name: 'V.Suryanarayana',
+  age: 78
+}
+{
+  _id: ObjectId('6b19300a973501ab7f9a7825'),
+  name: 'P.Nagamani',
+  age: 78
+}
+db.memberAge.find().sort({age:1, name:-1}).limit(1)
+{
+  _id: ObjectId('6b19300a973501ab7f9a7827'),
+  name: 'V.ChittiPolamba',
+  age: 56
+}
+practise1
+Selection deleted
+
+
+db.memberAge.count()
+DeprecationWarning: Collection.count() is deprecated. Use countDocuments or estimatedDocumentCount.
+5
+db.memberAge.countDocuments()
+5
+db.memberAge.estimatedDocumentCount()
+
+Indexing in MongoDB:
+=====================================
+It is special datastructure.
+It is used to avoid Collection scan.
+
+Syntax:
+==============
+	db.collectionname.createIndex({fieldname: 1 or -1})
+	Ex:
+	====
+	db.employee.createIndex({eid: 1})
+Types of Indexes:
+======================
+	1)Single Key index
+	2)Compound index -> db.employee.createIndex({eid:1, ename: 1})
+	3)Multi-Key Index: -> db.memberAspirations.createIndex({
+  "designations.designation1":-1
+})
+
+{"designations.designation1": "Engineer"}
+	
+
+MongoDB Aggregation:
+============================
+Different stages those are available in MongoDB aggregation:
+==================================================================
+	$match, $group, $sort, $project etc.
+Aggregation Operations:
+==========================
+	$SUM, $MAX, $MIN, $AVG, $PUSH
+	
+db.employee_departmentwise.insertMany([
+  {eid: 1, ename:"KiranKumar", department:"Developer", salary:10000},
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b19529e973501ab7f9ac64a')
+  }
+}
+db.employee_departmentwise.insertMany([
+  {eid: 2, ename:"SivaKumar", department:"Developer", salary:8000},
+  {eid:3, ename:"SudhirKumar", department:"Tester", salary:5000},
+  {eid:4, ename:"SatishKumar", department:"Tester", salary:15000}
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b1952f3973501ab7f9ac64b'),
+    '1': ObjectId('6b1952f3973501ab7f9ac64c'),
+    '2': ObjectId('6b1952f3973501ab7f9ac64d')
+  }
+}
+db.employee_departmentwise.find()
+{
+  _id: ObjectId('6b19529e973501ab7f9ac64a'),
+  eid: 1,
+  ename: 'KiranKumar',
+  department: 'Developer',
+  salary: 10000
+}
+{
+  _id: ObjectId('6b1952f3973501ab7f9ac64b'),
+  eid: 2,
+  ename: 'SivaKumar',
+  department: 'Developer',
+  salary: 8000
+}
+{
+  _id: ObjectId('6b1952f3973501ab7f9ac64c'),
+  eid: 3,
+  ename: 'SudhirKumar',
+  department: 'Tester',
+  salary: 5000
+}
+{
+  _id: ObjectId('6b1952f3973501ab7f9ac64d'),
+  eid: 4,
+  ename: 'SatishKumar',
+  department: 'Tester',
+  salary: 15000
+}
+db.employee_departmentwise.find({},{_id:0, eid:1, ename:1})
+{
+  eid: 1,
+  ename: 'KiranKumar'
+}
+{
+  eid: 2,
+  ename: 'SivaKumar'
+}
+{
+  eid: 3,
+  ename: 'SudhirKumar'
+}
+{
+  eid: 4,
+  ename: 'SatishKumar'
+}
+db.employee_departmentwise.aggregate([{
+  $match: "department" = "Tester"
+}])
+SyntaxError: Invalid left-hand side in assignment expression. (2:10)
+
+  1 | db.employee_departmentwise.aggregate([{
+> 2 |   $match: "department" = "Tester"
+    |           ^
+  3 | }])
+db.employee_departmentwise.aggregate([{
+  $match: {
+    department : "Tester"
+}])
+SyntaxError: Unexpected token, expected "," (4:1)
+
+  2 |   $match: {
+  3 |     department : "Tester"
+> 4 | }])
+    |  ^
+db.employee_departmentwise.aggregate([{
+  $match: {
+    department : "Tester"
+}}])
+{
+  _id: ObjectId('6b1952f3973501ab7f9ac64c'),
+  eid: 3,
+  ename: 'SudhirKumar',
+  department: 'Tester',
+  salary: 5000
+}
+{
+  _id: ObjectId('6b1952f3973501ab7f9ac64d'),
+  eid: 4,
+  ename: 'SatishKumar',
+  department: 'Tester',
+  salary: 15000
+}
+db.employee_departmentwise.aggregate([{
+  $group: {
+    department : "Tester"
+}}])
+MongoServerError[Location40234]: The field 'department' must be an accumulator object
+db.employee_departmentwise.aggregate([{
+  $group: {
+    _id: "%department"
+}}])
+{
+  _id: '%department'
+}
+db.employee_departmentwise.aggregate([{
+  $group: {
+    _id: "$department"
+}}])
+{
+  _id: 'Tester'
+}
+{
+  _id: 'Developer'
+}
+db.employee_departmentwise.aggregate([{
+  $group: {
+    _id: "$department",
+    employeesCount: {
+      $sum: "$ename"
+    }
+}}])
+{
+  _id: 'Developer',
+  employeesCount: 0
+}
+{
+  _id: 'Tester',
+  employeesCount: 0
+}
+db.employee_departmentwise.aggregate([{
+  $group: {
+    _id: "$department",
+    employeesCount: {
+      $sum: 1
+    }
+}}])
+{
+  _id: 'Developer',
+  employeesCount: 2
+}
+{
+  _id: 'Tester',
+  employeesCount: 2
+}
+db.employee_departmentwise.aggregate([{
+  $group: {
+    _id: "$department",
+    totalSalary: {
+      $sum: "$salary"
+    }
+}}])
+{
+  _id: 'Developer',
+  totalSalary: 18000
+}
+{
+  _id: 'Tester',
+  totalSalary: 20000
+}
+db.employee_departmentwise.aggregate([{
+  $group: {
+    _id: "$department",
+    minimumSalary: {
+      $min: "$salary"
+    }
+}}])
+{
+  _id: 'Tester',
+  minimumSalary: 5000
+}
+{
+  _id: 'Developer',
+  minimumSalary: 8000
+}
+db.employee_departmentwise.aggregate([{
+  $group: {
+    _id: "$department",
+    minimumSalary: {
+      $min: "$salary"
+    }
+}},{eid:1, ename:1, salary:1, department:1}])
+MongoServerError[Location40323]: A pipeline stage specification object must contain exactly one field.
+db.employee_departmentwise.aggregate([{
+  $group: {
+    _id: "$department",
+    minimumSalary: {
+      $min: "$salary"
+    }
+}}])
+{
+  _id: 'Developer',
+  minimumSalary: 8000
+}
+{
+  _id: 'Tester',
+  minimumSalary: 5000
+}
+db.employee_departmentwise.aggregate([{
+  $group: {
+    _id: "$department",
+    maximumSalary: {
+      $max: "$salary"
+    }
+}}])
+{
+  _id: 'Developer',
+  maximumSalary: 10000
+}
+{
+  _id: 'Tester',
+  maximumSalary: 15000
+}
+db.employee_departmentwise.aggregate([{
+  $group: {
+    _id: "$department",
+    averageSalary: {
+      $avg: "$salary"
+    }
+}}])
+{
+  _id: 'Developer',
+  averageSalary: 9000
+}
+{
+  _id: 'Tester',
+  averageSalary: 10000
+}
+db.employee_departmentwise.aggregate([{
+  $group: {
+    _id: "$department",
+    employeeName: {
+      $push: "$ename"
+    }
+    }
+}}])
+SyntaxError: Unexpected token, expected "," (8:1)
+
+  6 |     }
+  7 |     }
+> 8 | }}])
+    |  ^
+db.employee_departmentwise.aggregate([{
+  $group: {
+    _id: "$department",
+    employeeName: {
+      $push: "$ename"
+    }
+    }
+}])
+{
+  _id: 'Tester',
+  employeeName: [
+    'SudhirKumar',
+    'SatishKumar'
+  ]
+}
+{
+  _id: 'Developer',
+  employeeName: [
+    'KiranKumar',
+    'SivaKumar'
+  ]
+}
+practise1
+Selection deleted
+
+
+MongoDB Replication:
+==========================
+Main advantage is High redundancy and High availability.
+
+Replication Set:
+============================
+It is the combination of Multiple MongoDB instances where each having single primary node and multiple secondary nodes.
+
+MongoDB Sharding:
+=========================
+It is the process of data distribution and stores dataset into multiple databases.
+
+Scaling:
+=============
+	1)Vertical scaling - Adding resources
+	2)Horizontal scaling - Adding more processing database instances
+	
+Sharding Cluster:
+=======================
+	It is the combination of multiple shards, mongos processes and config servers 
+	shard key - It is in the form of indexed key
+	
+Relationships in MongoDB:
+==================================
+	How different documents are logically connected in same collection.
+	There are two types:
+	=========================
+		Embeded Method - Heirarchial approach (One to One and One to Many relationship)
+		Reference Method - With help of links and references. (Many to Many relationship)
+		
+GRIDFS in MongoDB:
+============================
+It is a driver specification that will be used to upload and retrieve files which are large in volumes.
+It uses two chunks like fs.files and fs.chunks where each chunk of size 255KB.
+
+To work with MongoDB files:
+=======================================
+1)Download the MongoDB Database tools from below portal (zip file)
+  https://www.mongodb.com/try/download/database-tools
+2)Copy all files from bin into C:\Program files\MongoDB\Server\9.0\bin
+  **** Here based on MongoDB server installation bin folder location may vary ***
+3)Open the command prompt at the location where these image,video files are present and which we are going to copy into MongoDB collection.
+  Here default collection is fs
+4)Execute the below commands.
+  Here video file name is video.mp4 and image file is: picture.jpg
+  Commands:
+	C:\Program Files\MongoDB\Server\9.0\bin>mongofiles put picture.jpg
+	
+  Output:
+  2026-12-09T20:29:53.154+0530    connected to: mongodb://localhost/
+  2026-12-09T20:29:53.154+0530    adding gridFile: `picture.jpg`
+  2026-12-09T20:29:53.203+0530    added gridFile: `picture.jpg`
+  
+5)Now go to the Mongodb shell and execute the commands
+  db.fs.files.find()
+  db.fs.chunks.find()
+6)By default files are stored into the test database.   
+show dbs
+admin       40.00 KiB
+config      36.00 KiB
+local       40.00 KiB
+practise1    1.94 MiB
+test       548.00 KiB
+use test
+switched to db test
+show collections
+fs.chunks
+fs.files
+db.fs.files.find()
+{
+  _id: ObjectId('6b196ce9f61be24287a44404'),
+  length: Long('439760'),
+  chunkSize: 261120,
+  uploadDate: ISODate('2026-12-09T14:59:53.202Z'),
+  filename: 'picture.jpg',
+  metadata: {}
+}
+db.fs.chunks.find()
+{
+  _id: ObjectId('6b196ce9f61be24287a44405'),
+  files_id: ObjectId('6b196ce9f61be24287a44404'),
+  n: 0,
+  data: Binary.createFromBase64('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
+}
+{
+  _id: ObjectId('6b196ce9f61be24287a44406'),
+  files_id: ObjectId('6b196ce9f61be24287a44404'),
+  n: 1,
+  data: Binary.createFromBase64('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
+}
+test
+
+MapReduce:
+=================
+Large data into small aggregated data.
+
+DBREF:
+================
+Used to refer data from one database collection into another database collection.
+Important parameters:
+==========================
+	$ref
+	$id
+	$db
+	
+MongoDB Covered Queries:
+============================
+	If we wants to index all fields in one document then this concept will be used.
+	It avoids collection scan.
+	
+**** Covered Query won't work on subdocuments or embeded documents. *********
+Atomic Operations:
+==============================
+Main advantage is Partial changes will be rolled back.
+ACID Properties:
+=========================
+	A - Atomicity   - All the operations in Transactions must sucessfully executed or None of them sucessfully executed.
+	C - Consistency - Data must be consistent before and after transaction 
+	I - Isolation   - Transactions must be sucessfull even there is a system failures.
+	D - Durability  - Changes to Database must be permenant.
+	
+What is Atomic Operaitons in MonogoDB?
+A)MongoDB maintains all levels
+
+Atomic Operations contraints
+Atomicity maintained at document level.
+
+db.customerDetails.findAndModify({query:{
+  _id: 3600, item_available:{$gt:1}}, update:{ $inc: {item_available: -1}, $push:{ item_bough_by: {customer: "Katta Kalyan", date: "04-04-2026"}}}});
+  
+Capped Collections:
+============================
+	It is fixed size of documents present into the collection.
+When to use this Capped Collections:
+==========================================
+	When we wants to use collections with fixed number of documents then will go for Capped collection.
+Advantages:
+=============
+	High performance due to maintains insertion order.
+	Auto removal of old documents.
+	
+Characteristics of Capped collection:
+==========================================
+	Manual deletion of documents is not possible.
+	Useful to keep log files.
+	
+Syntax:
+==============
+	db.createCollection(collectionname, capped:True/False, size: number max: number)
+	
+	To check a collection is capped collection or not?
+	db.collectionname.isCapped()
+	
+To change normal collection into Capped collection:
+=======================================================
+	db.runCommand("convertToCapped":normalCollectionName, size:number, max:number)
+db.capCollection1.insertMany([
+  {did: 1, dname: doc1},
+  {did: 2, dname: doc2},
+])
+ReferenceError: doc1 is not defined
+db.capCollection1.insertMany([
+  {did: 1, dname: "doc1"},
+  {did: 2, dname: "doc2"},
+  {did:3, dname: "doc3"},
+  {did: 4, dname: "doc4"}
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b1ad80dea0aa01c0456dde2'),
+    '1': ObjectId('6b1ad80dea0aa01c0456dde3'),
+    '2': ObjectId('6b1ad80dea0aa01c0456dde4'),
+    '3': ObjectId('6b1ad80dea0aa01c0456dde5')
+  }
+}
+db.capCollection1.find()
+{
+  _id: ObjectId('6b1ad80dea0aa01c0456dde3'),
+  did: 2,
+  dname: 'doc2'
+}
+{
+  _id: ObjectId('6b1ad80dea0aa01c0456dde4'),
+  did: 3,
+  dname: 'doc3'
+}
+{
+  _id: ObjectId('6b1ad80dea0aa01c0456dde5'),
+  did: 4,
+  dname: 'doc4'
+}
+db.showcollections
+practise1.showcollections
+db.showcollection
+practise1.showcollection
+show collections
+capCollection1
+customerDetails
+employee_address
+employee_departmentwise
+employee_mobile
+employees_mail
+memberAge
+memberAspirations
+students
+db.students.isCapped()
+false
+db.runCommand("convertToCapped":students, size:1024, max:2)
+SyntaxError: Unexpected token, expected "," (1:31)
+
+> 1 | db.runCommand("convertToCapped":students, size:1024, max:2)
+    |                                ^
+db.runCommand("convertToCapped":students, size:1024, max:2);
+SyntaxError: Unexpected token, expected "," (1:31)
+
+> 1 | db.runCommand("convertToCapped":students, size:1024, max:2);
+    |                                ^
+db.runCommand({"convertToCapped":students, size:1024, max:2});
+ReferenceError: students is not defined
+db.students.find()
+{
+  _id: ObjectId('6b16ae5a973501ab7f9a7806'),
+  sid: 1,
+  sname: 'KiranKumar',
+  sage: 40
+}
+{
+  _id: ObjectId('6b16ae5a973501ab7f9a7807'),
+  sid: 2,
+  sname: 'SriLakshmiBhavani',
+  sage: 31
+}
+{
+  _id: ObjectId('6b16ae5a973501ab7f9a7808'),
+  sid: 3,
+  sname: 'PavanKumar',
+  sage: 5
+}
+{
+  _id: ObjectId('6b16ae5a973501ab7f9a7809'),
+  sid: 4,
+  sname: 'Vaidehi Kumari',
+  sage: 2
+}
+{
+  _id: ObjectId('6b16aef9973501ab7f9a780a'),
+  sid: 5,
+  sname: 'VayuPuthra'
+}
+{
+  _id: ObjectId('6b16b103973501ab7f9a780b'),
+  sid: 6,
+  sname: 'vaidehi Kumari'
+}
+db.runCommand({"convertToCapped":students, size:1024, max:2});
+ReferenceError: students is not defined
+show collections
+capCollection1
+customerDetails
+employee_address
+employee_departmentwise
+employee_mobile
+employees_mail
+memberAge
+memberAspirations
+students
+db.runCommand({"convertToCapped":memberAge, size:1024, max:2});
+ReferenceError: memberAge is not defined
+db.runCommand({"convertToCapped":"memberAge", size:1024, max:2});
+{ ok: 1 }
+db.students.find()
+{
+  _id: ObjectId('6b16ae5a973501ab7f9a7806'),
+  sid: 1,
+  sname: 'KiranKumar',
+  sage: 40
+}
+{
+  _id: ObjectId('6b16ae5a973501ab7f9a7807'),
+  sid: 2,
+  sname: 'SriLakshmiBhavani',
+  sage: 31
+}
+{
+  _id: ObjectId('6b16ae5a973501ab7f9a7808'),
+  sid: 3,
+  sname: 'PavanKumar',
+  sage: 5
+}
+{
+  _id: ObjectId('6b16ae5a973501ab7f9a7809'),
+  sid: 4,
+  sname: 'Vaidehi Kumari',
+  sage: 2
+}
+{
+  _id: ObjectId('6b16aef9973501ab7f9a780a'),
+  sid: 5,
+  sname: 'VayuPuthra'
+}
+{
+  _id: ObjectId('6b16b103973501ab7f9a780b'),
+  sid: 6,
+  sname: 'vaidehi Kumari'
+}
+db.runCommand({"convertToCapped":"students", size:1024, max:2})
+{ ok: 1 }
+db.students.isCapped()
+true
+db.students.find()
+{
+  _id: ObjectId('6b16ae5a973501ab7f9a7806'),
+  sid: 1,
+  sname: 'KiranKumar',
+  sage: 40
+}
+{
+  _id: ObjectId('6b16ae5a973501ab7f9a7807'),
+  sid: 2,
+  sname: 'SriLakshmiBhavani',
+  sage: 31
+}
+{
+  _id: ObjectId('6b16ae5a973501ab7f9a7808'),
+  sid: 3,
+  sname: 'PavanKumar',
+  sage: 5
+}
+{
+  _id: ObjectId('6b16ae5a973501ab7f9a7809'),
+  sid: 4,
+  sname: 'Vaidehi Kumari',
+  sage: 2
+}
+{
+  _id: ObjectId('6b16aef9973501ab7f9a780a'),
+  sid: 5,
+  sname: 'VayuPuthra'
+}
+{
+  _id: ObjectId('6b16b103973501ab7f9a780b'),
+  sid: 6,
+  sname: 'vaidehi Kumari'
+}
+show collections
+capCollection1
+customerDetails
+employee_address
+employee_departmentwise
+employee_mobile
+employees_mail
+memberAge
+memberAspirations
+students
+db.students.isCapped()
+true
+db.students.insertMany([
+  {sid: 7, sname:"Student7"},
+  {sid: 8, sname: "Student8"}
+  
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b1adaf9ea0aa01c0456dde6'),
+    '1': ObjectId('6b1adaf9ea0aa01c0456dde7')
+  }
+}
+db.students.find()
+{
+  _id: ObjectId('6b16ae5a973501ab7f9a7806'),
+  sid: 1,
+  sname: 'KiranKumar',
+  sage: 40
+}
+{
+  _id: ObjectId('6b16ae5a973501ab7f9a7807'),
+  sid: 2,
+  sname: 'SriLakshmiBhavani',
+  sage: 31
+}
+{
+  _id: ObjectId('6b16ae5a973501ab7f9a7808'),
+  sid: 3,
+  sname: 'PavanKumar',
+  sage: 5
+}
+{
+  _id: ObjectId('6b16ae5a973501ab7f9a7809'),
+  sid: 4,
+  sname: 'Vaidehi Kumari',
+  sage: 2
+}
+{
+  _id: ObjectId('6b16aef9973501ab7f9a780a'),
+  sid: 5,
+  sname: 'VayuPuthra'
+}
+{
+  _id: ObjectId('6b16b103973501ab7f9a780b'),
+  sid: 6,
+  sname: 'vaidehi Kumari'
+}
+{
+  _id: ObjectId('6b1adaf9ea0aa01c0456dde6'),
+  sid: 7,
+  sname: 'Student7'
+}
+{
+  _id: ObjectId('6b1adaf9ea0aa01c0456dde7'),
+  sid: 8,
+  sname: 'Student8'
+}
+practise1
+
+
+*****Note: Once you converted normal collection into Capped colletion, immediatlely the size and max of documents we mentioned while doing convertion won't affect.
+*****
+
+MongoDB Authentication Commands:
+===================================
+Authentication - Identifying users who are connected to the database.
+Authrisation - Roles and features access to users.
+
+db.createUser
+db.updateUser
+db.dropUser
+db.changeUserPassword
+
+Steps to create user and provide authentication:
+======================================================
+From MongoDB shell execute below commands:
+============================================
+db.createUser({
+  "user":"test",
+  "pwd":"test",
+  "roles":[
+  {"role":"read",
+    "db":"test"}
+  
+  ]}
+)
+
+Go to Mongodb cfg file in which mongo db installed and do the below changes in that file:
+============================================================================================
+We will find below statement in bottom of the file.
+	#security:
+	
+Uncomment this and update liike below
+	security:
+		authentication: enabled
+		
+Now restart the MongoDB server from run command >> services
+
+Now come to the shell and execute below command to authenticate.
+db.auth("test","test")
+
+User and Role Managment:
+================================
+db.createUser({"user":"user1", "pwd":passwordPrompt(), roles: [{"role":"read", "db":"practise1"}]})
+show users
+
+SESSION COMMANDS:
+========================
+There are five session commands
+	abortTransaction
+	commitTransaction
+	endSession
+	killAllSessions
+	killAllSessionsByPattern
+	
+	startSession()
+	refreshSessions()
+	killSessions()
+To exeucte above all commands user must authenticated first.
+
+1)abortTransaction:
+==========================
+	Terminates all transactions and rollsback into the previous state.
+	It is associated with admin database only.
+	
+How to create backup and restore MongoDB:
+=============================================
+Data should be backed up in regular intervals.
+
+Tools are available for MongoDB backup and restore:
+======================================================
+	mongodumb and MongoDB Atlas, mongodump, Ops Manager, Filesystem backups
+
+Command:
+===============
+		mongodump --db dbname --collection collectionname --out location path
+		mongorestore --db dbname --collecion collectionname --out location path
+		
+		
+MongoDB PHP:
+=================
+MongoDB Java:
+=====================
+	
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+		
+	
+
+
+
+
+
+
