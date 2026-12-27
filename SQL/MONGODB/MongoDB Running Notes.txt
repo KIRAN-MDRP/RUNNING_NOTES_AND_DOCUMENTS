@@ -2,7 +2,7 @@ MONGO DB RUNNING NOTES:
 =============================
 SESSION 1:
 ===============
-db.help() returns all defautl used commands in mongo db.
+db.help() returns all default used commands in mongo db.
 In mongo DB any command starts with db. only
 db.getName returns name of the database
 db.getUser returns information about the current user

@@ -166,89 +166,6 @@ CREATE TABLE STUDENT_DETAILS (
     SCONTACT_NO VARCHAR(10) NOT NULL,
     PRIMARY KEY (SID, SCONTACT_NO));
 commit;
-INSERT INTO STUDENT_DETAILS
-(SID, SNAME, ENGLISH, TELUGU, HINDI, MATHS, SCIENCE, SOCIAL, SCONTACT_NO)
-VALUES
-(1, 'Kiran Kumar', 85, 90, 78, 95, 88, 82, '9705430001'),
-(2, 'Satish Kumar', 78, 85, 80, 88, 92, 75, '9705430002'),
-(3, 'Sudhir Kumar', 90, 92, 85, 96, 91, 89, '9705430003'),
-(4, 'Ramesh Kumar', 65, 70, 68, 75, 72, 80, '9705430004'),
-(5, 'Suresh Kumar', 88, 82, 90, 85, 87, 91, '9705430005'),
-(6, 'Rajesh Kumar', 72, 78, 75, 80, 85, 77, '9705430006'),
-(7, 'Mahesh Kumar', 95, 92, 89, 98, 94, 90, '9705430007'),
-(8, 'Praveen Kumar', 81, 86, 79, 90, 88, 84, '9705430008'),
-(9, 'Naveen Kumar', 76, 80, 82, 85, 79, 88, '9705430009'),
-(10, 'Ravi Kumar', 89, 91, 86, 93, 90, 87, '9705430010'),
-(11, 'Arun Kumar', 68, 72, 75, 78, 80, 74, '9705430011'),
-(12, 'Varun Kumar', 92, 88, 90, 95, 93, 91, '9705430012'),
-(13, 'Anil Kumar', 75, 79, 82, 84, 78, 80, '9705430013'),
-(14, 'Sunil Kumar', 84, 87, 85, 89, 91, 86, '9705430014'),
-(15, 'Manoj Kumar', 70, 75, 72, 80, 77, 82, '9705430015'),
-(16, 'Vijay Kumar', 96, 94, 92, 99, 97, 95, '9705430016'),
-(17, 'Ajay Kumar', 82, 84, 80, 86, 88, 85, '9705430017'),
-(18, 'Sanjay Kumar', 77, 81, 79, 83, 85, 80, '9705430018'),
-(19, 'Rohit Kumar', 91, 89, 94, 96, 92, 90, '9705430019'),
-(20, 'Pavan Kumar', 85, 88, 83, 91, 87, 89, '9705430020'),
-(21, 'Lakshmi Devi', 93, 95, 91, 97, 96, 94, '9705430021'),
-(22, 'Sita Devi', 78, 82, 85, 80, 84, 88, '9705430022'),
-(23, 'Geetha Devi', 86, 90, 88, 92, 89, 91, '9705430023'),
-(24, 'Radha Devi', 72, 76, 79, 81, 75, 80, '9705430024'),
-(25, 'Padma Devi', 89, 87, 90, 94, 91, 88, '9705430025'),
-(26, 'Swathi', 95, 93, 96, 98, 94, 92, '9705430026'),
-(27, 'Bhavani', 80, 85, 82, 88, 86, 84, '9705430027'),
-(28, 'Priya', 88, 91, 89, 93, 90, 87, '9705430028'),
-(29, 'Divya', 75, 80, 78, 84, 82, 79, '9705430029'),
-(30, 'Kavitha', 91, 94, 90, 96, 93, 92, '9705430030'),
-(31, 'Sravani', 83, 86, 85, 89, 87, 90, '9705430031'),
-(32, 'Harika', 90, 92, 88, 95, 91, 94, '9705430032'),
-(33, 'Anusha', 77, 82, 80, 85, 83, 81, '9705430033'),
-(34, 'Deepika', 85, 88, 86, 90, 89, 87, '9705430034'),
-(35, 'Sneha', 92, 90, 94, 97, 95, 93, '9705430035'),
-(36, 'Pooja', 68, 73, 70, 76, 74, 78, '9705430036'),
-(37, 'Meena', 81, 84, 82, 87, 85, 89, '9705430037'),
-(38, 'Latha', 88, 86, 90, 92, 91, 89, '9705430038'),
-(39, 'Sowmya', 94, 96, 92, 98, 95, 93, '9705430039'),
-(40, 'Madhavi', 79, 83, 81, 86, 84, 82, '9705430040'),
-(41, 'Chandra Sekhar', 86, 89, 84, 91, 88, 90, '9705430041'),
-(42, 'Krishna Rao', 90, 92, 91, 95, 93, 89, '9705430042'),
-(43, 'Venkatesh', 74, 78, 76, 82, 80, 85, '9705430043'),
-(44, 'Raghavendra', 88, 91, 89, 94, 92, 90, '9705430044'),
-(45, 'Nagarjuna', 82, 85, 83, 88, 86, 84, '9705430045'),
-(46, 'Srinivas', 95, 97, 94, 99, 96, 95, '9705430046'),
-(47, 'Mohan Rao', 71, 75, 73, 79, 77, 81, '9705430047'),
-(48, 'Gopal Krishna', 89, 87, 91, 93, 90, 88, '9705430048'),
-(49, 'Ramachandra', 80, 84, 82, 86, 85, 83, '9705430049'),
-(50, 'Dinesh Kumar', 92, 94, 90, 97, 95, 93, '9705430050'),
-(51, 'Mounika', 87, 90, 88, 93, 91, 89, '9705430051'),
-(52, 'Manasa', 76, 80, 78, 84, 82, 85, '9705430052'),
-(53, 'Sirisha', 93, 95, 92, 98, 96, 94, '9705430053'),
-(54, 'Sushma', 84, 86, 83, 89, 87, 90, '9705430054'),
-(55, 'Niharika', 90, 92, 89, 95, 93, 91, '9705430055'),
-(56, 'Prasanna', 72, 76, 74, 80, 78, 82, '9705430056'),
-(57, 'Akhila', 88, 91, 90, 94, 92, 89, '9705430057'),
-(58, 'Sravya', 95, 93, 96, 99, 97, 94, '9705430058'),
-(59, 'Keerthi', 81, 85, 83, 87, 86, 84, '9705430059'),
-(60, 'Vaishnavi', 89, 92, 90, 95, 93, 91, '9705430060'),
-(61, 'Harish Kumar', 78, 82, 80, 85, 83, 87, '9705430061'),
-(62, 'Nikhil Kumar', 91, 94, 92, 97, 95, 93, '9705430062'),
-(63, 'Akash Kumar', 85, 88, 86, 91, 89, 87, '9705430063'),
-(64, 'Abhishek Kumar', 73, 77, 75, 81, 79, 83, '9705430064'),
-(65, 'Karthik Kumar', 90, 93, 91, 96, 94, 92, '9705430065'),
-(66, 'Surya Kumar', 82, 86, 84, 89, 87, 85, '9705430066'),
-(67, 'Chaitanya', 96, 94, 97, 99, 98, 95, '9705430067'),
-(68, 'Teja', 79, 83, 81, 86, 84, 88, '9705430068'),
-(69, 'Sai Kumar', 88, 90, 89, 94, 92, 91, '9705430069'),
-(70, 'Prasad', 75, 79, 77, 83, 81, 85, '9705430070'),
-(71, 'Madhusudhan', 92, 95, 93, 98, 96, 94, '9705430071'),
-(72, 'Ramakrishna', 84, 87, 85, 90, 88, 86, '9705430072'),
-(73, 'Shankar', 70, 74, 72, 78, 76, 80, '9705430073'),
-(74, 'Narayana', 89, 91, 90, 95, 93, 92, '9705430074'),
-(75, 'Jagadeesh', 81, 85, 83, 88, 86, 84, '9705430075'),
-(76, 'Bharath', 94, 96, 93, 99, 97, 95, '9705430076'),
-(77, 'Charan', 86, 89, 87, 92, 90, 88, '9705430077'),
-(78, 'Yashwanth', 77, 81, 79, 84, 82, 86, '9705430078'),
-(79, 'Aditya', 90, 93, 91, 96, 94, 92, '9705430079'),
-(80, 'Pavan Teja', 83, 87, 85, 90, 88, 86, '9705430080');
 SELECT SID,SNAME,ENGLISH,HINDI,TELUGU,MATHS,SCIENCE,SOCIAL,SCONTACT_NO FROM STUDENT_DETAILS;
 SELECT SID,SNAME,ENGLISH,HINDI,TELUGU,MATHS,SCIENCE,SOCIAL,SCONTACT_NO FROM STUDENT_DETAILS WHERE SNAME LIKE "%Kumar";
 SELECT SID,SNAME,ENGLISH,HINDI,TELUGU,MATHS,SCIENCE,SOCIAL,SCONTACT_NO, (ENGLISH + HINDI + TELUGU + MATHS + SCIENCE + SOCIAL) AS TOTAL_MARKS FROM STUDENT_DETAILS;
@@ -266,88 +183,7 @@ CREATE TABLE STUDENT_PERSONAL_DETAILS(
     SNAME VARCHAR(200) NOT NULL,
     CITY VARCHAR(200) NOT NULL,
     PRIMARY KEY(SID));
-INSERT INTO STUDENT_PERSONAL_DETAILS (SID, SNAME, CITY)
-VALUES
-(1, 'Kiran Kumar', 'Hyderabad'),
-(2, 'Satish Kumar', 'Bangalore'),
-(3, 'Sudhir Kumar', 'Chennai'),
-(4, 'Ramesh Kumar', 'Mumbai'),
-(5, 'Suresh Kumar', 'Pune'),
-(6, 'Rajesh Kumar', 'Delhi'),
-(7, 'Mahesh Kumar', 'Kolkata'),
-(8, 'Praveen Kumar', 'Vijayawada'),
-(9, 'Naveen Kumar', 'Guntur'),
-(10, 'Ravi Kumar', 'Warangal'),
-(11, 'Arun Kumar', 'Hyderabad'),
-(12, 'Varun Kumar', 'Bangalore'),
-(13, 'Anil Kumar', 'Chennai'),
-(14, 'Sunil Kumar', 'Mumbai'),
-(15, 'Manoj Kumar', 'Pune'),
-(16, 'Vijay Kumar', 'Delhi'),
-(17, 'Ajay Kumar', 'Kolkata'),
-(18, 'Sanjay Kumar', 'Vijayawada'),
-(19, 'Rohit Kumar', 'Guntur'),
-(20, 'Pavan Kumar', 'Warangal'),
-(21, 'Lakshmi Devi', 'Hyderabad'),
-(22, 'Sita Devi', 'Bangalore'),
-(23, 'Geetha Devi', 'Chennai'),
-(24, 'Radha Devi', 'Mumbai'),
-(25, 'Padma Devi', 'Pune'),
-(26, 'Swathi', 'Delhi'),
-(27, 'Bhavani', 'Kolkata'),
-(28, 'Priya', 'Vijayawada'),
-(29, 'Divya', 'Guntur'),
-(30, 'Kavitha', 'Warangal'),
-(31, 'Sravani', 'Hyderabad'),
-(32, 'Harika', 'Bangalore'),
-(33, 'Anusha', 'Chennai'),
-(34, 'Deepika', 'Mumbai'),
-(35, 'Sneha', 'Pune'),
-(36, 'Pooja', 'Delhi'),
-(37, 'Meena', 'Kolkata'),
-(38, 'Latha', 'Vijayawada'),
-(39, 'Sowmya', 'Guntur'),
-(40, 'Madhavi', 'Warangal'),
-(41, 'Chandra Sekhar', 'Hyderabad'),
-(42, 'Krishna Rao', 'Bangalore'),
-(43, 'Venkatesh', 'Chennai'),
-(44, 'Raghavendra', 'Mumbai'),
-(45, 'Nagarjuna', 'Pune'),
-(46, 'Srinivas', 'Delhi'),
-(47, 'Mohan Rao', 'Kolkata'),
-(48, 'Gopal Krishna', 'Vijayawada'),
-(49, 'Ramachandra', 'Guntur'),
-(50, 'Dinesh Kumar', 'Warangal'),
-(51, 'Mounika', 'Hyderabad'),
-(52, 'Manasa', 'Bangalore'),
-(53, 'Sirisha', 'Chennai'),
-(54, 'Sushma', 'Mumbai'),
-(55, 'Niharika', 'Pune'),
-(56, 'Prasanna', 'Delhi'),
-(57, 'Akhila', 'Kolkata'),
-(58, 'Sravya', 'Vijayawada'),
-(59, 'Keerthi', 'Guntur'),
-(60, 'Vaishnavi', 'Warangal'),
-(61, 'Harish Kumar', 'Hyderabad'),
-(62, 'Nikhil Kumar', 'Bangalore'),
-(63, 'Akash Kumar', 'Chennai'),
-(64, 'Abhishek Kumar', 'Mumbai'),
-(65, 'Karthik Kumar', 'Pune'),
-(66, 'Surya Kumar', 'Delhi'),
-(67, 'Chaitanya', 'Kolkata'),
-(68, 'Teja', 'Vijayawada'),
-(69, 'Sai Kumar', 'Guntur'),
-(70, 'Prasad', 'Warangal'),
-(71, 'Madhusudhan', 'Hyderabad'),
-(72, 'Ramakrishna', 'Bangalore'),
-(73, 'Shankar', 'Chennai'),
-(74, 'Narayana', 'Mumbai'),
-(75, 'Jagadeesh', 'Pune'),
-(76, 'Bharath', 'Delhi'),
-(77, 'Charan', 'Kolkata'),
-(78, 'Yashwanth', 'Vijayawada'),
-(79, 'Aditya', 'Guntur'),
-(80, 'Pavan Teja', 'Warangal');
+
 
 SELECT SID,SNAME,CITY FROM STUDENT_PERSONAL_DETAILS;
 SELECT SD.SID, SD.SNAME, SPD.CITY FROM STUDENT_DETAILS SD INNER JOIN STUDENT_PERSONAL_DETAILS SPD ON SD.SNAME = SPD.SNAME;
@@ -438,6 +274,229 @@ SELECT
 FROM OCCUPATION_RANK
 GROUP BY RN
 ORDER BY RN;
+
+
+REVISION COMPLEX QUERIES:
+===================================
+SELECT CONCAT(CITY, " ", LENGTH(CITY)) FROM STATION WHERE LENGTH(CITY) = (SELECT 
+MIN(LENGTH(CITY)) FROM STATION) ORDER BY CITY LIMIT 1;
+SELECT CONCAT(CITY, " ", LENGTH(CITY)) FROM STATION WHERE LENGTH(CITY) = (SELECT 
+MAX(LENGTH(CITY)) FROM STATION) ORDER BY CITY LIMIT 1;
+
+
+SELECT DISTINCT CITY FROM STATION WHERE CITY REGEXP "^[aeiou]";
+
+SELECT DISTINCT CITY FROM STATION WHERE CITY REGEXP "[aeiou]$";
+
+SELECT DISTINCT CITY FROM STATION WHERE CITY REGEXP "^[aeiou]" AND 
+CITY REGEXP "[aeiou]$";
+
+SELECT DISTINCT CITY FROM STATION WHERE NOT CITY REGEXP "^[aeiou]";
+
+SELECT DISTINCT CITY FROM STATION WHERE NOT CITY REGEXP "[aeiou]$";
+
+SELECT DISTINCT CITY FROM STATION WHERE NOT CITY REGEXP "^[aeiou]"
+OR NOT CITY REGEXP "[aeiou]$";
+
+SELECT DISTINCT CITY FROM STATION WHERE NOT CITY REGEXP "^[aeiou]"
+AND NOT CITY REGEXP "[aeiou]$";
+
+SELECT NAME FROM STUDENTS WHERE MARKS > 75 ORDER BY RIGHT(NAME, 3)
+, ID;
+
+****** Ttpes of Triangle *******
+SELECT
+CASE
+    WHEN A + B <= C OR B + C <= A OR A + C <= B THEN "Not A Triangle"
+    WHEN A = B AND B = C THEN "Equilateral"
+    WHEN A = B OR B = C OR A = C THEN "Isosceles"
+    ELSE "Scalene"
+END AS TRIANGLE_TYPE
+FROM TRIANGLES;
+
+******** The PADS ***************
+SELECT CONCAT(NAME, "(", UPPER(LEFT(OCCUPATION,1)), ")") FROM OCCUPATIONS ORDER BY NAME;
+SELECT CONCAT("There are a total of ", COUNT(OCCUPATION)," ", LOWER(OCCUPATION), "s.")
+FROM OCCUPATIONS GROUP BY OCCUPATION ORDER BY COUNT(OCCUPATION), OCCUPATION;
+
+	
+***** Occupations ***************
+set @r1=0, @r2=0, @r3=0, @r4=0;
+select min(Doctor), min(Professor), min(Singer), min(Actor)
+from(
+  select case when Occupation='Doctor' then (@r1:=@r1+1)
+            when Occupation='Professor' then (@r2:=@r2+1)
+            when Occupation='Singer' then (@r3:=@r3+1)
+            when Occupation='Actor' then (@r4:=@r4+1) end as RowNumber,
+    case when Occupation='Doctor' then Name end as Doctor,
+    case when Occupation='Professor' then Name end as Professor,
+    case when Occupation='Singer' then Name end as Singer,
+    case when Occupation='Actor' then Name end as Actor
+  from OCCUPATIONS
+  order by Name
+    ) temp
+group by RowNumber;
+
+****** Binary Tree Nodes *********
+SELECT CASE
+            WHEN P IS NULL THEN CONCAT(N, " Root")
+            WHEN N IN (SELECT DISTINCT P FROM BST) THEN CONCAT(N, " Inner")
+            ELSE CONCAT(N, " Leaf")
+        END FROM BST ORDER BY N;
+		
+******** New Companies *****************
+SELECT C.COMPANY_CODE, C.FOUNDER, COUNT(DISTINCT E.LEAD_MANAGER_CODE),
+COUNT(DISTINCT E.SENIOR_MANAGER_CODE), COUNT(DISTINCT E.MANAGER_CODE),
+COUNT(DISTINCT E.EMPLOYEE_CODE) FROM COMPANY C INNER JOIN EMPLOYEE E 
+ON C.COMPANY_CODE = E.COMPANY_CODE GROUP BY C.COMPANY_CODE, C.FOUNDER 
+ORDER BY C.COMPANY_CODE;
+
+******* The Blunder ****************
+SELECT CEIL(AVG(SALARY) - AVG(REPLACE(SALARY, '0',''))) FROM EMPLOYEES;
+
+*********** Top Earners **************************
+SELECT MAX(MONTHS * SALARY),' ',
+COUNT(EMPLOYEE_ID) FROM EMPLOYEE GROUP BY (MONTHS * SALARY) 
+ORDER BY (MONTHS * SALARY) DESC LIMIT 1;
+
+*************** Weather Observation Station 2 *******************
+SELECT ROUND(SUM(LAT_N),2),ROUND(SUM(LONG_W),2) FROM STATION;
+
+************* Weather Observation Station 15 **********************
+SELECT ROUND(LONG_W,4) FROM STATION WHERE 
+LAT_N = (SELECT MAX(LAT_N) FROM STATION WHERE LAT_N
+ < 137.2345);
+ 
+************** Weather Observation Station 18 **********************
+SELECT ROUND((MAX(LAT_N)-MIN(LAT_N))+(MAX(LONG_W)-MIN(LONG_W)),4) FROM STATION;
+
+***************The Report ***************************
+SELECT IF(G.GRADE < 8, NULL, S.NAME), G.GRADE, S.MARKS FROM STUDENTS S, GRADES G 
+WHERE S.MARKS BETWEEN G.MIN_MARK AND G.MAX_MARK
+ORDER BY G.GRADE DESC, S.NAME;
+
+
+
+REVISION ON 27TH DECEMBER 2026:
+===========================================
+SHOW DATABASES;
+USE PRACTISE01;
+SHOW TABLES;
+SELECT * FROM EMPLOYEE_DATA LIMIT 8;
+SELECT EID, ENAME, CONTACT_NO, CITY FROM EMPLOYEE_DATA ORDER BY ENAME, EID DESC;
+INSERT INTO EMPLOYEE_DATA(EID, ENAME, CONTACT_NO, CITY) VALUES 
+(203, "Bang1","9705466896","Bangalore");
+SELECT EID, ENAME, CONTACT_NO, CITY FROM EMPLOYEE_DATA WHERE CITY = "Pq";
+SELECT EID, ENAME, CONTACT_NO, CITY FROM EMPLOYEE_DATA ORDER BY ENAME, CITY DESC LIMIT 3;
+SELECT COUNT(EID) AS TOTAL_EMPLOYEES, CITY FROM EMPLOYEE_DATA GROUP BY CITY ORDER BY CITY;
+SELECT COUNT(EID) AS MAX_EMPLOYEES_OF_ALL_CITY, CITY FROM EMPLOYEE_DATA GROUP BY CITY ORDER BY COUNT(EID) DESC, CITY DESC LIMIT 1;
+SELECT COUNT(EID) FROM EMPLOYEE_DATA WHERE CITY = "Banglore";
+CREATE TABLE STUDENT_BACKLOG_DETAILS(
+	SID INT NOT NULL,
+    SNAME VARCHAR(100) NOT NULL,
+    BACKLOG_SUBJECTS_COUNT INT NOT NULL,
+    PRIMARY KEY(SID));
+INSERT INTO STUDENT_BACKLOG_DETAILS
+(SID, SNAME, BACKLOG_SUBJECTS_COUNT)
+VALUES
+(1, 'Kiran Kumar', 1),
+(2, 'Satish Kumar', 2),
+(3, 'Sudhir Kumar', 3),
+(4, 'Ravi Teja', 3),
+(5, 'Praveen Kumar', 0),
+(6, 'Mahesh Babu', 4),
+(7, 'Suresh Reddy', 7),
+(8, 'Naveen Kumar', 1),
+(9, 'Arjun Rao', 5),
+(10, 'Vamsi Krishna', 0);    
+SELECT SID, SNAME, BACKLOG_SUBJECTS_COUNT FROM STUDENT_BACKLOG_DETAILS WHERE NOT SID = BACKLOG_SUBJECTS_COUNT;
+CREATE TABLE STUDENT_TRANSPORT_DETAILS(
+	SID INT NOT NULL,
+    SNAME VARCHAR(100) NOT NULL,
+    SOURSE_STATION VARCHAR(100) NOT NULL,
+    PRIMARY KEY(SID));
+    
+    INSERT INTO STUDENT_TRANSPORT_DETAILS
+(SID, SNAME, SOURSE_STATION)
+VALUES
+(1, 'Kiran Kumar', 'Hyderabad'),
+(2, 'Satish Kumar', 'Vijayawada'),
+(3, 'Sudhir Kumar', 'Guntur'),
+(4, 'Ravi Teja', 'Visakhapatnam'),
+(5, 'Praveen Kumar', 'Tirupati'),
+(6, 'Mahesh Babu', 'Warangal'),
+(7, 'Suresh Reddy', 'Nellore'),
+(8, 'Naveen Kumar', 'Rajahmundry'),
+(9, 'Arjun Rao', 'Kakinada'),
+(10, 'Vamsi Krishna', 'Hyderabad');
+
+CREATE TABLE STUDENT_MOBILE_DETAILS(
+	SID INT NOT NULL,
+    SNAME VARCHAR(100) NOT NULL,
+    SMOBILE VARCHAR(100) NOT NULL
+    );
+DROP TABLE STUDENT_MOBILE_DETAILS;
+INSERT INTO STUDENT_MOBILE_DETAILS
+(SID, SNAME, SMOBILE)
+VALUES
+(5, 'Praveen Kumar', '+91 9705430428'),
+(6, 'Mahesh Babu', '+91 9666036339'),
+(7, 'Suresh Reddy', '+91 9848148659'),
+(8, 'Naveen Kumar', '+91 9988776655'),
+(9, 'Arjun Rao', '+91 9393939393'),
+(10, 'Vamsi Krishna', '+91 9441234567'),
+(11, 'Ramesh Kumar', '+91 9876543210'),
+(12, 'Pavan Kalyan', '+91 9123456780'),
+(13, 'Anil Kumar', '+91 9012345678'),
+(14, 'Chandra Sekhar', '+91 8899776655');
+SELECT T.SID, T.SNAME, T.SOURSE_STATION, M.SMOBILE FROM STUDENT_TRANSPORT_DETAILS T INNER JOIN
+STUDENT_MOBILE_DETAILS M ON T.SID = M.SID ORDER BY T.SID DESC;
+SELECT T.SID, T.SNAME, T.SOURSE_STATION, M.SMOBILE FROM STUDENT_TRANSPORT_DETAILS T RIGHT JOIN
+STUDENT_MOBILE_DETAILS M ON T.SID = M.SID ORDER BY T.SID DESC;
+SELECT T.SID, T.SNAME, T.SOURSE_STATION, M.SMOBILE FROM STUDENT_TRANSPORT_DETAILS T LEFT JOIN
+STUDENT_MOBILE_DETAILS M ON T.SID = M.SID ORDER BY T.SID DESC;
+COMMIT;
+SELECT SID, SNAME, SOURSE_STATION FROM STUDENT_TRANSPORT_DETAILS WHERE SNAME NOT REGEXP '^[k|s]';
+CREATE TABLE STUDENT_EMAIL_DETAILS(
+	SID INT NOT NULL,
+    SNAME VARCHAR(100) NOT NULL,
+    SEMAIL VARCHAR(100) NOT NULL,
+    PRIMARY KEY(SID));
+INSERT INTO STUDENT_EMAIL_DETAILS
+(SID, SNAME, SEMAIL)
+VALUES
+(1, 'Kiran Kumar', 'kirankumar@gmail.com'),
+(2, 'Satish Kumar', 'satishkumar@yahoo.com'),
+(3, 'Sudhir Kumar', 'sudhirkumar@rediffmail.com'),
+(4, 'Ravi Teja', 'raviteja@webmail.com'),
+(5, 'Praveen Kumar', 'praveenkumar@gmail.com'),
+(6, 'Mahesh Babu', 'maheshbabu@yahoo.co.in'),
+(7, 'Suresh Reddy', 'sureshreddy@rediffmail.com'),
+(8, 'Naveen Kumar', 'naveenkumar@webmail.com'),
+(9, 'Arjun Rao', 'arjunrao@gmail.com'),
+(10, 'Vamsi Krishna', 'vamsikrishna@yahoo.com');   
+SELECT SID, SNAME, SEMAIL FROM STUDENT_EMAIL_DETAILS WHERE SEMAIL REGEXP '^[[:alnum:]+_.-]+@gmail.com';
+SELECT SID, SNAME, SEMAIL FROM STUDENT_EMAIL_DETAILS WHERE SEMAIL REGEXP '^[[:alnum:]+_.-]+@yahoo.com';
+SELECT SID, SNAME, SEMAIL FROM STUDENT_EMAIL_DETAILS WHERE SEMAIL REGEXP '^[[:alnum:]+_.-]+@webmail.com';
+SELECT SID, SNAME, SEMAIL FROM STUDENT_EMAIL_DETAILS WHERE SEMAIL REGEXP '^[[:alnum:]_.%+-]+@[[:alnum:].-]+\\.co\\.in$';
+SELECT SID, SNAME, SEMAIL FROM STUDENT_EMAIL_DETAILS WHERE SEMAIL REGEXP '^[[:alnum:]_.%+-]+@[[:alnum:].-]+\\.com$';
+CREATE TABLE STUDENT_MOBILE(
+	SID INT NOT NULL,
+    SNAME VARCHAR(100) NOT NULL,
+    SMOBILE VARCHAR(100) NOT NULL,
+    PRIMARY KEY(SID));
+INSERT INTO STUDENT_MOBILE(SID, SNAME, SMOBILE) VALUES
+(7, "KIRANKUMAR","+91 9705430428"),
+(8, "KIRANKUMAR","+91 970-543-0428");
+SELECT SID, SNAME, SMOBILE FROM STUDENT_MOBILE WHERE SMOBILE REGEXP '^[8-9]+[0-9]{9,11}$';
+SELECT SID, SNAME, SMOBILE FROM STUDENT_MOBILE WHERE SMOBILE REGEXP '^[0-9]{2} [0-9]{2} [0-9]{2} [0-9]{2} [0-9]{2}';
+SELECT SID, SNAME, SMOBILE FROM STUDENT_MOBILE WHERE SMOBILE REGEXP '^\\+91 [0-9]{10}$';    
+SELECT SID, SNAME, SMOBILE FROM STUDENT_MOBILE WHERE SMOBILE REGEXP '^\\+91 [0-9]{3}-[0-9]{3}-[0-9]{4}$';
+
+
+
+
+
 
 
 

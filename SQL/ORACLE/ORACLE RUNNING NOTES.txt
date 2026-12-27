@@ -1054,3 +1054,14 @@ $ - Ends with
 {n} - Exactly n occurances
 {n, m} - In between n and m occurances.
 
+ORACLE REVISION IS ON 27th DECEMBER2026:
+==================================================
+INSERT ALL
+    INTO WEBSITE(WID, WNAME) VALUES (1, 'https://www.google.com')
+    INTO WEBSITE(WID, WNAME) VALUES (2, 'HTTPS://WWW.GOOGLE.COM')
+    INTO WEBSITE(WID, WNAME) VALUES (3, 'https://www.gmail.com')
+SELECT * FROM DUAL;
+SELECT WID, WNAME FROM WEBSITE WHERE REGEXP_LIKE(WNAME, '^https?://www\.[[:alpha:]]+\.com$', 'i');
+
+
+
